@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría de segmentación de red | Javier Álvarez Cid</title>
+<meta name="description" content="Práctica interactiva de Javier Álvarez Cid para contrastar registros sintéticos con una política de segmentación y documentar hallazgos de auditoría.">
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172a3d; background: #f2f6fa; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto 4rem; }
+a { color: #124e7c; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -.025em; }
+h2 { line-height: 1.25; }
+section { margin-block: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: white; border: 1px solid #ccdae8; border-radius: .75rem; }
+section h2 { margin-top: 0; }
+label { font-weight: 650; }
+textarea, pre { background: #f6f9fc; padding: .8rem; font: .9rem/1.5 ui-monospace, monospace; }
+textarea { display: block; width: 100%; margin-top: .5rem; border: 1px solid #657b91; border-radius: .35rem; resize: vertical; }
+button { font: inherit; font-weight: 650; padding: .45rem .8rem; border: 1px solid #164768; border-radius: .35rem; background: #164768; color: white; cursor: pointer; }
+button[type=button] { background: white; color: #164768; }
+:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; }
+thead { background: #e9f1f8; }
+summary { cursor: pointer; margin-top: 1rem; }
+pre { overflow: auto; }
+#estado { font-weight: 650; }
+#estado[data-error] { color: #9c2828; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
+<header>
+<h1>Auditoría de segmentación de red</h1>
+<p>Contrasta registros sintéticos con una política de comunicaciones entre zonas. Distingue los incumplimientos observados de los controles que aún necesitan una comprobación.</p>
+</header>
+<section aria-labelledby="reglas">
+<h2 id="reglas">Política de una organización ficticia</h2>
+<div class="table" role="region" aria-label="Tabla de comunicaciones previstas" tabindex="0">
+<table><caption>Resultado esperado por control</caption><thead><tr><th scope="col">Control</th><th scope="col">Comunicación</th><th scope="col">Resultado</th></tr></thead><tbody>
+<tr><th scope="row">SEG-01</th><td>Administración → Gestión remota</td><td>permitido</td></tr>
+<tr><th scope="row">SEG-02</th><td>Invitados → Gestión remota</td><td>bloqueado</td></tr>
+<tr><th scope="row">SEG-03</th><td>Invitados → Copias internas</td><td>bloqueado</td></tr>
+<tr><th scope="row">SEG-04</th><td>Operaciones → Copias internas</td><td>permitido</td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="analisis">
+<h2 id="analisis">Comprobar el registro</h2>
+<form id="prueba">
+<label for="registro">Eventos en formato CSV</label>
+<p id="formato">Conserva la cabecera. Usa una fecha UTC terminada en Z, un identificador de la tabla y el resultado <code>permitido</code> o <code>bloqueado</code>. El análisis se ejecuta en tu navegador.</p>
+<textarea id="registro" rows="7" aria-describedby="formato" spellcheck="false" wrap="off"></textarea>
+<div class="actions"><button type="submit">Analizar registro</button><button type="button" id="restaurar">Restaurar ejemplo</button></div>
+</form>
+<noscript><p>Activa JavaScript para analizar el registro.</p></noscript>
+<p id="estado" role="status" aria-live="polite"></p>
+<div id="resultados" hidden>
+<div class="table" role="region" aria-label="Tabla de resultados" tabindex="0"><table><caption>Resultado por control</caption><thead><tr><th scope="col">Control</th><th scope="col">Estado</th><th scope="col">Eventos</th><th scope="col">Discrepancias</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Ver informe JSON con las líneas de origen</summary><pre id="informe" tabindex="0"></pre></details>
+</div>
+</section>
+<section aria-labelledby="verificacion">
+<h2 id="verificacion">Ejercicios de verificación</h2>
+<ol>
+<li>En el ejemplo inicial, SEG-03 tiene un evento de cada tipo. Localiza la línea del evento permitido en el informe y explica por qué el control presenta una discrepancia.</li>
+<li>Añade <code>2025-01-15T10:06:00Z,SEG-04,permitido</code>. SEG-04 debe pasar de «Sin evidencia» a «Conforme en la muestra».</li>
+<li>Cambia la fecha anterior a <code>2025-02-29T10:06:00Z</code>. El análisis debe indicar la línea inválida y ocultar el informe anterior.</li>
+</ol>
+<p>«Conforme en la muestra» describe los eventos aportados. Para cerrar un hallazgo, la auditoría necesita una comprobación registrada con el alcance, la fecha y el responsable definidos.</p>
+<p><a href="tfm-auditoria.html">Ver la metodología de auditoría del TFM</a></p>
+</section>
+<p>Javier Álvarez Cid · Demostración con datos ficticios · <a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+</main>
+<script>
+const policy = [
+  {
+    "id": "SEG-01",
+    "flow": "Administración → Gestión remota",
+    "expected": "permitido"
+  },
+  {
+    "id": "SEG-02",
+    "flow": "Invitados → Gestión remota",
+    "expected": "bloqueado"
+  },
+  {
+    "id": "SEG-03",
+    "flow": "Invitados → Copias internas",
+    "expected": "bloqueado"
+  },
+  {
+    "id": "SEG-04",
+    "flow": "Operaciones → Copias internas",
+    "expected": "permitido"
+  }
+];
+const example = "fecha_utc,control,resultado\n2025-01-15T10:00:00Z,SEG-01,permitido\n2025-01-15T10:01:00Z,SEG-02,bloqueado\n2025-01-15T10:02:00Z,SEG-03,permitido\n2025-01-15T10:05:00Z,SEG-03,bloqueado";
+function evaluateSegmentation(csv, policy) {
+  const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/);
+  if (lines[0].trim() !== 'fecha_utc,control,resultado') {
+    throw new Error('La primera línea debe ser fecha_utc,control,resultado.');
+  }
+  const controls = new Map(policy.map(rule => [rule.id, {id: rule.id, esperado: rule.expected, eventos: [], discrepancias: 0}]));
+  for (const [index, raw] of lines.entries()) {
+    if (index === 0 || !raw.trim()) continue;
+    const fields = raw.split(',').map(field => field.trim());
+    const [fecha, id, resultado] = fields;
+    const line = index + 1;
+    if (fields.length !== 3) throw new Error(`Línea ${line}: se esperan tres campos separados por comas.`);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(fecha) ||
+        !Number.isFinite(Date.parse(fecha)) || new Date(fecha).toISOString() !== fecha.replace('Z', '.000Z')) {
+      throw new Error(`Línea ${line}: fecha UTC inválida. Usa AAAA-MM-DDThh:mm:ssZ.`);
+    }
+    const control = controls.get(id);
+    if (!control) throw new Error(`Línea ${line}: el identificador de control no existe.`);
+    if (!['permitido', 'bloqueado'].includes(resultado)) throw new Error(`Línea ${line}: el resultado debe ser permitido o bloqueado.`);
+    control.eventos.push({fecha, resultado, linea: line});
+    if (resultado !== control.esperado) control.discrepancias++;
+  }
+  return [...controls.values()].map(control => ({
+    ...control,
+    estado: control.discrepancias ? 'Discrepancia' : control.eventos.length ? 'Conforme en la muestra' : 'Sin evidencia'
+  }));
+}
+function setupSegmentationLab() {
+  const form = document.querySelector('#prueba');
+  const source = document.querySelector('#registro');
+  const message = document.querySelector('#estado');
+  const output = document.querySelector('#resultados');
+  const details = document.querySelector('#informe');
+  const body = output.querySelector('tbody');
+  function render() {
+    body.replaceChildren();
+    details.textContent = '';
+    output.hidden = true;
+    delete message.dataset.error;
+    try {
+      const report = evaluateSegmentation(source.value, policy);
+      for (const control of report) {
+        const row = body.insertRow();
+        const label = document.createElement('th');
+        label.scope = 'row';
+        label.textContent = control.id;
+        row.append(label);
+        for (const value of [control.estado, control.eventos.length, control.discrepancias]) row.insertCell().textContent = String(value);
+      }
+      const failures = report.filter(control => control.estado === 'Discrepancia').length;
+      const missing = report.filter(control => control.estado === 'Sin evidencia').length;
+      message.textContent = `${failures} de ${report.length} controles con discrepancias. ${missing} sin evidencia.`;
+      details.textContent = JSON.stringify(report, null, 2);
+      output.hidden = false;
+    } catch (error) {
+      message.dataset.error = 'true';
+      message.textContent = error.message;
+    }
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); render(); });
+  document.querySelector('#restaurar').addEventListener('click', () => { source.value = example; render(); });
+  source.value = example;
+  render();
+}
+setupSegmentationLab();
+</script>
+</body>
+</html>
