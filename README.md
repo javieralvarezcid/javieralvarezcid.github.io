@@ -14,3 +14,11 @@ Sitio estático con HTML, CSS y JavaScript en `index.html`. Para usarlo sin cone
 GitHub Pages sirve la raíz de `main` por HTTPS. El sitio incluye título, descripción, URL canónica y datos estructurados de perfil. Para comprobar un cambio, ejecuta las cinco actividades y prueba un dígito inválido, un octeto fuera de rango y una reserva de memoria superior a la RAM instalada.
 
 Código fuente bajo [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+
+## Práctica de montaje de PC
+
+[Abre el simulador](https://javieralvarezcid.github.io/montaje.html) o guarda `montaje.html` para usarlo sin conexión. El catálogo es ficticio y las siete comprobaciones se ejecutan en el navegador.
+
+- **FP Básica:** carga el reto de actualización de gráfica. Antes de comprobarlo, señala qué datos de la fuente y la gráfica necesitas comparar. Justifica por qué una sola pieza puede resolver dos incompatibilidades.
+- **ASIR:** carga el reto de la caja compacta. Conserva la caja, corrige el montaje y explica qué cambios están relacionados entre sí. Anota el objetivo de potencia y cómo se obtiene.
