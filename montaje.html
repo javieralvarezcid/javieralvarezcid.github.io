@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de montaje de PC | Javier Álvarez Cid</title>
+<meta name="description" content="Práctica interactiva de montaje de PC para Formación Profesional. Comprueba socket, RAM, M.2, espacio, conectores y potencia con componentes ficticios.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/montaje.html">
+<style>
+:root {font:1rem/1.55 system-ui,sans-serif;background:#f4f3e9;color:#172e28;--green:#165645;--line:#c9d0c4;--panel:#fffdf6}
+*{box-sizing:border-box} body{margin:0} a{color:var(--green);text-underline-offset:.2em} :focus-visible{outline:3px solid #ad451b;outline-offset:3px}
+.wrap{width:min(70rem,100% - 2rem);margin-inline:auto} header,footer{border-block:1px solid var(--line);padding:.8rem 0} header nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.hero{padding:clamp(2rem,6vw,4rem) 0 1.4rem} .hero p{max-width:66ch} h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.03em;margin:0 0 .45em} h1{font-size:clamp(2.35rem,6vw,4.6rem)} h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.2rem;align-items:start;margin-bottom:1.2rem}
+.panel{padding:clamp(1rem,3vw,1.55rem);background:var(--panel);border:1px solid var(--line);border-radius:.55rem;min-width:0}
+label{display:block;font-weight:650} select,button{display:block;font:inherit;border:1px solid #647c70;padding:.55rem .65rem;border-radius:.3rem;min-height:44px} select{width:100%;margin-bottom:.75rem;background:white;color:#172e28} button{cursor:pointer;background:var(--green);color:white;font-weight:700} button:hover{background:#104637}
+#estado{font-weight:750}.resultados{list-style:none;padding:0;margin:0}.resultados li{padding:.75rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.resultados span{display:block}.ko strong{color:#8f2f24}.ok strong{color:var(--green)} .nota{margin-bottom:2rem} .skip{position:absolute;background:white;padding:.5rem}.skip:not(:focus){clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><nav class="wrap" aria-label="Principal"><strong>Javier Álvarez Cid</strong><a href="index.html#aula">Volver al aula de FP</a></nav></header>
+<main class="wrap" id="contenido">
+<div class="hero"><h1>Simulador de montaje de PC</h1><p>Elige una configuración, anticipa qué piezas fallarán y comprueba tu hipótesis. Si cargas un reto, intenta resolverlo cambiando el menor número de piezas.</p></div>
+<noscript><p>Activa JavaScript para usar el simulador.</p></noscript>
+<div class="grid">
+<form class="panel" id="montaje"><h2>Componentes</h2>
+<label for="caso">Configuración inicial</label><select id="caso" aria-describedby="consigna"><option value="base">Montaje básico</option><option value="gpu">Actualizar la gráfica</option><option value="caja">Pasar a una caja compacta</option></select>
+<p id="consigna"></p>
+<label for="placa">Placa base</label><select id="placa"></select>
+<label for="cpu">Procesador</label><select id="cpu"></select>
+<label for="ram">Memoria RAM</label><select id="ram"></select>
+<label for="disco">Almacenamiento</label><select id="disco"></select>
+<label for="caja">Caja</label><select id="caja"></select>
+<label for="gpu">Tarjeta gráfica</label><select id="gpu"></select>
+<label for="fuente">Fuente de alimentación</label><select id="fuente"></select>
+<button type="submit">Comprobar el montaje</button></form>
+<section class="panel" aria-labelledby="resultado"><h2 id="resultado">Diagnóstico</h2><p id="estado" role="status">Comprueba el montaje para ver los resultados.</p><p id="potencia" hidden></p><ul class="resultados" id="comprobaciones"></ul></section>
+</div>
+<p class="nota">Catálogo ficticio. El objetivo de potencia usa la suma de CPU, gráfica y 45 W para el resto del equipo, con un 25 % de margen. En un montaje real, consulta también la lista de compatibilidad de la placa, la versión de BIOS y las especificaciones del fabricante.</p>
+</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer>
+<script>
+"use strict";
+const catalogo = {
+  placa: [
+    {nombre:"Placa A · LGA1700 · DDR4 · ATX · M.2 SATA", socket:"LGA1700", ram:"DDR4", formato:"ATX", m2:["SATA"]},
+    {nombre:"Placa B · AM5 · DDR5 · microATX · M.2 NVMe", socket:"AM5", ram:"DDR5", formato:"microATX", m2:["NVMe"]},
+  ],
+  cpu: [
+    {nombre:"CPU A · LGA1700 · 95 W", socket:"LGA1700", vatios:95},
+    {nombre:"CPU B · AM5 · 120 W", socket:"AM5", vatios:120},
+  ],
+  ram: [
+    {nombre:"Kit DDR4", tipo:"DDR4"},
+    {nombre:"Kit DDR5", tipo:"DDR5"},
+  ],
+  disco: [
+    {nombre:"SSD M.2 SATA", protocolo:"SATA"},
+    {nombre:"SSD M.2 NVMe", protocolo:"NVMe"},
+  ],
+  caja: [
+    {nombre:"Caja torre · ATX y microATX · GPU hasta 330 mm", formatos:["ATX","microATX"], limite:330},
+    {nombre:"Caja compacta · microATX · GPU hasta 260 mm", formatos:["microATX"], limite:260},
+  ],
+  gpu: [
+    {nombre:"GPU corta · 220 mm · 90 W · sin alimentación auxiliar", longitud:220, vatios:90, conectores:0},
+    {nombre:"GPU larga · 295 mm · 240 W · 2 conectores PCIe de 8 pines", longitud:295, vatios:240, conectores:2},
+  ],
+  fuente: [
+    {nombre:"Fuente 400 W · 1 conector PCIe de 8 pines", vatios:400, conectores:1},
+    {nombre:"Fuente 650 W · 2 conectores PCIe de 8 pines", vatios:650, conectores:2},
+  ],
+};
+
+function evaluar({placa,cpu,ram,disco,caja,gpu,fuente}) {
+  const consumo = cpu.vatios + gpu.vatios + 45;
+  const objetivo = Math.ceil(consumo * 1.25);
+  const control = (titulo, pasa, detalle) => ({titulo, pasa, detalle});
+  const comprobaciones = [
+    control("Procesador y placa", cpu.socket === placa.socket, cpu.socket + " en una placa " + placa.socket + ". Deben coincidir."),
+    control("Generación de RAM", ram.tipo === placa.ram, "Módulo " + ram.tipo + ". La placa admite " + placa.ram + "."),
+    control("Almacenamiento M.2", placa.m2.includes(disco.protocolo), "El SSD usa " + disco.protocolo + " y la ranura admite " + placa.m2.join(" o ") + "."),
+    control("Formato de la placa", caja.formatos.includes(placa.formato), "Placa " + placa.formato + ". Formatos admitidos por la caja: " + caja.formatos.join(", ") + "."),
+    control("Longitud de la gráfica", gpu.longitud <= caja.limite, gpu.longitud + " mm de gráfica frente a " + caja.limite + " mm disponibles."),
+    control("Conectores de la gráfica", gpu.conectores <= fuente.conectores, "La GPU requiere " + gpu.conectores + " conectores PCIe de 8 pines. La fuente aporta " + fuente.conectores + "."),
+    control("Margen de la fuente", objetivo <= fuente.vatios, "Objetivo didáctico: " + objetivo + " W. Potencia indicada: " + fuente.vatios + " W."),
+  ];
+  return {consumo, objetivo, comprobaciones};
+}
+
+const retos = {
+  base: {piezas:{}, texto:"Revisa por qué encaja cada pieza del montaje inicial."},
+  gpu: {piezas:{gpu:1}, conservar:"gpu", texto:"Conserva la GPU larga. Revisa qué cambia al instalarla en el equipo de partida."},
+  caja: {piezas:{caja:1,gpu:1,fuente:1}, conservar:"caja", texto:"Conserva la caja compacta. El montaje inicial tiene una placa ATX y una GPU larga."},
+};
+const field = id => document.getElementById(id);
+for (const [id, opciones] of Object.entries(catalogo)) {
+  field(id).replaceChildren(...opciones.map((pieza,i)=>new Option(pieza.nombre,i)));
+}
+function limpiar(mensaje) {
+  field("estado").textContent = mensaje;
+  field("potencia").hidden = true;
+  field("comprobaciones").replaceChildren();
+}
+function cargar() {
+  const reto = retos[field("caso").value];
+  field("consigna").textContent = reto.texto;
+  for (const id of Object.keys(catalogo)) field(id).value = String(reto.piezas[id] ?? 0);
+  limpiar("Comprueba el montaje para ver los resultados.");
+}
+field("montaje").addEventListener("change", event => {
+  if (event.target.id === "caso") cargar();
+  else limpiar("La configuración ha cambiado. Vuelve a comprobar el montaje.");
+});
+field("montaje").addEventListener("submit", event => {
+  event.preventDefault();
+  const piezas = Object.fromEntries(Object.entries(catalogo).map(([id,opciones])=>[id,opciones[Number(field(id).value)]]));
+  const {consumo,objetivo,comprobaciones} = evaluar(piezas);
+  const fallos = comprobaciones.filter(c=>!c.pasa).length;
+  field("estado").textContent = fallos ? "Incompatibilidades: " + fallos + " de " + comprobaciones.length + " comprobaciones." : "Montaje compatible en las siete comprobaciones del simulador.";
+  const reto = retos[field("caso").value];
+  if (reto.conservar && Number(field(reto.conservar).value) !== reto.piezas[reto.conservar]) {
+    field("estado").textContent += " Has cambiado la pieza que pide conservar el reto.";
+  }
+  field("potencia").textContent = "Consumo estimado: " + consumo + " W. Objetivo con margen: " + objetivo + " W.";
+  field("potencia").hidden = false;
+  field("comprobaciones").replaceChildren(...comprobaciones.map(({titulo,pasa,detalle}) => {
+    const item = document.createElement("li");
+    const encabezado = document.createElement("strong");
+    const texto = document.createElement("span");
+    item.className = pasa ? "ok" : "ko";
+    encabezado.textContent = (pasa ? "Compatible · " : "Revisar · ") + titulo;
+    texto.textContent = detalle;
+    item.append(encabezado,texto);
+    return item;
+  }));
+});
+cargar();
+</script>
+</body>
+</html>
