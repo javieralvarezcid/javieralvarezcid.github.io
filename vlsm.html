@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de subredes IPv4 y VLSM | Javier Álvarez Cid</title>
+<meta name="description" content="Práctica de redes para Formación Profesional. Reparte un bloque IPv4 con VLSM y comprueba máscaras, rangos de hosts y difusión.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/vlsm.html">
+<style>
+:root{font:1rem/1.55 system-ui,sans-serif;background:#f4f3e9;color:#172e28;--green:#165645;--line:#c9d0c4;--panel:#fffdf6}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:.2em}:focus-visible{outline:3px solid #ad451b;outline-offset:3px}
+.wrap{width:min(72rem,100% - 2rem);margin-inline:auto}header,footer{border-block:1px solid var(--line);padding:.8rem 0}nav,.botones{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}nav{justify-content:space-between}
+.hero{padding:clamp(2rem,6vw,4rem) 0 1.4rem}.hero p{max-width:65ch}h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.03em;margin:0 0 .45em}h1{font-size:clamp(2.35rem,6vw,4.7rem)}h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1.1rem;align-items:start;margin-bottom:1.2rem}.panel{padding:clamp(1rem,3vw,1.55rem);background:var(--panel);border:1px solid var(--line);border-radius:.55rem;min-width:0}
+label{display:block;font-weight:650}input,textarea,button{font:inherit;border:1px solid #647c70;padding:.55rem .65rem;border-radius:.3rem;min-height:44px}input,textarea{width:100%;margin-bottom:.75rem;color:#172e28;background:white}textarea{resize:vertical}button{cursor:pointer;background:var(--green);color:white;font-weight:700}.secundario{background:white;color:var(--green)}
+#estado{font-weight:750}.error{color:#8f2f24}.tabla{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;white-space:nowrap}tbody th{max-width:18rem;white-space:normal;overflow-wrap:anywhere}caption{text-align:left;font-weight:700;margin-bottom:.3rem}meter{width:100%;height:1.5rem}.nota{margin-bottom:2rem}.skip{position:absolute;background:white;padding:.5rem}.skip:not(:focus){clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><nav class="wrap" aria-label="Principal"><strong>Javier Álvarez Cid</strong><a href="index.html#aula">Volver al aula de FP</a></nav></header>
+<main class="wrap" id="contenido">
+<div class="hero"><h1>Planificador de subredes IPv4</h1><p>Reparte un bloque entre redes de distintos tamaños con VLSM. Calcula primero una propuesta a mano y comprueba después la máscara, el rango de hosts y la dirección de difusión.</p></div>
+<noscript><p>Activa JavaScript para calcular las subredes.</p></noscript>
+<div class="grid">
+<form class="panel" id="plan"><h2>Datos del ejercicio</h2>
+<label for="bloque">Bloque IPv4 en notación CIDR</label><input id="bloque" value="192.168.10.0/24" required maxlength="18" spellcheck="false">
+<label for="peticiones">Redes y hosts necesarios</label><p id="formato">Escribe una red por línea, con el nombre y la cantidad de hosts separados por una coma.</p><textarea id="peticiones" rows="6" maxlength="2500" aria-describedby="formato" required>Aula, 60
+Docencia, 28
+Impresoras, 6</textarea>
+<div class="botones"><button>Calcular subredes</button><button type="button" class="secundario" id="ejemplo">Cargar ejemplo</button><button type="button" class="secundario" id="reto">Cargar reto /26</button></div>
+</form>
+<section class="panel" aria-labelledby="resultado"><h2 id="resultado">Resultado</h2><p id="estado" role="status">Introduce los datos y calcula las subredes.</p><div id="uso" hidden><label for="ocupacion">Ocupación del bloque</label><meter id="ocupacion" min="0" max="1" value="0"></meter><p id="reserva"></p></div></section>
+</div>
+<section class="panel nota" id="detalle" aria-labelledby="asignacion" hidden><h2 id="asignacion">Asignación</h2><div class="tabla" role="region" aria-label="Tabla desplazable de subredes" tabindex="0"><table><caption>Subredes de mayor a menor tamaño</caption><thead><tr><th scope="col">Red</th><th scope="col">Hosts pedidos</th><th scope="col">Hosts útiles</th><th scope="col">Red y prefijo</th><th scope="col">Máscara</th><th scope="col">Primer host</th><th scope="col">Último host</th><th scope="col">Difusión</th></tr></thead><tbody id="filas"></tbody></table></div></section>
+<section class="nota"><h2>Cómo se calcula</h2><p>Se reserva un bloque de potencia de dos para cada red, sumando dos direcciones a los hosts pedidos para red y difusión. Se asignan primero los bloques grandes. Esta práctica usa subredes convencionales hasta /30.</p><p><strong>Reto.</strong> Carga el bloque /26. La suma de hosts solicitados parece caber. Explica por qué la asignación falla y encuentra el bloque menor que la admite.</p></section>
+</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer>
+<script>
+"use strict";
+const IPV4_SIZE = 2 ** 32;
+
+function formatIPv4(value) {
+  return [24, 16, 8, 0].map(shift => (value >>> shift) & 255).join(".");
+}
+
+function planVlsm(cidr, requirements) {
+  const match = /^(\d{1,3}(?:\.\d{1,3}){3})\/(0|[1-9]\d?)$/.exec(cidr.trim());
+  if (!match) throw new Error("Introduce una dirección IPv4 y su prefijo, como 192.168.10.0/24.");
+  const parts = match[1].split(".");
+  const prefix = Number(match[2]);
+  if (prefix > 30 || parts.some(x => Number(x) > 255 || /^0\d/.test(x))) {
+    throw new Error("Usa octetos de 0 a 255 sin ceros iniciales y un prefijo de 0 a 30.");
+  }
+  const address = parts.reduce((total, x) => total * 256 + Number(x), 0);
+  const size = 2 ** (32 - prefix);
+  const start = Math.floor(address / size) * size;
+  const lines = requirements.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!lines.length || lines.length > 30) throw new Error("Introduce de 1 a 30 redes.");
+  const names = new Set();
+  const segments = lines.map((line, index) => {
+    const row = /^([^,]{1,60}),\s*([1-9]\d{0,9})$/.exec(line);
+    if (!row || !row[1].trim() || Number(row[2]) > IPV4_SIZE - 2) {
+      throw new Error("Revisa la línea " + (index + 1) + ". Escribe un nombre seguido de coma y una cantidad válida de hosts.");
+    }
+    const name = row[1].trim();
+    if (names.has(name)) throw new Error("El nombre se repite: " + name);
+    names.add(name);
+    const hosts = Number(row[2]);
+    const bits = Math.max(2, Math.ceil(Math.log2(hosts + 2)));
+    return {name, hosts, bits, size: 2 ** bits};
+  }).sort((a, b) => b.size - a.size);
+  const needed = segments.reduce((total, row) => total + row.size, 0);
+  if (needed > size) throw new Error("Hacen falta " + needed + " direcciones y el bloque solo tiene " + size + ".");
+  let next = start;
+  const subnets = segments.map(row => {
+    const network = next;
+    next += row.size;
+    return {
+      name: row.name, hosts: row.hosts, capacity: row.size - 2,
+      cidr: formatIPv4(network) + "/" + (32 - row.bits),
+      mask: formatIPv4(IPV4_SIZE - row.size),
+      first: formatIPv4(network + 1), last: formatIPv4(next - 2),
+      broadcast: formatIPv4(next - 1),
+    };
+  });
+  return {block: formatIPv4(start) + "/" + prefix, normalized: start !== address,
+          total: size, used: needed, remaining: size - needed, subnets};
+}
+
+const field = id => document.getElementById(id);
+function clearResult() {
+  field("estado").className = "";
+  field("estado").textContent = "Calcula las subredes para actualizar el resultado.";
+  field("uso").hidden = true;
+  field("detalle").hidden = true;
+  field("filas").replaceChildren();
+}
+function loadExample(block, rows) {
+  field("bloque").value = block;
+  field("peticiones").value = rows;
+  clearResult();
+}
+field("ejemplo").addEventListener("click",()=>loadExample("192.168.10.0/24","Aula, 60\nDocencia, 28\nImpresoras, 6"));
+field("reto").addEventListener("click",()=>loadExample("192.168.10.0/26","Aula, 30\nDocencia, 20\nImpresoras, 6"));
+field("plan").addEventListener("input",clearResult);
+field("plan").addEventListener("submit",event=>{
+  event.preventDefault();
+  clearResult();
+  try {
+    const plan = planVlsm(field("bloque").value,field("peticiones").value);
+    const prefix = plan.normalized ? "Bloque ajustado a su dirección de red: " : "Bloque: ";
+    field("estado").textContent = prefix + plan.block + ". Subredes asignadas: " + plan.subnets.length + ".";
+    field("ocupacion").max = plan.total;
+    field("ocupacion").value = plan.used;
+    field("reserva").textContent = plan.used + " direcciones asignadas de " + plan.total + ". Quedan " + plan.remaining + " sin asignar.";
+    field("filas").replaceChildren(...plan.subnets.map(row=>{
+      const tr = document.createElement("tr");
+      const title = document.createElement("th");
+      title.scope = "row";
+      title.textContent = row.name;
+      tr.append(title);
+      for (const key of ["hosts","capacity","cidr","mask","first","last","broadcast"]) {
+        const cell = document.createElement("td");
+        cell.textContent = row[key];
+        tr.append(cell);
+      }
+      return tr;
+    }));
+    field("uso").hidden = false;
+    field("detalle").hidden = false;
+  } catch (error) {
+    field("estado").className = "error";
+    field("estado").textContent = error.message;
+  }
+});
+</script>
+</body>
+</html>
