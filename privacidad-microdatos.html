@@ -183,7 +183,7 @@ function runPrivacyLab() {
     summary.textContent = `Se conservan ${result.kept} de ${records.length} registros. Se excluyen ${rejected}.`;
     notes.textContent = result.minimum === null
       ? `Los ${result.small} grupos quedan por debajo de k = ${k}. La configuración no retiene registros.`
-      : `El menor grupo conservado tiene ${result.minimum} registros. ${result.small} grupos de partida quedan por debajo de k = ${k}. ${result.homogeneous} grupos conservados comparten una única modalidad.`;
+      : `El menor grupo conservado tiene ${result.minimum} registros. De los grupos de partida, ${result.small} quedan por debajo de k = ${k}. Entre los grupos conservados, hay ${result.homogeneous} con una única modalidad.`;
   }
   form.addEventListener('change', render);
   document.querySelector('#restaurar').addEventListener('click', () => { form.reset(); render(); });
