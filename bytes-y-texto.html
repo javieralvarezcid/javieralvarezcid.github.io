@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informática Básica · Texto, bytes y UTF-8 | Javier Álvarez Cid</title>
+<meta name="description" content="Cuaderno de aprendizaje de Javier Álvarez Cid. Inspecciona los bytes UTF-8 de un texto y compara sus formas normalizadas.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/bytes-y-texto.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(63rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:72ch}
+nav,.acciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+label{display:block;font-weight:650}textarea,button{font:inherit;padding:.35rem .55rem;max-width:100%;border:1px solid #607c71;border-radius:.3rem}
+button{color:white;background:#165645;cursor:pointer}textarea{width:100%;display:block}output{display:block;font-weight:650;margin-top:.5rem}
+pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<header>
+<h1>Del texto a los bytes</h1>
+<p>Javier Álvarez Cid · Informática Básica, Universidad de Alicante</p>
+<p>Me sirve para recordar qué guardamos cuando escribimos texto. Distingo lo que vemos en pantalla, los puntos de código de Unicode y los bytes que se escribirían en un archivo UTF-8.</p>
+<nav aria-label="Descargas y documentación"><a href="bytes-y-texto.html" download="bytes-y-texto.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/bytes-y-texto.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc3629.html">UTF-8</a><a href="https://www.unicode.org/reports/tr15/">Normalización Unicode</a></nav>
+</header>
+<section>
+<h2>Inspeccionar un texto</h2>
+<label for="entrada">Texto de ejemplo</label><textarea id="entrada" rows="3" maxlength="120" spellcheck="false">café</textarea>
+<div class="acciones"><button type="button" id="compuesto">Cargar café compuesto</button><button type="button" id="descompuesto">Cargar café descompuesto</button><button type="button" id="emoji">Cargar símbolo</button><button type="button" id="guardar">Descargar texto original</button></div>
+<output id="estado" aria-live="polite"></output>
+<h3>Original</h3><pre id="original"></pre>
+<h3>Versión normalizada en NFC</h3><pre id="normalizado"></pre>
+</section>
+<section>
+<h2>Qué conviene recordar</h2>
+<ul>
+<li>Prueba las dos formas de «café». La forma compuesta usa U+00E9 para «é». La otra usa U+0065 y U+0301, una letra y una marca combinante.</li>
+<li>Una secuencia puede verse igual y tener bytes distintos. NFC permite comparar representaciones canónicamente equivalentes. Conserva los bytes originales cuando lo que importa es la integridad del archivo.</li>
+<li>Con el símbolo 🙂 se observa un punto de código y cuatro bytes en UTF-8. Contar puntos de código y contar caracteres tal como se perciben en pantalla son operaciones distintas.</li>
+</ul>
+<p>La práctica analiza texto del navegador. La descarga guarda los bytes UTF-8 mostrados para el texto original. Puedes usar el HTML sin conexión y leer el código comentado.</p>
+</section>
+<footer><p>Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const id = nombre => document.getElementById(nombre);
+const codificador = new TextEncoder();
+const hex = (n, longitud) => n.toString(16).toUpperCase().padStart(longitud, '0');
+
+function inspeccionar(texto) {
+    // for...of recorre los puntos de código, incluidos los que usan dos unidades UTF-16.
+    const puntos = [];
+    for (const caracter of texto) puntos.push('U+' + hex(caracter.codePointAt(0), 4));
+    return {puntos, bytes:codificador.encode(texto)};
+}
+
+function mostrar(idSalida, datos) {
+    const bytesHex = Array.from(datos.bytes, byte => hex(byte, 2));
+    id(idSalida).textContent = [
+        (datos.puntos.length === 1 ? '1 punto de código' : datos.puntos.length + ' puntos de código') + ' · ' +
+        (datos.bytes.length === 1 ? '1 byte' : datos.bytes.length + ' bytes'),
+        '',
+        'Unicode: ' + (datos.puntos.join(' ') || '—'),
+        'UTF-8:   ' + (bytesHex.join(' ') || '—')
+    ].join('\n');
+}
+
+function actualizar() {
+    const texto = id('entrada').value;
+    // NFC compone secuencias canónicamente equivalentes cuando corresponde.
+    const nfc = texto.normalize('NFC');
+    mostrar('original', inspeccionar(texto));
+    mostrar('normalizado', inspeccionar(nfc));
+    id('estado').textContent = texto === nfc ? 'La normalización NFC conserva esta secuencia.'
+        : 'La normalización NFC cambia la secuencia de puntos de código.';
+}
+function cargar(texto) {
+    id('entrada').value = texto;
+    actualizar();
+}
+id('entrada').addEventListener('input', actualizar);
+id('compuesto').addEventListener('click', () => cargar('café'));
+id('descompuesto').addEventListener('click', () => cargar('cafe\u0301'));
+id('emoji').addEventListener('click', () => cargar('🙂'));
+id('guardar').addEventListener('click', () => {
+    const bytes = inspeccionar(id('entrada').value).bytes;
+    const url = URL.createObjectURL(new Blob([bytes], {type:'text/plain;charset=utf-8'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'texto-original.txt';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+actualizar();
+</script>
+</body></html>
