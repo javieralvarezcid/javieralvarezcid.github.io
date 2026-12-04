@@ -157,16 +157,16 @@ function montarAulaVisual() {
   const lienzo=el('lienzo');
   const dibujo=lienzo.getContext('2d');
   const ancho=72,radio=7,linea=162;
-  let barra=160,x=25,y=8,aciertos=0,intentos=0,animacion=0,ultimo=0;
+  let barra=160,x=25,y=8,aciertos=0,intentos=0,temporizador=0;
   function pintarJuego(){
     dibujo.clearRect(0,0,lienzo.width,lienzo.height);
     dibujo.fillStyle='#147354';dibujo.fillRect(barra,linea,ancho,9);
     dibujo.fillStyle='#bb4b2d';dibujo.beginPath();dibujo.arc(x,y,radio,0,Math.PI*2);dibujo.fill();
   }
   function mover(valor){barra=Math.max(0,Math.min(lienzo.width-ancho,valor));pintarJuego();}
-  function paso(ahora){
-    y+=Math.min(32,ahora-ultimo)*0.15;
-    ultimo=ahora;
+  // Cada pulso mueve el punto unos píxeles, como en el control Timer.
+  function paso(){
+    y+=4;
     if(y+radio>=linea){
       intentos++;
       if(capturado(x,radio,barra,ancho))aciertos++;
@@ -175,16 +175,15 @@ function montarAulaVisual() {
       x=sortear(radio,lienzo.width-radio);
     }
     pintarJuego();
-    animacion=intentos<10?requestAnimationFrame(paso):0;
+    if(intentos>=10){clearInterval(temporizador);temporizador=0;}
   }
   el('empezar-juego').addEventListener('click',()=>{
-    cancelAnimationFrame(animacion);
+    clearInterval(temporizador);
     aciertos=0;intentos=0;y=8;x=sortear(radio,lienzo.width-radio);
     texto('marcador','Aciertos 0 de 0');
-    ultimo=performance.now();
-    animacion=requestAnimationFrame(paso);
+    temporizador=setInterval(paso,30);
   });
-  el('detener-juego').addEventListener('click',()=>{cancelAnimationFrame(animacion);animacion=0;});
+  el('detener-juego').addEventListener('click',()=>{clearInterval(temporizador);temporizador=0;});
   for(const [id,pasoLateral] of [['izquierda',-24],['derecha',24]])el(id).addEventListener('click',()=>mover(barra+pasoLateral));
   lienzo.addEventListener('pointermove',event=>{
     const rect=lienzo.getBoundingClientRect();
