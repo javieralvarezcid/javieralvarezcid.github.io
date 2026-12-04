@@ -6,6 +6,8 @@
 <meta property="og:type" content="article"><meta property="og:title" content="TFM de auditoría de ciberseguridad | Javier Álvarez Cid"><meta property="og:description" content="Del alcance y la evidencia al plan de mejora, con una demostración reproducible."><meta property="og:url" content="https://javieralvarezcid.github.io/tfm-auditoria.html">
 <style>
 :root{font:1rem/1.65 system-ui,sans-serif;background:#f4f3e9;color:#172e28;--green:#165645;--line:#c9d0c4;--panel:#fffdf6}*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:.2em}:focus-visible{outline:3px solid #ad451b;outline-offset:3px}.wrap{width:min(70rem,100% - 2rem);margin-inline:auto}header,footer{border-block:1px solid var(--line);padding:.8rem 0}nav{display:flex;align-items:center;justify-content:space-between;gap:.55rem 1rem;flex-wrap:wrap}.hero{padding:clamp(2rem,7vw,5rem) 0 2rem}.hero p{max-width:65ch}h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.03em;margin:0 0 .45em}h1{font-size:clamp(2.6rem,6.8vw,5.7rem);max-width:20ch}h2{font-size:clamp(1.7rem,3.8vw,2.7rem)}h3{margin:0}section{border-top:1px solid var(--line);padding:1.8rem 0}.meta{color:var(--green);font-weight:750}.lead{font-size:1.15rem}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.9rem;padding:0;list-style-position:inside}.pasos li,.resultado{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1.2rem}.pasos h3{display:inline}.pasos p:last-child{margin-bottom:0}.tabla{overflow:auto}table{width:100%;min-width:42rem;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:.7rem;text-align:left;vertical-align:top}caption{text-align:left;font-weight:700;margin-bottom:.3rem}.resultado pre{overflow:auto;padding:.85rem;border-radius:.3rem;background:#e8eee6}.skip{position:absolute;background:white;padding:.5rem}.skip:not(:focus){clip-path:inset(50%)}
+
+.cierre-form label{display:block;font-weight:650;margin-top:.7rem}.cierre-form select,.cierre-form button,.cierre-form textarea{font:inherit;border:1px solid var(--green);border-radius:.35rem;padding:.45rem .65rem;background:var(--panel);color:inherit;max-width:100%}.cierre-form textarea{display:block;width:100%;margin-top:.35rem;font-family:ui-monospace,monospace;resize:vertical}.cierre-form button{cursor:pointer;background:var(--green);color:white}.cierre-form button[type=button]{color:var(--green);background:var(--panel)}.cierre-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}#estado-cierre{font-weight:650}
 </style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a><header><nav class="wrap" aria-label="Principal"><strong>Javier Álvarez Cid</strong><a href="index.html#proyectos">Volver a proyectos</a></nav></header>
 <main class="wrap" id="contenido">
@@ -24,7 +26,112 @@
 <tr><th scope="row">C03 · Segundo factor</th><td>Conforme en la cuenta de prueba. EV-FICT-03.</td><td>Sin acción pendiente</td><td>Registrar el resultado y repetir la comprobación si cambia la configuración.</td></tr>
 </tbody></table></div>
 <p>En C01, la recomendación se convierte en un ensayo reproducible. Se genera una copia, se simula el borrado de un registro y se restaura en una base independiente. La comprobación compara los registros recuperados con el estado esperado y ejecuta la verificación de integridad de SQLite.</p>
-<div class="resultado"><h3>Resultado del laboratorio sintético</h3><pre><code>{"estado": "restaurado", "registros_verificados": 2, "integrity_check": "ok"}</code></pre><a href="https://gitlab.com/javieralvarezcid/backup-sqlite/-/jobs/18606713157">Consultar la ejecución Docker en GitLab CI</a></div></section>
+<div class="resultado"><h3>Resultado del laboratorio sintético</h3><pre><code>{"estado": "restaurado", "registros_verificados": 2, "integrity_check": "ok"}</code></pre><a href="https://gitlab.com/javieralvarezcid/backup-sqlite/-/jobs/18641003878">Consultar la ejecución Docker en GitLab CI</a></div></section>
+<section aria-labelledby="cierre"><h2 id="cierre">¿Cuándo puedo cerrar el hallazgo de la copia?</h2>
+<p>En el caso ficticio, Operaciones demuestra la recuperación con un ensayo aislado. Para el cierre compruebo que se ejecutó la restauración, que se recuperaron los dos registros de prueba y que la revisión de la base terminó correctamente.</p>
+<p>El laboratorio compara los registros recuperados con los esperados y resume el resultado en JSON. Este ejercicio evalúa ese informe. La decisión de cierre también requiere registrar quién verificó la evidencia y cuándo.</p>
+<form id="prueba-cierre" class="cierre-form"><label for="ejemplo-cierre">Informe de ejemplo</label><div class="cierre-actions"><select id="ejemplo-cierre"><option value="incompleto">Informe incompleto</option><option value="completo">Restauración comprobada</option><option value="incidencia">Falta un registro</option></select><button id="cargar-informe" type="button">Cargar ejemplo</button></div>
+<label for="informe-cierre">Resultado del ensayo en JSON</label><textarea id="informe-cierre" name="informe" rows="6" spellcheck="false" required></textarea><div class="cierre-actions"><button type="submit">Evaluar informe</button></div></form>
+<noscript><p>Activa JavaScript para evaluar el informe en el navegador.</p></noscript><p id="estado-cierre" role="status" aria-live="polite"></p>
+<div id="resultado-cierre" hidden><div class="tabla" role="region" aria-label="Tabla de criterios de cierre" tabindex="0"><table><caption>Criterios del caso ficticio</caption><thead><tr><th scope="col">Comprobación</th><th scope="col">Esperado</th><th scope="col">Observado</th><th scope="col">Evaluación</th></tr></thead><tbody></tbody></table></div></div>
+<h3>Cómo lo comprobaría</h3><ol><li>Empiezo por el informe incompleto e identifico qué evidencia falta.</li><li>Cargo la restauración comprobada y contrasto los tres campos con la ejecución del laboratorio.</li><li>Cargo el informe que recupera un solo registro y dejo abierto el hallazgo.</li></ol>
+<h3>Qué me llevo</h3><p>El objetivo de la auditoría es poder justificar cada decisión. Si una prueba falla o falta evidencia, dejo registrada la próxima comprobación antes de dar el control por cerrado.</p>
+</section>
+<section aria-labelledby="recorrido-auditoria"><h2 id="recorrido-auditoria">De las prácticas a la auditoría</h2><ol>
+<li><a href="cuaderno-ciberseguridad.html#fundamentos">Evaluación de riesgos</a>. Empiezo por aclarar qué proceso quiero proteger y qué pasaría si perdiera sus datos.</li>
+<li><a href="cuaderno-ciberseguridad.html#integridad">Integridad de evidencias</a> y <a href="cuaderno-ciberseguridad.html#forense">cronología forense</a>. Conservo la huella y la procedencia de lo que voy a revisar.</li>
+<li><a href="cuaderno-ciberseguridad.html#controles">Registro de controles</a>. Vinculo la observación con el riesgo, la acción correctiva y un criterio de cierre.</li>
+<li><a href="cuaderno-ciberseguridad.html#sqlite">Ensayo de restauración</a>. Repito la comprobación y guardo un resultado que otra persona pueda revisar.</li>
+</ol></section>
 <section aria-labelledby="codigo"><h2 id="codigo">Código para reproducir el ejemplo</h2><ul><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Registro de controles</a>. Ejecuta <code>python3 auditoria.py ejemplo.csv</code> desde su carpeta. El ejemplo devuelve tres controles, uno conforme y dos acciones, con prioridades 9 y 4.</li><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Integridad de evidencias con SHA-256</a>. Comprueba archivos o carpetas contra una huella o un manifiesto de referencia.</li><li><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Laboratorio de restauración SQLite</a>. Incluye el ensayo sintético, pruebas automatizadas y el Dockerfile.</li></ul></section>
 <p><a href="cuaderno-ciberseguridad.html#tfm">Leer el propósito y la conclusión en mi cuaderno</a></p>
-</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer></body></html>
+</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer><script>
+const criteria = [
+  {
+    "field": "estado",
+    "label": "Restauración ejecutada",
+    "expected": "restaurado"
+  },
+  {
+    "field": "registros_verificados",
+    "label": "Registros esperados recuperados",
+    "expected": 2
+  },
+  {
+    "field": "integrity_check",
+    "label": "Estructura de la base verificada",
+    "expected": "ok"
+  }
+];
+const samples = {
+  "completo": {
+    "estado": "restaurado",
+    "registros_verificados": 2,
+    "integrity_check": "ok"
+  },
+  "incompleto": {
+    "estado": "restaurado"
+  },
+  "incidencia": {
+    "estado": "restaurado",
+    "registros_verificados": 1,
+    "integrity_check": "ok"
+  }
+};
+function reviewRestore(report, criteria){
+  // El informe resume la prueba. Cada campo responde a una pregunta de cierre distinta.
+  if (!report || typeof report !== 'object' || Array.isArray(report)) throw new Error('Introduce un objeto JSON con el resultado del ensayo.');
+  const checks=criteria.map(({field,label,expected})=>{
+    const present=Object.hasOwn(report,field);
+    const actual=present?report[field]:null;
+    if(present&&(typeof actual!==typeof expected||(typeof expected==='number'&&(!Number.isSafeInteger(actual)||actual<0))||(typeof expected==='string'&&!actual.trim()))){
+      throw new Error(`El campo ${field} tiene un valor inválido.`);
+    }
+    return {label,expected,actual,result:!present?'Falta evidencia':actual===expected?'Coincide':'No coincide'};
+  });
+  // Un fallo observado tiene prioridad aunque otro campo todavía esté pendiente.
+  const state=checks.some(check=>check.result==='No coincide')?'Resultado fuera del criterio de cierre.':checks.some(check=>check.result==='Falta evidencia')?'Falta evidencia para evaluar todos los criterios.':'El informe satisface los criterios de cierre del ejemplo.';
+  return {checks,state};
+}
+
+function runRestoreReview(){
+  const form=document.querySelector('#prueba-cierre');
+  const input=form.elements.informe;
+  const status=document.querySelector('#estado-cierre');
+  const results=document.querySelector('#resultado-cierre');
+  const body=results.querySelector('tbody');
+  function show(){
+    body.replaceChildren();
+    results.hidden=true;
+    try{
+      const report=reviewRestore(JSON.parse(input.value),criteria);
+      for(const check of report.checks){
+        const row=body.insertRow();
+        const label=document.createElement('th');
+        label.scope='row';
+        label.textContent=check.label;
+        row.append(label);
+        for(const value of [check.expected,check.actual??'Sin dato',check.result])row.insertCell().textContent=String(value);
+      }
+      status.textContent=report.state;
+      results.hidden=false;
+    }catch(error){
+      status.textContent=`Informe inválido. ${error.message}`;
+    }
+  }
+  form.addEventListener('submit',event=>{event.preventDefault();show();});
+  form.addEventListener('input',()=>{
+    results.hidden=true;
+    status.textContent='Informe modificado. Pulsa Evaluar informe.';
+  });
+  document.querySelector('#cargar-informe').addEventListener('click',()=>{
+    const example=document.querySelector('#ejemplo-cierre').value;
+    input.value=JSON.stringify(samples[example],null,2);
+    show();
+  });
+  input.value=JSON.stringify(samples.incompleto,null,2);
+  show();
+}
+runRestoreReview();
+</script>
+</body></html>
