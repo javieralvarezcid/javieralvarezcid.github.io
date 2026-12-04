@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lógica Computacional · Tablas de verdad | Javier Álvarez Cid</title>
+<meta name="description" content="Cuaderno de aprendizaje de Javier Álvarez Cid. Comprueba inferencias y encuentra contraejemplos con tablas de verdad.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/logica-proposicional.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(63rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:72ch}
+nav,.acciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+label{display:block;font-weight:650}input,button{font:inherit;padding:.35rem .55rem;max-width:100%;border:1px solid #607c71;border-radius:.3rem}
+button{color:white;background:#165645;cursor:pointer;margin-top:.5rem}output{display:block;font-weight:650;margin-top:.5rem}
+table{width:100%;border-collapse:collapse}.tabla{overflow:auto;margin-top:1rem}th,td{text-align:start;padding:.25rem .4rem;border-bottom:1px solid #c9d0c4}.refuta{background:#ffeadc}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<header>
+<h1>Lógica Computacional · Tablas de verdad</h1>
+<p>Javier Álvarez Cid · Informática de Sistemas, Universidad de Alicante</p>
+<p>Me sirve para recordar qué significa que una conclusión se deduzca de unas premisas. Basta una combinación en la que todas las premisas sean verdaderas y la conclusión falsa para refutar el argumento.</p>
+<nav aria-label="Descargas y documentación"><a href="logica-proposicional.html" download="logica-proposicional.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/logica-proposicional.html">Ver código en GitHub</a><a href="https://forallx.openlogicproject.org/">Manual abierto de lógica formal</a></nav>
+</header>
+<section>
+<h2>Comprobar una inferencia</h2>
+<p id="sintaxis">Usa <code>A B C</code> como variables y <code>!</code> (no), <code>&amp;</code> (y), <code>|</code> (o), <code>&gt;</code> (implica), en ese orden de prioridad. Puedes usar paréntesis. Las implicaciones encadenadas se agrupan por la derecha.</p>
+<form id="consulta">
+<label for="p1">Primera premisa</label><input id="p1" value="A > B" maxlength="120" required aria-describedby="sintaxis">
+<label for="p2">Segunda premisa</label><input id="p2" value="A" maxlength="120" required>
+<label for="conclusion">Conclusión</label><input id="conclusion" value="B" maxlength="120" required>
+<div class="acciones"><button>Comprobar inferencia</button><button type="button" id="invalido">Cargar contraejemplo</button><button type="button" id="incompatible">Cargar premisas incompatibles</button></div>
+</form>
+<output id="estado" aria-live="polite"></output>
+<div class="tabla" role="region" aria-label="Tabla de verdad" tabindex="0"><table id="tabla" hidden><thead></thead><tbody></tbody></table></div>
+</section>
+<section>
+<h2>Qué conviene recordar</h2>
+<p>Con <code>A &gt; B</code> y <code>A</code>, se deduce <code>B</code>. Si parto de <code>A &gt; B</code> y <code>B</code>, la fila con A falsa y B verdadera refuta <code>A</code>. Con <code>A</code> y <code>!A</code> no hay ninguna fila que cumpla ambas premisas. El resultado es válido por vacuidad y conviene revisar esa incompatibilidad antes de interpretar el argumento.</p>
+<p>La práctica recorre todas las combinaciones de hasta tres variables. Se limita a lógica proposicional. Puedes descargar el HTML y leer el analizador comentado sin instalar herramientas.</p>
+</section>
+<footer><p>Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const id = nombre => document.getElementById(nombre);
+const prioridad = {'>':1, '|':2, '&':3};
+
+function leer(texto) {
+    const tokens = texto.replace(/\s+/g,'');
+    let i = 0;
+    function expresion(minimo) {
+        const inicio = tokens[i++];
+        let izquierda;
+        if (inicio === '!') izquierda = ['!', expresion(4)];
+        else if (inicio === '(') {
+            izquierda = expresion(1);
+            if (tokens[i++] !== ')') throw Error('Falta cerrar un paréntesis.');
+        } else if (inicio && 'ABC'.includes(inicio)) izquierda = [inicio];
+        else throw Error('Se esperaba una variable A, B o C, una negación o un paréntesis.');
+        // El mínimo hace que & y | agrupen a la izquierda y > a la derecha.
+        while (prioridad[tokens[i]] >= minimo) {
+            const operador = tokens[i++];
+            const derecha = expresion(prioridad[operador] + (operador === '>' ? 0 : 1));
+            izquierda = [operador, izquierda, derecha];
+        }
+        return izquierda;
+    }
+    const arbol = expresion(1);
+    if (i !== tokens.length) throw Error('Hay símbolos sobrantes o un operador no reconocido.');
+    return arbol;
+}
+
+function evaluar([op, izq, der], valores) {
+    switch (op) {
+        case '!': return !evaluar(izq, valores);
+        case '&': return evaluar(izq, valores) && evaluar(der, valores);
+        case '|': return evaluar(izq, valores) || evaluar(der, valores);
+        case '>': return !evaluar(izq, valores) || evaluar(der, valores);
+        default: return valores[op];
+    }
+}
+
+function analizar(formulas) {
+    const arboles = formulas.map(leer);
+    const variables = [...new Set(formulas.join('').match(/[ABC]/g))].sort();
+    const filas = [];
+    // Cada número del contador da una combinación de valores verdadero/falso.
+    for (let mascara=0; mascara < 2 ** variables.length; mascara++) {
+        const entradas = variables.map((_, i) => Boolean(mascara & (1 << i)));
+        const valores = Object.fromEntries(variables.map((v, i) => [v, entradas[i]]));
+        const [p1,p2,conclusion] = arboles.map(arbol => evaluar(arbol,valores));
+        filas.push({entradas, p1, p2, conclusion});
+    }
+    return {variables, filas};
+}
+
+function consultar() {
+    const tabla = id('tabla');
+    try {
+        const formulas = ['p1','p2','conclusion'].map(nombre => id(nombre).value);
+        const {variables, filas} = analizar(formulas);
+        const compatibles = filas.filter(f => f.p1 && f.p2);
+        id('estado').textContent = compatibles.length === 0 ? 'Válida por vacuidad. Las premisas son incompatibles.'
+            : compatibles.some(f => !f.conclusion) ? 'Inferencia inválida. La tabla señala los contraejemplos.'
+            : 'Inferencia válida. La conclusión es verdadera siempre que lo son ambas premisas.';
+        const fila = (valores, etiqueta) => {
+            const tr = document.createElement('tr');
+            for (const valor of valores) {
+                const celda = document.createElement(etiqueta);
+                if (etiqueta === 'th') celda.scope = 'col';
+                celda.textContent = valor;
+                tr.append(celda);
+            }
+            return tr;
+        };
+        tabla.tHead.replaceChildren(fila([...variables,'Premisa 1','Premisa 2','Conclusión','Resultado'],'th'));
+        tabla.tBodies[0].replaceChildren(...filas.map(f => {
+            const refuta = f.p1 && f.p2 && !f.conclusion;
+            const tr = fila([...([...f.entradas,f.p1,f.p2,f.conclusion].map(v=>v?'V':'F')), refuta ? 'Contraejemplo' : '—'],'td');
+            if (refuta) tr.className = 'refuta';
+            return tr;
+        }));
+        tabla.hidden = false;
+    } catch (error) {
+        tabla.hidden = true;
+        id('estado').textContent = error.message;
+    }
+}
+function cargar(p1,p2,conclusion) {
+    id('p1').value = p1;
+    id('p2').value = p2;
+    id('conclusion').value = conclusion;
+    consultar();
+}
+id('consulta').addEventListener('submit', evento => { evento.preventDefault(); consultar(); });
+id('invalido').addEventListener('click', () => cargar('A > B','B','A'));
+id('incompatible').addEventListener('click', () => cargar('A','!A','B'));
+consultar();
+</script>
+</body></html>
