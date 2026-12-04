@@ -3,65 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informática de Gestión en la UMH | Javier Álvarez Cid</title>
-<meta name="description" content="La etapa de Javier Álvarez Cid en la UMH y prácticas de la UMH y la UA con ajedrez en Java, autómatas en C, SQL, redes y Condor.">
+<title>Prácticas de informática | Javier Álvarez Cid</title>
+<meta name="description" content="Cuaderno de prácticas de programación, sistemas, datos, ciberseguridad y hardware de Javier Álvarez Cid.">
 <link rel="canonical" href="https://javieralvarezcid.github.io/informatica-gestion-umh.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
 main{width:min(69rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
-h1,h2{line-height:1.13}h1{font-size:clamp(2rem,6vw,4rem);max-width:19ch}p{max-width:72ch}
-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.1rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem;scroll-margin-top:1rem}
+h1,h2{line-height:1.13}h1{font-size:clamp(1.85rem,4vw,2.7rem);margin:.55rem 0}h2{font-size:clamp(1.3rem,3vw,1.65rem)}p{max-width:72ch}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:.8rem 0;padding:.85rem 1rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem;scroll-margin-top:1rem}
 section h2{margin-top:0}button,input,select{font:inherit;padding:.25rem .55rem;max-width:100%;margin:.2rem 0;border:1px solid #607c71;border-radius:.3rem}
 button{color:white;background:#165645;cursor:pointer}label{display:block}input,select{display:block}output{display:block;font-weight:650;margin-top:.5rem;white-space:pre-line}
 pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}summary{cursor:pointer}code{overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+.indice{margin-bottom:1rem}.area ul{margin:.45rem 0;padding-inline-start:1.2rem}.area li+li{margin-top:.25rem}details{scroll-margin-top:.75rem;border-top:1px solid #c9d0c4;padding:.45rem 0}summary{font-weight:650}summary:focus-visible{outline-offset:3px}
 </style>
 </head>
-<body><main>
-<nav aria-label="Portfolio"><a href="index.html#trayectoria">Volver a mi trayectoria</a></nav>
-<header>
-<p>Javier Álvarez Cid · Escuela Politécnica Superior de Orihuela · 2003–2007</p>
-<h1>De Informática de Gestión en la UMH a Sistemas en la UA</h1>
-<p>Después de mis primeros programas en Visual Basic, empecé Ingeniería Técnica en Informática de Gestión en la Universidad Miguel Hernández. Allí fui pasando de escribir programas a plantearme cómo guardar datos, interpretar resultados y conectar equipos.</p>
-<p>Reúno aquí las prácticas que he reconstruido a partir de las asignaturas y de mis recuerdos, para volver a entender cómo programaba, organizaba datos y conectaba equipos. Cada ejemplo sirve como referencia y se puede contrastar con su código. Los datos del almacén son ficticios.</p>
-<p><a href="manuales-y-herramientas.html#universidad">Consultar manuales, libros y herramientas de las prácticas de la UMH y la UA</a>.</p>
-<nav aria-label="Descargas"><a href="informatica-gestion-umh.html" download>Descargar el laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Ver código en GitHub</a></nav>
-</header>
-<nav aria-label="Prácticas"><a href="#asignaturas">Asignaturas</a><a href="#ajedrez">Ajedrez</a><a href="#automata">Autómata</a><a href="#programacion">C y Java</a><a href="#sql">SQL</a><a href="#redes">Redes</a><a href="#condor">Condor</a></nav>
-
-<section id="asignaturas"><h2>De la UMH a la Universidad de Alicante</h2>
-<p><strong>UMH · Informática de Gestión.</strong> Fundamentos y Metodología de la Programación, Estructura de Datos, Programación Gráfica y Visual e Ingeniería del Software forman el punto de partida del ajedrez. Fundamentos de Base de Datos y Redes de Computadores se relacionan con el almacén SQL y el ejercicio de protocolos.</p>
-<p><strong>UA · Informática de Sistemas.</strong> En mi matrícula figuran Fundamentos de Programación I y II, Informática Básica, Lógica Computacional y Computabilidad. Redes, Bases de Datos I, Estructuras de Computadores y Diseño de Sistemas Software figuran entre las convalidaciones. El autómata en C enlaza programación con lógica y computabilidad. Las <a href="logica-proposicional.html">tablas de verdad e inferencias</a> sirven para retomar Lógica Computacional. En <a href="bytes-y-texto.html">Del texto a los bytes</a> recupero la representación de datos de Informática Básica.</p>
-<p>El <a href="estructura-computadores.html">laboratorio de CPU, lógica y diseño de software</a> conecta Estructura y Tecnología de Computadores de la UMH con Estructuras de Computadores y Diseño de Sistemas Software de la UA.</p>
-<p><a href="servidores-web.html">Administración de Servidores Web</a> lleva los protocolos a una tarea de operación: leer registros HTTP y comprobar cómo funciona la validación de caché.</p>
-<p>El <a href="bases-datos-prestamos.html">laboratorio de préstamos en SQLite</a> amplía Fundamentos de Base de Datos y Bases de Datos I con claves foráneas, restricciones y transacciones.</p>
-<p>En <a href="busqueda-vectores.html">búsqueda en vectores</a> retomo Estructura de Datos y comparo los pasos de la búsqueda lineal y la binaria.</p>
-<p>En <a href="reservas-material.html">Reservas de material</a> retomo Proyectos de Aplicaciones de Gestión con un programa de terminal que guarda inventario y reservas en SQLite.</p>
-<p>El <a href="apache-mysql.html">laboratorio de Apache y MySQL</a> recupera dos tecnologías de aquella etapa y enlaza la propuesta de prácticas web publicada por los docentes de la UMH en 2005.</p>
-<p>Las prácticas son reconstrucciones actuales. C y Java se usan como lenguajes de esta serie y los ejercicios muestran el tipo de problemas de programación básica que permiten resolver.</p>
-<p><a href="https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?plan=B205">Plan de estudios de Sistemas de la UA</a></p>
-</section>
-<section id="ajedrez"><h2>Ajedrez para dos jugadores en Java</h2>
-<p>Una práctica de vectores, clases, condiciones y eventos con una ventana Swing. El tablero guarda 64 posiciones. Para saber si una jugada es válida, el programa la ensaya en una copia y comprueba si el rey queda en jaque.</p>
-<nav aria-label="Ajedrez en Java"><a href="Ajedrez.java" download="Ajedrez.java">Descargar Ajedrez.java</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/Ajedrez.java">Leer código y pruebas</a><a href="https://dev.java/learn/">Java y JDK</a><a href="https://handbook.fide.com/chapter/e012023">Reglas de referencia de la FIDE</a></nav>
-<p>Guarda el archivo y abre una terminal en la misma carpeta. Con un JDK 11 o posterior y un entorno gráfico puedes abrir la partida. El segundo comando prueba el motor desde la terminal.</p>
-<pre><code>java Ajedrez.java
-java Ajedrez.java --probar</code></pre>
-<p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
-<p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
-<p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
-</section>
-<section id="automata"><h2>Computabilidad y Lógica · Un autómata en C</h2>
-<p>El programa lee una cadena binaria de izquierda a derecha y mantiene solo tres estados, los restos 0, 1 y 2 al dividir entre 3. Con cada bit calcula el siguiente resto. El resultado depende del último estado, así que no hace falta guardar ni convertir la cadena completa.</p>
-<p>Traza <code>110</code> a mano. Los estados que recorre son 0, 1, 0 y 0. Después prueba <code>101</code>, que deja resto 2. La entrada admite ceros y unos y exige al menos un bit.</p>
-<pre><code>cc -std=c99 -Wall -Wextra -o automata automata.c
-./automata 110
-./automata 101</code></pre>
-<nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
-<p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
-</section>
-
-<section id="programacion"><h2>Programación en C y Java</h2>
+<body><main id="asignaturas">
+<nav aria-label="Portfolio"><a href="index.html#aprendizaje">Volver al cuaderno</a><a href="manuales-y-herramientas.html">Manuales y herramientas</a></nav>
+<header><h1>Prácticas de informática</h1><p>Un recorrido por lo que fui aprendiendo en Bachillerato, en la UMH y la UA y en el máster. Las prácticas son reconstrucciones actuales con ejemplos reproducibles y datos ficticios cuando corresponde.</p></header>
+<nav class="indice" aria-label="Áreas de informática"><a href="#desarrollo">Desarrollo de software y programación</a>
+<a href="#sistemas">Sistemas, redes y cloud</a>
+<a href="#datos">Datos e inteligencia artificial</a>
+<a href="#seguridad">Ciberseguridad</a>
+<a href="#computacion">Ciencias de la computación y hardware</a></nav>
+<section class="area" id="desarrollo"><h2>Desarrollo de software y programación</h2><ul><li><a href="primeros-programas.html">Visual Basic y sus primeros ejercicios</a> · De los controles y eventos a un juego sencillo.</li>
+<li><a href="manuales-y-herramientas.html#c-cpp">Del código en C y C++ al ejecutable</a> · Compilar, ensamblar y enlazar.</li>
+<li><a href="estructura-computadores.html#diseno">Diseño de software</a> · Estados y comprobaciones de un préstamo.</li>
+<li><a href="https://www.saborlevante.es/javier-alvarez-cid.html">Sabor Levante</a> · Proyecto profesional de desarrollo y gestión web.</li></ul><details id="programacion"><summary>Programación en C y Java</summary>
 <p><a href="manuales-y-herramientas.html#c-cpp">C y C++: etapas de compilación, ensamblado y enlazado</a> · <a href="https://adoptium.net/temurin/releases/">Descargar un JDK gratuito para Java</a>.</p>
 <p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
 <form id="valor"><label for="unidades">Unidades de cable</label><input id="unidades" type="number" value="8" min="0" max="1000" required><button>Calcular valor del inventario</button><output aria-live="polite"></output></form>
@@ -71,9 +39,35 @@ java Ajedrez.java --probar</code></pre>
 java Inventario.java</code></pre>
 <nav aria-label="Herramientas de programación"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><a href="https://dev.java/learn/">JDK y guía de Java</a><button type="button" data-source="inventario.c">Descargar C</button><button type="button" data-source="Inventario.java">Descargar Java</button></nav>
 <p><strong>Límite.</strong> El HTML reproduce el cálculo en JavaScript. Los dos archivos descargables son los programas originales de esta reconstrucción. La orden de Java requiere JDK 11 o posterior.</p>
-</section>
-
-<section id="sql"><h2>Fundamentos de Base de Datos · SQL</h2>
+</details><details id="ajedrez"><summary>Ajedrez para dos jugadores en Java</summary>
+<p>Una práctica de vectores, clases, condiciones y eventos con una ventana Swing. El tablero guarda 64 posiciones. Para saber si una jugada es válida, el programa la ensaya en una copia y comprueba si el rey queda en jaque.</p>
+<nav aria-label="Ajedrez en Java"><a href="Ajedrez.java" download="Ajedrez.java">Descargar Ajedrez.java</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/Ajedrez.java">Leer código y pruebas</a><a href="https://dev.java/learn/">Java y JDK</a><a href="https://handbook.fide.com/chapter/e012023">Reglas de referencia de la FIDE</a></nav>
+<p>Guarda el archivo y abre una terminal en la misma carpeta. Con un JDK 11 o posterior y un entorno gráfico puedes abrir la partida. El segundo comando prueba el motor desde la terminal.</p>
+<pre><code>java Ajedrez.java
+java Ajedrez.java --probar</code></pre>
+<p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
+<p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
+<p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
+</details></section>
+<section class="area" id="sistemas"><h2>Sistemas, redes y cloud</h2><ul><li><a href="servidores-web.html">Registros HTTP y caché</a> · Lectura de accesos y validación con ETag.</li>
+<li><a href="apache-mysql.html">Apache y MySQL</a> · Sitios virtuales y consulta de un catálogo.</li>
+<li><a href="encaminamiento-ipv4.html">Encaminamiento IPv4</a> y <a href="vlsm.html">planificador VLSM</a> · Rutas y reparto de direcciones.</li>
+<li><a href="cuaderno-ciberseguridad.html#cloud">Controles de almacenamiento en la nube</a> y <a href="cuaderno-ciberseguridad.html#sqlite">ensayo de restauración en SQLite</a>.</li></ul><details id="redes"><summary>Redes de Computadores · ARP, IPv4, TCP y UDP</summary>
+<p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
+<label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
+<p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
+<p>Continúa con el <a href="encaminamiento-ipv4.html">laboratorio de encaminamiento IPv4</a> para ver cómo la puerta de enlace elige el siguiente salto.</p>
+<nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
+</details><details id="condor"><summary>Computación distribuida · Condor</summary>
+<p>De aquella etapa recuerdo haber visto una red Condor en el contexto de una colaboración con un profesor de la UMH en Elche. Aquí reconstruyo la idea de poner trabajos en cola y repartirlos entre equipos libres. El número de nodos y los tiempos son ficticios.</p>
+<form id="cola"><label for="nodos">Nodos disponibles</label><input id="nodos" type="number" value="2" min="1" max="4" required><button>Simular cola</button><output aria-live="polite"></output></form>
+<p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
+<p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
+<nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
+</details></section>
+<section class="area" id="datos"><h2>Datos e inteligencia artificial</h2><p>Prácticas de bases de datos y tratamiento de información.</p><ul><li><a href="bases-datos-prestamos.html">Préstamos en SQLite</a> · Claves, restricciones y transacciones.</li>
+<li><a href="reservas-material.html">Reservas de material</a> · Existencias y operaciones simultáneas.</li>
+<li><a href="privacidad-microdatos.html">Publicación de microdatos</a> · Reidentificación y pérdida de información.</li></ul><details id="sql"><summary>Fundamentos de Base de Datos · SQL</summary>
 <p>Separo los productos de sus movimientos. Una clave foránea vincula cada movimiento con su producto y una consulta con <code>LEFT JOIN</code> y <code>GROUP BY</code> reconstruye las existencias, incluso si un artículo carece de movimientos.</p>
 <label for="producto">Producto</label><select id="producto"><option value="0">Cable</option><option value="1">Adaptador</option><option value="2">Conector sin movimientos</option></select><output id="saldo" aria-live="polite"></output>
 <p>Descarga y ejecuta el SQL sobre una base temporal nueva. La consulta debe devolver 8 cables, 4 adaptadores y 0 conectores.</p>
@@ -81,25 +75,26 @@ java Inventario.java</code></pre>
 <nav aria-label="Herramientas de datos"><a href="https://sqlite.org/cli.html">Consola de SQLite</a><button type="button" data-source="almacen.sql">Descargar SQL</button></nav>
 <p>Para avanzar desde el inventario, prueba el <a href="bases-datos-prestamos.html">laboratorio de préstamos con transacciones en SQLite</a>.</p>
 <p><strong>Límite.</strong> La vista web reproduce el ejemplo con datos fijos. El archivo SQL sí crea tablas, aplica restricciones y lanza la consulta en SQLite.</p>
-</section>
-
-<section id="redes"><h2>Redes de Computadores · ARP, IPv4, TCP y UDP</h2>
-<p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
-<label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
-<p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
-<p>Continúa con el <a href="encaminamiento-ipv4.html">laboratorio de encaminamiento IPv4</a> para ver cómo la puerta de enlace elige el siguiente salto.</p>
-<nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
-</section>
-
-<section id="condor"><h2>Computación distribuida · Condor</h2>
-<p>De aquella etapa recuerdo haber visto una red Condor en el contexto de una colaboración con un profesor de la UMH en Elche. Aquí reconstruyo la idea de poner trabajos en cola y repartirlos entre equipos libres. El número de nodos y los tiempos son ficticios.</p>
-<form id="cola"><label for="nodos">Nodos disponibles</label><input id="nodos" type="number" value="2" min="1" max="4" required><button>Simular cola</button><output aria-live="polite"></output></form>
-<p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
-<p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
-<nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
-</section>
-
-<footer><p>Fuentes de contexto: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">plan oficial de estudios de la UMH publicado en el BOE</a> y documentación enlazada en las prácticas. Ejemplos y código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</details></section>
+<section class="area" id="seguridad"><h2>Ciberseguridad</h2><ul><li><a href="cuaderno-ciberseguridad.html">Cuaderno de ciberseguridad</a> · Prácticas y código del máster.</li>
+<li><a href="tfm-auditoria.html">Auditoría del TFM</a> y <a href="cuaderno-ciberseguridad.html#controles">registro de controles</a> · Evidencias y verificación de medidas.</li>
+<li><a href="auditoria-segmentacion.html">Segmentación</a>, <a href="fortificacion-sistemas.html">fortificación</a> y <a href="cuaderno-ciberseguridad.html#software">pruebas de autorización</a>.</li>
+<li><a href="cuaderno-ciberseguridad.html#forense">Cronología forense</a>, <a href="cuaderno-ciberseguridad.html#integridad">integridad de archivos</a> y <a href="blockchain-merkle.html">pruebas de Merkle</a>.</li>
+<li><a href="legislacion-proteccion-datos.html">Legislación y protección de datos</a>.</li></ul></section>
+<section class="area" id="computacion"><h2>Ciencias de la computación y hardware</h2><ul><li><a href="busqueda-vectores.html">Estructuras de datos</a> · Búsqueda lineal y binaria.</li>
+<li><a href="logica-proposicional.html">Lógica computacional</a> · Tablas de verdad e inferencias.</li>
+<li><a href="estructura-computadores.html">CPU y sumador</a> · Registros, instrucciones y acarreo.</li>
+<li><a href="bytes-y-texto.html">Representación de datos</a> · Unicode y UTF-8.</li>
+<li><a href="montaje.html">Compatibilidad de componentes</a> · Diagnóstico y montaje de un PC.</li></ul><details id="automata"><summary>Computabilidad y Lógica · Un autómata en C</summary>
+<p>El programa lee una cadena binaria de izquierda a derecha y mantiene solo tres estados, los restos 0, 1 y 2 al dividir entre 3. Con cada bit calcula el siguiente resto. El resultado depende del último estado, así que no hace falta guardar ni convertir la cadena completa.</p>
+<p>Traza <code>110</code> a mano. Los estados que recorre son 0, 1, 0 y 0. Después prueba <code>101</code>, que deja resto 2. La entrada admite ceros y unos y exige al menos un bit.</p>
+<pre><code>cc -std=c99 -Wall -Wextra -o automata automata.c
+./automata 110
+./automata 101</code></pre>
+<nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
+<p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
+</details></section>
+<footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
 <script type="text/plain" id="automata.c">
 /* SPDX-License-Identifier: Apache-2.0 */
@@ -272,5 +267,13 @@ document.querySelectorAll('button[data-source]').forEach(boton => {
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 });
+</script>
+<script>
+function abrirPracticaEnlazada() {
+    const objetivo = document.getElementById(location.hash.slice(1));
+    if (objetivo instanceof HTMLDetailsElement) objetivo.open = true;
+}
+window.addEventListener("hashchange", abrirPracticaEnlazada);
+abrirPracticaEnlazada();
 </script>
 </body></html>
