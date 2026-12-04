@@ -64,6 +64,21 @@ java Ajedrez.java --probar</code></pre>
 <p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
 <p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
 <nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
+</details><details id="planificacion-cpu"><summary>Sistemas Operativos · Planificación de CPU</summary>
+<p>Cuando varios procesos están listos y solo hay una CPU, el sistema decide cuál ejecuta primero y cuándo le toca al siguiente. En esta reconstrucción comparo <strong>FCFS</strong>, que atiende por orden de llegada hasta que cada proceso termina, con <strong>Round Robin</strong>, que concede un turno de duración limitada y devuelve a la cola al proceso si aún le queda trabajo.</p>
+<form id="cpu">
+<label for="rafagas-cpu">Tiempo de CPU de A, B y C, separado por comas</label>
+<input id="rafagas-cpu" value="8, 2, 1" pattern="\s*(0?[1-9]|1[0-9]|20)\s*,\s*(0?[1-9]|1[0-9]|20)\s*,\s*(0?[1-9]|1[0-9]|20)\s*" aria-describedby="ayuda-cpu" required>
+<p id="ayuda-cpu">Introduce tres enteros de 1 a 20. Los tres procesos llegan en el instante 0.</p>
+<label for="turno-cpu">Duración máxima del turno (quantum)</label>
+<input id="turno-cpu" type="number" min="1" max="20" value="2" required>
+<button>Comparar planificadores</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Con 8, 2 y 1, el proceso B empieza en el instante 8 con FCFS y en el 2 con Round Robin. Cambia el turno a 8 y fíjate en cómo coinciden las dos secuencias. La respuesta mide cuándo recibe CPU por primera vez cada proceso. La finalización indica cuándo termina. Ambas se cuentan desde la llegada.</p>
+<p><strong>Límite.</strong> El modelo usa una CPU, una sola ráfaga por proceso y cambios de turno sin coste. Sirve para seguir la cola a mano. Un sistema real también tiene procesos que llegan más tarde, se bloquean por entrada/salida o compiten con distintas prioridades.</p>
+<nav aria-label="Fuentes y código de planificación"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan de estudios público de la UMH</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Manual abierto OSTEP · Planificación</a><button type="button" data-source="planificacion-cpu.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>El navegador ejecuta el mismo motor que se descarga. Para usarlo en una terminal con Node.js, guarda el archivo en la carpeta actual y ejecuta:</p>
+<pre><code>node -e "const {compararCPU}=require('./planificacion-cpu.js'); console.dir(compararCPU([8,2,1],2),{depth:null})"</code></pre>
 </details></section>
 <section class="area" id="datos"><h2>Datos e inteligencia artificial</h2><p>Prácticas de bases de datos y tratamiento de información.</p><ul><li><a href="bases-datos-prestamos.html">Préstamos en SQLite</a> · Claves, restricciones y transacciones.</li>
 <li><a href="reservas-material.html">Reservas de material</a> · Existencias y operaciones simultáneas.</li>
@@ -212,6 +227,45 @@ error = trabajo-$(Cluster)-$(Process).err
 log = lote-$(Cluster).log
 queue 4
 </script>
+<script id="planificacion-cpu.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function compararCPU(rafagas, quantum) {
+    const duracionValida = valor => Number.isInteger(valor) && valor >= 1 && valor <= 20;
+    if (!Array.isArray(rafagas) || rafagas.length !== 3 ||
+        !Array.from(rafagas).every(duracionValida) || !duracionValida(quantum)) {
+        throw new RangeError('Indica tres ráfagas y un quantum de 1 a 20.');
+    }
+
+    function ejecutar(limiteTurno) {
+        const cola = rafagas.map((restante, indice) => ({
+            nombre: 'ABC'[indice], restante, respuesta: null, fin: null
+        }));
+        const procesos = cola.slice();
+        const tramos = [];
+        let reloj = 0;
+        while (cola.length) {
+            // El primero de la cola toma la CPU. Guardamos el instante de su primer turno.
+            const proceso = cola.shift();
+            proceso.respuesta ??= reloj;
+            const duracion = Math.min(limiteTurno, proceso.restante);
+            tramos.push({proceso: proceso.nombre, inicio: reloj, fin: reloj + duracion});
+            reloj += duracion;
+            proceso.restante -= duracion;
+            // Solo vuelve al final de la cola si todavía necesita más tiempo de CPU.
+            if (proceso.restante > 0) cola.push(proceso);
+            else proceso.fin = reloj;
+        }
+        return {tramos, metricas: procesos.map(({nombre, respuesta, fin}) => ({nombre, respuesta, fin}))};
+    }
+
+    // Con un turno que cubre cualquier ráfaga, cada proceso acaba antes de ceder la CPU.
+    return {FCFS: ejecutar(Math.max(...rafagas)), 'Round Robin': ejecutar(quantum)};
+}
+
+if (typeof module !== 'undefined') module.exports = {compararCPU};
+</script>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -227,6 +281,16 @@ function conectar(id, calcular) {
     });
     actualizar();
 }
+
+conectar('cpu', () => {
+    const rafagas = byId('rafagas-cpu').value.split(',').map(Number);
+    const resultados = compararCPU(rafagas, byId('turno-cpu').valueAsNumber);
+    return Object.entries(resultados).map(([politica, {tramos, metricas}]) => {
+        const secuencia = tramos.map(({proceso, inicio, fin}) => proceso + ' ' + inicio + '–' + fin);
+        const tiempos = metricas.map(({nombre, respuesta, fin}) => nombre + ' responde en ' + respuesta + ' y termina en ' + fin);
+        return politica + '\n' + secuencia.join(' · ') + '\n' + tiempos.join(' · ');
+    }).join('\n\n');
+});
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
 conectar('cola', () => {
