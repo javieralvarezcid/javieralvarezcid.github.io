@@ -21,6 +21,9 @@ li + li { margin-top: .5rem; }
 .menu { columns: 2 17rem; padding-left: 1.3rem; }
 .menu li { break-inside: avoid; }
 footer { margin-top: 2rem; }
+.ficha-uso { padding-inline-start: .9rem; border-inline-start: 3px solid #ccdae8; }
+.ficha-uso h3 { margin-bottom: .35rem; }
+.ficha-uso p { margin-block: .35rem .7rem; }
 </style>
 </head>
 <body><main id="inicio">
@@ -44,6 +47,8 @@ footer { margin-top: 2rem; }
 <li><a href="#montaje">Simulador de montaje y diagnóstico de PC</a></li></ul></nav>
 <section id="tfm" aria-labelledby="t-tfm">
 <h2 id="t-tfm">TFM de auditoría de ciberseguridad</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Me ayuda a decidir qué evidencia pedir antes de cerrar un hallazgo. <strong>Límite.</strong> Comprueba un informe ficticio. En una auditoría real hay que contrastar su origen y su contenido.</p>
+<p><a href="tfm-auditoria.html#cierre">Probar la demo</a> · <a href="tfm-auditoria.html" download="tfm-auditoria.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/tfm-auditoria.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p></div>
 <p>Quería poder explicar por qué una organización debía corregir un control y qué prueba permitiría darlo por resuelto. Después de delimitar el alcance, relacioné observaciones técnicas con riesgos y traduje los hallazgos en recomendaciones verificables. El ejemplo público recrea el procedimiento con una organización ficticia.</p>
 <ol><li><strong>Qué miro primero.</strong> Si existe una copia, busco evidencia de que se puede restaurar. Si hay una política de bloqueo o de segundo factor, busco una observación reproducible de su aplicación.</li></ol>
 
@@ -54,6 +59,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="fundamentos" aria-labelledby="t-fundamentos">
 <h2 id="t-fundamentos">Fundamentos de Ciberseguridad</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> MITRE ATT&amp;CK me da un vocabulario compartido. iptables filtra comunicaciones y Snort señala patrones de tráfico. <strong>Límite.</strong> Para confirmar un incidente o una regla hacen falta registros del entorno.</p><p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://netfilter.org/projects/iptables/">iptables</a> · <a href="https://www.snort.org/downloads">Snort</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/README.md#los-cuatro-retos-de-fundamentos-de-ciberseguridad">Leer el caso</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar casos y código ZIP</a></p></div>
 <p>El material de la asignatura me llevó del análisis de un problema a la comprobación de una medida defensiva. Las cuatro prácticas responden a preguntas distintas.</p>
 <ol><li><strong>1. Riesgos.</strong> Si me faltan tiempo y presupuesto, necesito decidir qué proteger primero. Identifiqué activos y consecuencias y usé una escala didáctica para ordenar medidas.</li>
 <li><strong>2. Criptografía.</strong> Una huella me sirve para contrastar bytes con una referencia. Si necesito acreditar quién firmó un documento, entra en juego la firma digital y la confianza en la clave correspondiente.</li>
@@ -65,6 +71,8 @@ footer { margin-top: 2rem; }
 </section>
 <section id="segmentacion" aria-labelledby="t-segmentacion">
 <h2 id="t-segmentacion">Laboratorio de Fundamentos y práctica de segmentación</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Cruza un CSV de eventos con una política de red y detecta controles sin evidencia. <strong>Límite.</strong> Solo revisa las filas que le doy.</p>
+<p><a href="auditoria-segmentacion.html#analisis">Probar la demo</a> · <a href="auditoria-segmentacion.html" download="auditoria-segmentacion.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/auditoria-segmentacion.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p><p>Herramientas de la práctica original · <a href="https://netfilter.org/projects/iptables/">iptables</a> · <a href="https://www.snort.org/downloads">Snort</a></p></div>
 <p>Del laboratorio he localizado el plan docente. Preparé una demostración independiente para averiguar qué registro permitiría confirmar si la red de invitados alcanzó la zona de gestión.</p>
 
 <h3>Cómo funciona el código</h3><p>El programa cruza cada evento del CSV con el resultado esperado del control. Si encuentra tráfico contrario a la política lo marca como discrepancia. Si falta un registro del control, muestra «Sin evidencia». El JSON conserva el número de línea para volver al dato original.</p>
@@ -73,6 +81,8 @@ footer { margin-top: 2rem; }
 </section>
 <section id="legislacion" aria-labelledby="t-legislacion">
 <h2 id="t-legislacion">Legislación y protección de datos</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Ayuda a revisar finalidad, campos, plazo y evidencia de borrado. <strong>Límite.</strong> Las reglas y los plazos del caso son didácticos. La evaluación jurídica requiere el contexto.</p>
+<p><a href="legislacion-proteccion-datos.html#practica">Probar la demo</a> · <a href="legislacion-proteccion-datos.html" download="legislacion-proteccion-datos.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/legislacion-proteccion-datos.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p></div>
 <p>Después de estudiar privacidad, servicios digitales y las figuras jurídicas que aparecen en incidentes, quise entender qué obligaciones pueden traducirse en decisiones técnicas.</p>
 <ol><li><strong>1. Protección de datos.</strong> Relacioné los datos tratados y los daños posibles con medidas de protección. Así puedo justificar qué control revisaría antes.</li>
 <li><strong>2. Servicios digitales y propiedad intelectual.</strong> Separé las preguntas sobre el servicio, el tratamiento de datos y el uso de contenidos para saber qué revisar en cada caso.</li>
@@ -84,6 +94,8 @@ footer { margin-top: 2rem; }
 </section>
 <section id="privacidad" aria-labelledby="t-privacidad">
 <h2 id="t-privacidad">Privacidad</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Permite comparar cuántas filas se conservan al generalizar o suprimir datos y detectar grupos homogéneos. <strong>Límite.</strong> Datos externos o atributos compartidos pueden seguir revelando información.</p>
+<p><a href="privacidad-microdatos.html#practica">Probar la demo</a> · <a href="privacidad-microdatos.html" download="privacidad-microdatos.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/privacidad-microdatos.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p></div>
 <p>Quería entender qué puede revelar una combinación aparentemente inofensiva, por ejemplo, edad y zona. El objetivo era valorar qué pierde un análisis y qué gana en privacidad al reducir detalle.</p>
 <ol><li><strong>1. Unicidad.</strong> Comparé cómo cambia el grupo al añadir rasgos. Un conjunto de atributos comunes puede aislar a una persona cuando se combina.</li>
 <li><strong>2. Rastreo web.</strong> Comparé conexiones a terceros para entender qué podría relacionarse entre visitas a sitios distintos.</li>
@@ -95,6 +107,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="software" aria-labelledby="t-software">
 <h2 id="t-software">Seguridad del software</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Me permite comprobar si una política concede y deniega permisos tal como espero. <strong>Límite.</strong> El JSON simula el contexto. Una aplicación real obtiene identidad y expediente de fuentes controladas por el servidor.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar código ZIP</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/seguridad-software">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>seguridad-software</code> y ejecuta <code>python3 autorizacion.py --probar</code>.</p></div>
 <p>Después de trabajar con ensamblador, memoria, validación y diseño seguro, me interesó pasar de «esto debería estar protegido» a una comprobación que pueda ejecutarse tras cambiar el código.</p>
 <ol><li><strong>1. Ensamblador y memoria.</strong> Observar registros y pila ayuda a entender dónde vive un dato mientras se ejecuta un programa.</li>
 <li><strong>2. Código seguro.</strong> La validación de entradas y los límites explícitos hacen que el programa pueda rechazar datos que no sabe interpretar con seguridad.</li>
@@ -106,6 +119,8 @@ footer { margin-top: 2rem; }
 </section>
 <section id="blockchain" aria-labelledby="t-blockchain">
 <h2 id="t-blockchain">Sistemas de Blockchain</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Permite comprobar si un registro pertenece a un lote mediante una prueba de Merkle. <strong>Límite.</strong> Hace falta una raíz de confianza. La prueba no acredita autoría, fecha ni custodia.</p>
+<p><a href="blockchain-merkle.html#practica">Probar la demo</a> · <a href="blockchain-merkle.html" download="blockchain-merkle.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/blockchain-merkle.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>. Si el navegador bloquea Web Crypto en archivos locales, usa la demo por HTTPS.</p><p>Herramientas de la práctica original · <a href="https://hardhat.org/">Hardhat</a> · <a href="https://geth.ethereum.org/downloads">Geth</a></p></div>
 <p>Quería entender qué evidencia aporta un registro compartido y qué afirmaciones siguen dependiendo de otras fuentes.</p>
 <ol><li><strong>1. Transacciones.</strong> Usé un explorador para leer el estado y la huella de referencia de una operación ya registrada.</li>
 <li><strong>2. Contratos.</strong> Los ejercicios de reservas y tokens me permitieron pensar en estados, permisos y reglas que se aplican al ejecutar una operación.</li>
@@ -117,6 +132,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="forense" aria-labelledby="t-forense">
 <h2 id="t-forense">Análisis Forense Informático</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Con Autopsy reviso artefactos de una imagen. Con Python ordeno CSV en UTC y puedo volver a la fuente. <strong>Límite.</strong> Requiere CSV normalizados. Desfases, coincidencias y causas requieren evidencia adicional.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://www.autopsy.com/download/">Autopsy</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar código ZIP</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/analisis-forense">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>analisis-forense</code> y ejecuta <code>python3 cronologia.py --probar</code>.</p></div>
 <p>Después de estudiar custodia, adquisición y peritación, mi objetivo era que otra persona pudiera rastrear una conclusión hasta la observación que la sostiene.</p>
 <ol><li><strong>1. Fundamentos.</strong> Separé fuentes de disco, memoria y datos volátiles para decidir qué preservar y registrar.</li>
 <li><strong>2. Adquisición y análisis.</strong> Trabajé con copias, huellas y artefactos de laboratorio para poder comprobar qué se analizó.</li>
@@ -127,6 +143,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Python y GitLab CI hacen repetible la revisión de un inventario. <strong>Límite.</strong> Comprueba un JSON ficticio. Para una auditoría hacen falta datos contrastados del proveedor.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://opennebula.io/downloads/">OpenNebula</a> · <a href="https://aws.amazon.com/console/">Consola de AWS</a> · <a href="https://docs.gitlab.com/ci/">GitLab CI</a> · <a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/archive/main/fundamentos-ciberseguridad-main.zip?ref_type=heads">Descargar código ZIP</a> · <a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>control-cloud</code> y ejecuta <code>python3 control_cloud.py --probar</code>.</p></div>
 <p>Quería poder demostrar qué controles revisaría en la nube aunque la infraestructura la gestione un tercero.</p>
 <ol><li><strong>1. Nube privada.</strong> El trabajo con OpenNebula me ayudó a distinguir qué queda bajo control del operador y qué puede configurar quien usa el servicio.</li>
 <li><strong>2. IaaS.</strong> Revisé permisos, segmentación y supervisión en el entorno de prácticas para traducir riesgos a controles concretos.</li>
@@ -138,6 +155,8 @@ footer { margin-top: 2rem; }
 </section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
 <h2 id="t-fortificacion">Fortificación y verificación de sistemas</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Compara dos revisiones y distingue mejoras, regresiones y pruebas pendientes. <strong>Límite.</strong> Trabaja con instantáneas de ejemplo. La configuración real de Windows o Linux se verifica aparte.</p>
+<p><a href="fortificacion-sistemas.html#practica">Probar la demo</a> · <a href="fortificacion-sistemas.html" download="fortificacion-sistemas.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/fortificacion-sistemas.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p></div>
 <p>Después de estudiar fortificación de Windows y Linux, acceso, cortafuegos y registros, quise entender qué tendría que observar para dar una corrección por comprobada.</p>
 <ol><li><strong>Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
 <li><strong>Acceso y aislamiento.</strong> Analicé cómo la red y el cortafuegos condicionan qué sistemas pueden comunicarse. Me interesaba saber qué servicio debería ser accesible, desde dónde y cómo comprobarlo en el entorno de prácticas.</li>
@@ -149,6 +168,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="integridad" aria-labelledby="t-integridad">
 <h2 id="t-integridad">Integridad de evidencias con SHA-256</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Detecta si cambian los bytes de una copia e identifica diferencias entre carpetas. <strong>Límite.</strong> Necesita una huella de referencia fiable. La procedencia y la cadena de custodia se documentan aparte.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar código ZIP</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>practica-integridad</code> y ejecuta <code>python3 -m unittest -v</code>. Usa Python 3.11 o posterior.</p></div>
 <p>Necesitaba comprobar si una copia local conserva los bytes de una referencia. Para carpetas, también quería saber qué archivos faltan, se añadieron o cambiaron.</p>
 
 <h3>Cómo funciona el código</h3><p>La utilidad individual lee el archivo por bloques. El manifiesto asocia cada ruta relativa con una huella. Al verificar, compara la lista esperada y las huellas con las de la copia.</p>
@@ -157,6 +177,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="controles" aria-labelledby="t-controles">
 <h2 id="t-controles">Registro de controles de auditoría</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Valida el registro y ordena las actuaciones pendientes. <strong>Límite.</strong> La escala es didáctica. A mí me corresponde valorar el impacto y revisar las evidencias.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar código ZIP</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>auditoria-controles</code> y ejecuta <code>python3 auditoria.py ejemplo.csv</code>.</p></div>
 <p>Construí un registro para poder pasar del «hay que corregirlo» a una lista de actuaciones con responsables, evidencias y estados de revisión.</p>
 
 <h3>Cómo funciona el código</h3><p>La herramienta comprueba la estructura del CSV, traduce los estados a acciones y ordena las pendientes por riesgo. La escala de probabilidad e impacto pertenece al supuesto.</p>
@@ -165,6 +186,7 @@ footer { margin-top: 2rem; }
 </section>
 <section id="sqlite" aria-labelledby="t-sqlite">
 <h2 id="t-sqlite">Restauración de SQLite</h2>
+<div class="ficha-uso"><h3>Herramientas, alcance y descarga</h3><p><strong>Qué aporta.</strong> Python y SQLite verifican qué registros vuelven. Docker reproduce el entorno. <strong>Límite.</strong> El ensayo cubre una base ficticia. Un servicio real exige medir tiempos y revisar dependencias.</p><p><a href="https://www.python.org/downloads/">Python</a> · <a href="https://www.sqlite.org/download.html">SQLite</a> · <a href="https://docs.docker.com/get-docker/">Docker</a> · <a href="https://gitlab.com/javieralvarezcid/backup-sqlite/-/archive/main/backup-sqlite-main.zip?ref_type=heads">Descargar código ZIP</a> · <a href="https://gitlab.com/javieralvarezcid/backup-sqlite/-/blob/main/README.md">Ver código e instrucciones</a></p><p>Descomprime el ZIP, abre una terminal en <code>backup-sqlite</code> y ejecuta <code>python3 ensayo.py</code>.</p></div>
 <p>Una copia que no ha pasado un ensayo de restauración deja una pregunta abierta: ¿puedo recuperar lo que necesito al producirse un borrado o una avería?</p>
 
 <h3>Cómo funciona el código</h3><p>El ensayo crea datos ficticios, toma una copia, simula un borrado y restaura en otra base. Compara los registros recuperados y ejecuta la comprobación de integridad de SQLite. La comparación comprueba el contenido y SQLite revisa la estructura de la base.</p>
