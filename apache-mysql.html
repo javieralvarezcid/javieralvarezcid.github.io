@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apache y MySQL · Sitios virtuales y catálogo | Javier Álvarez Cid</title>
+<meta name="description" content="Reconstrucción de prácticas de la UMH. Dos sitios virtuales en Apache y un catálogo en MySQL, reproducibles con Docker Compose.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/apache-mysql.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(63rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:73ch}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}button{font:inherit;background:#165645;color:white;border:1px solid #165645;border-radius:.3rem;padding:.35rem .55rem;cursor:pointer}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a><a href="servidores-web.html">Leer registros HTTP</a></nav>
+<header>
+<h1>Apache y MySQL · Sitios virtuales y catálogo</h1>
+<p>Javier Álvarez Cid · Informática de Gestión, Universidad Miguel Hernández</p>
+<p>Recuerdo Apache y MySQL de aquella etapa. Una publicación de los docentes de la UMH describe la configuración de varios sitios con Apache y, en otra asignatura, la programación web con ASP y Java. Aquí recupero dos tareas concretas con versiones actuales: servir dos sitios por nombre y consultar un catálogo desde MySQL.</p>
+<nav aria-label="Descargas y documentación"><button type="button" id="descargar">Descargar compose.yaml</button><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/apache-mysql.html">Ver código en GitHub</a><a href="https://aenui.org/actas/fichas/JENUI_2005_012.html">Prácticas web de la UMH, publicación de 2005</a></nav>
+</header>
+<section>
+<h2>Dos sitios en un Apache</h2>
+<p>Guarda el archivo en una carpeta nueva. Requiere <a href="https://docs.docker.com/reference/compose-file/configs/">Docker Compose 2.23.1 o posterior</a>. Ejecuta los comandos desde esa carpeta. Las dos peticiones llegan al mismo puerto local. El nombre del sitio determina qué página responde.</p>
+<pre><code>docker compose up -d --wait
+docker compose exec web httpd -t -c "Include conf/extra/lab.conf"
+curl --noproxy "*" --resolve catalogo.test:8080:127.0.0.1 http://catalogo.test:8080/
+curl --noproxy "*" --resolve soporte.test:8080:127.0.0.1 http://soporte.test:8080/</code></pre>
+<p>La primera respuesta contiene «Catálogo» y la segunda «Soporte». Los nombres se resuelven para cada comando de prueba. Puedes repetir la consulta sin editar el archivo <code>hosts</code>.</p>
+<p><a href="https://httpd.apache.org/docs/2.4/vhosts/examples.html">Ejemplos de VirtualHost de Apache</a></p>
+</section>
+<section>
+<h2>Consultar el catálogo en MySQL</h2>
+<p>La base contiene dos categorías y tres productos ficticios. La consulta enlaza los productos con su categoría y selecciona las referencias con unidades disponibles.</p>
+<pre><code>docker compose exec db sh -lc 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT p.nombre, c.nombre AS categoria, p.stock FROM producto p JOIN categoria c ON c.id=p.categoria_id WHERE p.stock &gt; 0 ORDER BY p.id"'</code></pre>
+<p>El resultado esperado es Cable de red con 8 unidades y Adaptador USB con 4. La referencia sin existencias queda fuera. Apache sirve páginas estáticas y la consulta se ejecuta en el cliente de MySQL.</p>
+<p><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-batch-commands.html">Consultas desde el cliente de MySQL</a></p>
+</section>
+<section>
+<h2>Alcance del laboratorio</h2>
+<p>El puerto de Apache se publica en la interfaz local y MySQL funciona dentro de su contenedor. Los productos y la cuenta de demostración se crean al inicializar el volumen. <code>docker compose down</code> detiene los servicios y conserva el volumen para volver a abrir el catálogo.</p>
+<p>Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p>
+</section>
+</main>
+<script type="text/plain" id="manifest">
+# SPDX-License-Identifier: Apache-2.0
+services:
+  web:
+    image: httpd:2.4
+    command: ["httpd-foreground", "-c", "Include conf/extra/lab.conf"]
+    ports:
+      - "127.0.0.1:8080:80"
+    configs:
+      - source: vhosts
+        target: /usr/local/apache2/conf/extra/lab.conf
+      - source: catalogo
+        target: /usr/local/apache2/htdocs/catalogo.html
+      - source: soporte
+        target: /usr/local/apache2/htdocs/soporte.html
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: catalogo
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: solo-para-este-laboratorio
+    configs:
+      - source: esquema
+        target: /docker-entrypoint-initdb.d/10-catalogo.sql
+    volumes:
+      - catalogo_datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=tcp -h 127.0.0.1 -u \"$${MYSQL_USER}\" \"$${MYSQL_DATABASE}\" -Nse 'SELECT COUNT(*) FROM producto'"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+
+configs:
+  vhosts:
+    content: |
+      ServerName catalogo.test
+      <VirtualHost *:80>
+          ServerName catalogo.test
+          DocumentRoot "/usr/local/apache2/htdocs"
+          DirectoryIndex disabled
+          DirectoryIndex catalogo.html
+      </VirtualHost>
+      <VirtualHost *:80>
+          ServerName soporte.test
+          DocumentRoot "/usr/local/apache2/htdocs"
+          DirectoryIndex disabled
+          DirectoryIndex soporte.html
+      </VirtualHost>
+  catalogo:
+    content: |
+      <!doctype html>
+      <html lang="es"><meta charset="utf-8"><title>Catálogo</title>
+      <h1>Catálogo</h1><p>Sitio virtual catalogo.test</p></html>
+  soporte:
+    content: |
+      <!doctype html>
+      <html lang="es"><meta charset="utf-8"><title>Soporte</title>
+      <h1>Soporte</h1><p>Sitio virtual soporte.test</p></html>
+  esquema:
+    content: |
+      -- La imagen crea y selecciona la base catalogo antes de ejecutar este archivo.
+      CREATE TABLE categoria (
+          id INT PRIMARY KEY,
+          nombre VARCHAR(80) NOT NULL
+      );
+      CREATE TABLE producto (
+          id INT PRIMARY KEY,
+          categoria_id INT NOT NULL,
+          nombre VARCHAR(80) NOT NULL,
+          stock INT NOT NULL,
+          FOREIGN KEY (categoria_id) REFERENCES categoria(id)
+      );
+      INSERT INTO categoria VALUES (1, 'Redes'), (2, 'Accesorios');
+      INSERT INTO producto VALUES (1, 1, 'Cable de red', 8),
+          (2, 2, 'Adaptador USB', 4), (3, 1, 'Conector', 0);
+volumes:
+  catalogo_datos:
+</script>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+document.getElementById('descargar').addEventListener('click', () => {
+    const archivo = document.getElementById('manifest').textContent.trimStart();
+    const url = URL.createObjectURL(new Blob([archivo], {type:'text/yaml;charset=utf-8'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'compose.yaml';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body></html>
