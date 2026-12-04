@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informática de Gestión en la UMH | Javier Álvarez Cid</title>
+<meta name="description" content="La etapa de Javier Álvarez Cid en la UMH y seis prácticas de Informática de Gestión con C, Java, SQL, contabilidad, estadística, redes y Condor.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/informatica-gestion-umh.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(69rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.13}h1{font-size:clamp(2rem,6vw,4rem);max-width:19ch}p{max-width:72ch}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.1rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem;scroll-margin-top:1rem}
+section h2{margin-top:0}button,input,select{font:inherit;padding:.25rem .55rem;max-width:100%;margin:.2rem 0;border:1px solid #607c71;border-radius:.3rem}
+button{color:white;background:#165645;cursor:pointer}label{display:block}input,select{display:block}output{display:block;font-weight:650;margin-top:.5rem;white-space:pre-line}
+pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}summary{cursor:pointer}code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="index.html#trayectoria">Volver a mi trayectoria</a></nav>
+<header>
+<p>Javier Álvarez Cid · Escuela Politécnica Superior de Orihuela · 2003–2007</p>
+<h1>Mis estudios de Informática de Gestión en la UMH</h1>
+<p>Después de mis primeros programas en Visual Basic, empecé Ingeniería Técnica en Informática de Gestión en la Universidad Miguel Hernández. Allí fui pasando de escribir programas a plantearme cómo guardar datos, interpretar resultados y conectar equipos.</p>
+<p>He preparado estas prácticas actuales a partir de las asignaturas de aquella etapa y de mis recuerdos. El caso común es un almacén ficticio. Se puede explorar sin instalar nada y descargar los ejemplos para ejecutarlos con sus propias herramientas.</p>
+<nav aria-label="Descargas"><a href="informatica-gestion-umh.html" download>Descargar el laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Ver código en GitHub</a></nav>
+</header>
+<nav aria-label="Prácticas"><a href="#programacion">C y Java</a><a href="#sql">SQL</a><a href="#contabilidad">Contabilidad</a><a href="#estadistica">Estadística</a><a href="#redes">Redes</a><a href="#condor">Condor</a></nav>
+
+<section id="programacion"><h2>Programación en C y Java</h2>
+<p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
+<form id="valor"><label for="unidades">Unidades de cable</label><input id="unidades" type="number" value="8" min="0" max="1000" required><button>Calcular valor del inventario</button><output aria-live="polite"></output></form>
+<p>Prueba 8 cables a 3,50 € y 4 adaptadores a 6 €. Debes obtener 52 €. Descarga los programas y cambia las unidades dentro del código para repetir la operación.</p>
+<pre><code>cc -std=c99 -Wall -Wextra -o inventario inventario.c
+./inventario
+java Inventario.java</code></pre>
+<nav aria-label="Herramientas de programación"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><a href="https://dev.java/learn/">JDK y guía de Java</a><button type="button" data-source="inventario.c">Descargar C</button><button type="button" data-source="Inventario.java">Descargar Java</button></nav>
+<p><strong>Límite.</strong> El HTML reproduce el cálculo en JavaScript. Los dos archivos descargables son los programas originales de esta reconstrucción. La orden de Java requiere JDK 11 o posterior.</p>
+</section>
+
+<section id="sql"><h2>Fundamentos de Base de Datos · SQL</h2>
+<p>Separo los productos de sus movimientos. Una clave foránea vincula cada movimiento con su producto y una consulta con <code>LEFT JOIN</code> y <code>GROUP BY</code> reconstruye las existencias, incluso si un artículo carece de movimientos.</p>
+<label for="producto">Producto</label><select id="producto"><option value="0">Cable</option><option value="1">Adaptador</option><option value="2">Conector sin movimientos</option></select><output id="saldo" aria-live="polite"></output>
+<p>Descarga y ejecuta el SQL sobre una base temporal nueva. La consulta debe devolver 8 cables, 4 adaptadores y 0 conectores.</p>
+<pre><code>sqlite3 :memory: ".read almacen.sql"</code></pre>
+<nav aria-label="Herramientas de datos"><a href="https://sqlite.org/cli.html">Consola de SQLite</a><button type="button" data-source="almacen.sql">Descargar SQL</button></nav>
+<p><strong>Límite.</strong> La vista web reproduce el ejemplo con datos fijos. El archivo SQL sí crea tablas, aplica restricciones y lanza la consulta en SQLite.</p>
+</section>
+
+<section id="contabilidad"><h2>Contabilidad y Contabilidad Informatizada</h2>
+<p>Registro una compra de material pagada por banco. El ejercicio permite comprobar el equilibrio del asiento y ver qué cuenta anotar en el debe y cuál en el haber. Uso un asiento simplificado, sin impuestos ni cierre contable.</p>
+<form id="asiento"><label for="debe">Compras de mercaderías · debe en céntimos</label><input id="debe" type="number" min="1" max="10000000" value="5200" required><label for="haber">Bancos · haber en céntimos</label><input id="haber" type="number" min="1" max="10000000" value="5200" required><button>Comprobar el asiento</button><output aria-live="polite"></output></form>
+<p>Prueba 5200 y 5100. La diferencia es 1 €. Un asiento equilibrado todavía puede tener una cuenta o una fecha equivocada.</p>
+<p><a href="https://www.boe.es/eli/es/rd/1990/12/20/1643">Plan General de Contabilidad de 1990 · contexto histórico</a></p>
+</section>
+
+<section id="estadistica"><h2>Estadística descriptiva</h2>
+<p>Comparo la media y la mediana de tiempos de preparación de pedidos. Cambiar solo el valor más alto muestra por qué la medida elegida influye en la interpretación. Un resumen descriptivo no explica las causas.</p>
+<form id="resumen"><label for="muestra">Tiempos en minutos, separados por espacios</label><input id="muestra" value="3 4 4 5 24" maxlength="160" required><button>Calcular resumen</button><output aria-live="polite"></output></form>
+<p>Con 3, 4, 4, 5 y 24 la media es 8 y la mediana 4. Sustituye 24 por 6 para ver cuánto cambia cada una.</p>
+<p><a href="https://www.itl.nist.gov/div898/handbook/">Manual público de estadística de NIST</a></p>
+</section>
+
+<section id="redes"><h2>Redes de Computadores · ARP, IPv4, TCP y UDP</h2>
+<p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
+<label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
+<p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
+<nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
+</section>
+
+<section id="condor"><h2>Computación distribuida · Condor</h2>
+<p>De aquella etapa recuerdo haber visto una red Condor en el contexto de una colaboración con un profesor de la UMH en Elche. Aquí reconstruyo la idea de poner trabajos en cola y repartirlos entre equipos libres. El número de nodos y los tiempos son ficticios.</p>
+<form id="cola"><label for="nodos">Nodos disponibles</label><input id="nodos" type="number" value="2" min="1" max="4" required><button>Simular cola</button><output aria-live="polite"></output></form>
+<p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
+<p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
+<nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
+</section>
+
+<footer><p>Fuentes de contexto: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">plan oficial de estudios de la UMH publicado en el BOE</a> y documentación enlazada en las prácticas. Ejemplos y código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script type="text/plain" id="inventario.c">
+/* SPDX-License-Identifier: Apache-2.0 */
+#include <stdio.h>
+#include <stddef.h>
+
+struct Producto {
+    int unidades;
+    int precio_centimos;
+};
+
+int main(void) {
+    const struct Producto inventario[] = {{8, 350}, {4, 600}};
+    int total = 0;
+    /* Los centimos enteros evitan errores de redondeo en esta suma. */
+    for (size_t i = 0; i < sizeof inventario / sizeof inventario[0]; i++) {
+        total += inventario[i].unidades * inventario[i].precio_centimos;
+    }
+    printf("Valor: %d,%02d euros\n", total / 100, total % 100);
+    return 0;
+}
+</script>
+<script type="text/plain" id="Inventario.java">
+// SPDX-License-Identifier: Apache-2.0
+public class Inventario {
+    private static class Producto {
+        final int unidades;
+        final int precioCentimos;
+
+        Producto(int unidades, int precioCentimos) {
+            this.unidades = unidades;
+            this.precioCentimos = precioCentimos;
+        }
+
+        // Cada producto sabe calcular el valor de sus existencias.
+        int valor() {
+            return unidades * precioCentimos;
+        }
+    }
+
+    public static void main(String[] args) {
+        Producto[] inventario = {new Producto(8, 350), new Producto(4, 600)};
+        int total = 0;
+        for (Producto producto : inventario) {
+            total += producto.valor();
+        }
+        System.out.printf("Valor: %d,%02d euros%n", total / 100, total % 100);
+    }
+}
+</script>
+<script type="text/plain" id="almacen.sql">
+-- SPDX-License-Identifier: Apache-2.0
+PRAGMA foreign_keys = ON;
+CREATE TABLE producto (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);
+CREATE TABLE movimiento (
+    id INTEGER PRIMARY KEY,
+    producto_id INTEGER NOT NULL REFERENCES producto(id),
+    unidades INTEGER NOT NULL CHECK (unidades != 0)
+);
+INSERT INTO producto VALUES (1, 'Cable'), (2, 'Adaptador'), (3, 'Conector');
+INSERT INTO movimiento VALUES (1, 1, 10), (2, 1, -2), (3, 2, 4);
+-- LEFT JOIN incluye productos sin movimientos. COALESCE les asigna saldo cero.
+SELECT p.nombre, COALESCE(SUM(m.unidades), 0) AS existencias
+FROM producto p LEFT JOIN movimiento m ON p.id = m.producto_id
+GROUP BY p.id, p.nombre
+ORDER BY p.id;
+</script>
+<script type="text/plain" id="tarea.sh">
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Cada proceso calcula su parte e informa por la salida estándar.
+case "${1-}" in
+    0|1|2|3) printf 'Trabajo %s: %s\n' "$1" "$(($1 * $1))" ;;
+    *) printf 'Indique un trabajo de 0 a 3\n' >&2; exit 2 ;;
+esac
+</script>
+<script type="text/plain" id="lote.sub">
+# SPDX-License-Identifier: Apache-2.0
+universe = vanilla
+executable = tarea.sh
+arguments = $(Process)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = trabajo-$(Cluster)-$(Process).out
+error = trabajo-$(Cluster)-$(Process).err
+log = lote-$(Cluster).log
+queue 4
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const euros = new Intl.NumberFormat('es-ES', {style:'currency',currency:'EUR'});
+const numero = new Intl.NumberFormat('es-ES', {maximumFractionDigits:2});
+
+function conectar(id, calcular) {
+    const formulario = byId(id);
+    const salida = formulario.querySelector('output');
+    const actualizar = () => { salida.textContent = calcular(); };
+    formulario.addEventListener('submit', evento => {
+        evento.preventDefault();
+        actualizar();
+    });
+    actualizar();
+}
+
+conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
+conectar('asiento', () => {
+    const diferencia = byId('debe').valueAsNumber - byId('haber').valueAsNumber;
+    if (diferencia === 0) return 'Asiento equilibrado.';
+    return 'Diferencia de ' + euros.format(Math.abs(diferencia) / 100) +
+        (diferencia > 0 ? ' en el debe.' : ' en el haber.');
+});
+conectar('resumen', () => {
+    const entradas = byId('muestra').value.trim().split(/\s+/);
+    const datos = entradas.map(t => Number(t.replace(',', '.')));
+    if (entradas.some(t => !/^\d{1,5}(?:[.,]\d{1,4})?$/.test(t))) {
+        return 'Escribe tiempos positivos o cero, separados por espacios.';
+    }
+    datos.sort((a, b) => a - b);
+    const medio = Math.floor(datos.length / 2);
+    const mediana = datos.length % 2 ? datos[medio] : (datos[medio - 1] + datos[medio]) / 2;
+    const media = datos.reduce((suma, x) => suma + x, 0) / datos.length;
+    return 'Media ' + numero.format(media) + ' min · Mediana ' + numero.format(mediana) + ' min';
+});
+conectar('cola', () => {
+    const tiempos = Array(byId('nodos').valueAsNumber).fill(0);
+    const asignaciones = [4, 2, 5, 3].map((duracion, indice) => {
+        // El nodo con menor tiempo de fin es el primero que queda libre.
+        const nodo = tiempos.indexOf(Math.min(...tiempos));
+        const inicio = tiempos[nodo];
+        tiempos[nodo] += duracion;
+        return 'Trabajo ' + (indice + 1) + ' · nodo ' + (nodo + 1) + ' · ' + inicio + '–' + tiempos[nodo] + ' min';
+    });
+    return asignaciones.join('\n') + '\nFin del lote: ' + Math.max(...tiempos) + ' min';
+});
+
+function actualizarSaldo() {
+    const producto = byId('producto').selectedIndex;
+    byId('saldo').textContent = 'Existencias: ' + [8, 4, 0][producto];
+}
+function actualizarRuta() {
+    const salto = byId('destino').value === 'local' ? '192.168.10.20 (destino)' : '192.168.10.1 (puerta de enlace)';
+    byId('ruta').textContent = 'ARP del siguiente salto: ' + salto + '. Transporte: ' + byId('protocolo').value + '.';
+}
+byId('producto').addEventListener('change', actualizarSaldo);
+byId('destino').addEventListener('change', actualizarRuta);
+byId('protocolo').addEventListener('change', actualizarRuta);
+actualizarSaldo();
+actualizarRuta();
+
+document.querySelectorAll('button[data-source]').forEach(boton => {
+    boton.addEventListener('click', () => {
+        const nombre = boton.dataset.source;
+        const codigo = byId(nombre).textContent.trimStart();
+        const url = URL.createObjectURL(new Blob([codigo], {type:'text/plain;charset=utf-8'}));
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = nombre;
+        enlace.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+});
+</script>
+</body></html>
