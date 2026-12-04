@@ -6,7 +6,32 @@
 :root{color:#172e28;background:#f4f3e9;font:1rem/1.6 system-ui,sans-serif;--accent:#165645;--line:#c9d0c4;--panel:#fffdf6}*{box-sizing:border-box}body{margin:0}main{width:min(72rem,100% - 2rem);margin:2rem auto 4rem}a{color:var(--accent);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;max-width:15ch}h2,h3{line-height:1.2}.lead{max-width:66ch}header{margin-bottom:2rem}.secciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.2rem}.grupo{margin-block:2rem}.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:1rem}.tarjeta{border:1px solid var(--line);border-radius:.7rem;background:var(--panel);padding:1rem;min-width:0}.tarjeta h3{margin-top:0}.detalle{max-width:70ch}.tarjeta label{display:block;font-weight:650;margin-top:.35rem}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #6b837a;border-radius:.35rem;background:#fff;padding:.35rem .55rem;max-width:100%}input[type=range],textarea,input[type=text]{width:100%}textarea{resize:vertical;min-height:6rem}button{background:var(--accent);color:white;border-color:var(--accent);cursor:pointer}button.secundario{background:#fff;color:var(--accent)}.acciones{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}output{display:block;font-weight:650;min-height:1.5rem;margin-top:.4rem}.muestra{height:3.3rem;border:1px solid var(--line);margin-top:.7rem;border-radius:.4rem}#imagen-elegida{max-width:100%;max-height:13rem;object-fit:contain}#luces{display:flex;gap:.55rem}#luces span{width:2.2rem;height:2.2rem;border-radius:100%;background:#c9cdc8;border:1px solid #718478}#luces .roja.activa{background:#bd392d}#luces .verde.activa{background:#20855b}#luces .ambar.activa{background:#d7951c}#lienzo{width:100%;max-width:420px;display:block;border:1px solid var(--line);background:#fff;border-radius:.3rem;touch-action:pan-y}#dado,#cronometro{font-size:1.7rem}#marcador{font-weight:650}:focus-visible{outline:3px solid #b04f31;outline-offset:3px}
 </style></head><body><main>
 <nav aria-label="Portfolio"><a href="index.html#origen">Volver a mi trayectoria</a></nav>
-<header><p>Javier Álvarez Cid · Bachillerato Tecnológico</p><h1>Mis primeros programas en Visual Basic</h1><p class="lead">En el IES El Palmeral de Orihuela empecé a programar con botones, cajas de texto, temporizadores y archivos. Ver que podía convertir una idea sencilla en un programa que respondía a lo que hacía el usuario fue lo que me animó a empezar Ingeniería Informática.</p><p class="lead">He reconstruido hoy aquellos tipos de ejercicio para que se puedan probar en el navegador y volver a leer el código con calma. <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic">Ver el proyecto de escritorio en Visual Basic</a>.</p><nav class="secciones" aria-label="Ejercicios"><a href="#calculos">Cálculos</a><a href="#archivos">Colores y archivos</a><a href="#tiempo">Temporizadores</a><a href="#juegos">Juegos</a></nav></header>
+<header><p>Javier Álvarez Cid · Bachillerato Tecnológico</p><h1>Mis primeros programas en Visual Basic</h1><p class="lead">En el IES El Palmeral de Orihuela empecé a programar con botones, cajas de texto, temporizadores y archivos. Ver que podía convertir una idea sencilla en un programa que respondía a lo que hacía el usuario fue lo que me animó a empezar Ingeniería Informática.</p><p class="lead">He reconstruido hoy aquellos tipos de ejercicio para que se puedan probar en el navegador y volver a leer el código con calma. <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic">Ver el proyecto de escritorio en Visual Basic</a>.</p><nav class="secciones" aria-label="Navegación de la página"><a href="#usar">Probar y descargar</a><a href="#calculos">Cálculos</a><a href="#archivos">Colores y archivos</a><a href="#tiempo">Temporizadores</a><a href="#juegos">Juegos</a></nav></header>
+<section class="grupo" id="usar" aria-labelledby="titulo-usar">
+  <h2 id="titulo-usar">Probar y descargar</h2>
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <h3>En el navegador</h3>
+      <p>Once ejercicios para practicar cálculos, colores, archivos y temporizadores. Abre imágenes locales y guarda notas en texto plano.</p>
+      <p>Descarga el HTML y ábrelo en tu navegador, incluso sin conexión. Puedes editarlo con cualquier editor de texto.</p>
+      <nav class="secciones" aria-label="Versión web">
+        <a href="#calculos">Probar los ejercicios</a>
+        <a href="primeros-programas.html" download="primeros-programas.html">Descargar HTML</a>
+        <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/primeros-programas.html">Ver código en GitHub</a>
+      </nav>
+    </article>
+    <article class="tarjeta">
+      <h3>En Visual Basic</h3>
+      <p>Los mismos ejercicios en una aplicación de escritorio para explorar formularios y eventos. La interfaz requiere Windows y .NET 8.</p>
+      <p>Descomprime el ZIP e instala Visual Studio Community con <em>Desarrollo de escritorio de .NET</em>. Abre <code>PrimerosProgramas.vbproj</code> y pulsa F5.</p>
+      <nav class="secciones" aria-label="Versión de escritorio">
+        <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic/-/archive/main/primeros-programas-visual-basic-main.zip">Descargar código VB (.zip)</a>
+        <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Community</a>
+        <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic/-/blob/main/README.md#abrir-la-aplicación">Guía de ejecución en GitLab</a>
+      </nav>
+    </article>
+  </div>
+</section>
 <section class="grupo" id="calculos"><h2>Cálculos</h2><div class="tarjetas">
 <form class="tarjeta" id="pesetas"><h3>Conversor de pesetas</h3><label for="cantidad">Pesetas</label><input id="cantidad" type="text" inputmode="decimal" value="1000"><div class="acciones"><button>Convertir a euros</button></div><output aria-live="polite"></output></form>
 <form class="tarjeta" id="calculadora"><h3>Calculadora</h3><label for="numero-a">Primer número</label><input id="numero-a" type="text" inputmode="decimal" value="8"><label for="operacion">Operación</label><select id="operacion"><option>+</option><option>−</option><option>×</option><option>÷</option></select><label for="numero-b">Segundo número</label><input id="numero-b" type="text" inputmode="decimal" value="2"><div class="acciones"><button>Calcular</button></div><output aria-live="polite"></output></form>
