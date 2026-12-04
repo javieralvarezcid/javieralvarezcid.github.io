@@ -36,6 +36,7 @@ footer { margin-top: 2rem; }
 <li><a href="#blockchain">Sistemas de Blockchain · M1.875</a></li>
 <li><a href="#forense">Análisis Forense Informático · M1.771</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing · M1.777</a></li>
+<li><a href="#fortificacion">Fortificación y verificación de sistemas · M1.773</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
 <li><a href="#sqlite">Restauración de SQLite</a></li>
@@ -141,6 +142,18 @@ footer { margin-top: 2rem; }
 <h3>Qué me llevo</h3><p>El inventario ayuda a revisar una política. Para documentar el estado de un entorno real hace falta evidencia del proveedor o de la configuración aplicada.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Abrir Seguridad en el cloud computing · M1.777</a></p>
 <h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/144/final">NIST SP 800-144 · Seguridad y privacidad en la nube pública</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218 · Desarrollo seguro</a></li><li><a href="https://docs.gitlab.com/ci/jobs/job_artifacts/">GitLab · Artefactos de CI/CD</a></li><li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">EUR-Lex · RGPD, artículo 5</a></li></ul>
+</section>
+<section id="fortificacion" aria-labelledby="t-fortificacion">
+<h2 id="t-fortificacion">Fortificación y verificación de sistemas · M1.773</h2>
+<p>Después de estudiar fortificación de Windows y Linux, acceso, cortafuegos y registros, quise entender qué tendría que observar para dar una corrección por comprobada.</p>
+<ol><li><strong>PEC 1 · Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
+<li><strong>PEC 2 · Acceso y aislamiento.</strong> Analicé cómo la red y el cortafuegos condicionan qué sistemas pueden comunicarse. Me interesaba saber qué servicio debería ser accesible, desde dónde y cómo comprobarlo en el entorno de prácticas.</li>
+<li><strong>PEC 3 · Registros y medidas de mejora.</strong> Relacioné hallazgos con medidas y comprobaciones. Un registro permite volver a una observación; una prueba posterior permite saber si una corrección produjo el resultado esperado.</li>
+<li><strong>Práctica final · Verificación en laboratorio.</strong> Documenté comprobaciones en un entorno aislado con Windows y Linux. El aprendizaje que llevo al portfolio es formular un hallazgo, proponer una mejora y definir qué evidencia pediría al repetir la comprobación.</li></ol>
+<h3>Cómo funciona el código</h3><p>El comparador valida dos instantáneas ficticias del mismo sistema y conserva las referencias de evidencia. Distingue una corrección comprobada, una regresión y un control que todavía necesita una prueba.</p>
+<h3>Qué me llevo</h3><p>Una configuración cambiada aún se tiene que comprobar. Puedo dar un hallazgo por cerrado cuando el resultado esperado está respaldado por una evidencia de la revisión.</p>
+<p><a href="fortificacion-sistemas.html">Abrir Fortificación y verificación de sistemas · M1.773</a></p>
+<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/123/final">NIST SP 800-123 · Seguridad general de servidores</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128 · Gestión de configuración orientada a seguridad</a></li></ul>
 </section>
 <section id="integridad" aria-labelledby="t-integridad">
 <h2 id="t-integridad">Integridad de evidencias con SHA-256</h2>
