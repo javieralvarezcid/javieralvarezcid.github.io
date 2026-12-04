@@ -27,15 +27,15 @@ footer { margin-top: 2rem; }
 <nav aria-label="Portfolio"><a href="index.html#proyectos">Volver a proyectos</a></nav>
 <header><p>Javier Álvarez Cid</p><h1>Cuaderno de prácticas de ciberseguridad</h1><p>Reviso por qué trabajé cada actividad, qué decisión me ayuda a tomar y qué comprueba la demostración pública. Los ejemplos del portfolio usan datos ficticios.</p></header>
 <nav aria-label="Índice del cuaderno"><h2>Actividades</h2><ul class="menu"><li><a href="#tfm">TFM de auditoría de ciberseguridad</a></li>
-<li><a href="#fundamentos">Fundamentos de Ciberseguridad · M1.870</a></li>
-<li><a href="#segmentacion">Laboratorio de Fundamentos · M1.768 y práctica de segmentación</a></li>
-<li><a href="#legislacion">Legislación y protección de datos · M1.869</a></li>
-<li><a href="#privacidad">Privacidad · M1.871</a></li>
-<li><a href="#software">Seguridad del software · M1.874</a></li>
-<li><a href="#blockchain">Sistemas de Blockchain · M1.875</a></li>
-<li><a href="#forense">Análisis Forense Informático · M1.771</a></li>
-<li><a href="#cloud">Seguridad en el cloud computing · M1.777</a></li>
-<li><a href="#fortificacion">Fortificación y verificación de sistemas · M1.773</a></li>
+<li><a href="#fundamentos">Fundamentos de Ciberseguridad</a></li>
+<li><a href="#segmentacion">Laboratorio de Fundamentos y práctica de segmentación</a></li>
+<li><a href="#legislacion">Legislación y protección de datos</a></li>
+<li><a href="#privacidad">Privacidad</a></li>
+<li><a href="#software">Seguridad del software</a></li>
+<li><a href="#blockchain">Sistemas de Blockchain</a></li>
+<li><a href="#forense">Análisis Forense Informático</a></li>
+<li><a href="#cloud">Seguridad en el cloud computing</a></li>
+<li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
 <li><a href="#sqlite">Restauración de SQLite</a></li>
@@ -51,7 +51,7 @@ footer { margin-top: 2rem; }
 <p><a href="tfm-auditoria.html">Abrir TFM de auditoría de ciberseguridad</a></p>
 </section>
 <section id="fundamentos" aria-labelledby="t-fundamentos">
-<h2 id="t-fundamentos">Fundamentos de Ciberseguridad · M1.870</h2>
+<h2 id="t-fundamentos">Fundamentos de Ciberseguridad</h2>
 <p>El material de la asignatura me llevó del análisis de un problema a la comprobación de una medida defensiva. Las cuatro prácticas responden a preguntas distintas.</p>
 <ol><li><strong>1. Riesgos.</strong> Si me faltan tiempo y presupuesto, necesito decidir qué proteger primero. Identifiqué activos y consecuencias y usé una escala didáctica para ordenar medidas.</li>
 <li><strong>2. Criptografía.</strong> Una huella me sirve para contrastar bytes con una referencia. Si necesito acreditar quién firmó un documento, entra en juego la firma digital y la confianza en la clave correspondiente.</li>
@@ -59,18 +59,18 @@ footer { margin-top: 2rem; }
 <li><strong>4. Ciberdefensa.</strong> Un cortafuegos aplica decisiones sobre comunicaciones. Un sensor como Snort registra o alerta sobre patrones. Revisé qué evidencia aporta cada uno a una comprobación.</li></ol>
 
 <h3>Qué me llevo</h3><p>Primero identifico el riesgo. Luego decido qué control lo reduce y cómo lo puedo comprobar.</p>
-<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/README.md#los-cuatro-retos-de-fundamentos-de-ciberseguridad">Abrir Fundamentos de Ciberseguridad · M1.870</a></p>
+<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/README.md#los-cuatro-retos-de-fundamentos-de-ciberseguridad">Abrir Fundamentos de Ciberseguridad</a></p>
 </section>
 <section id="segmentacion" aria-labelledby="t-segmentacion">
-<h2 id="t-segmentacion">Laboratorio de Fundamentos · M1.768 y práctica de segmentación</h2>
+<h2 id="t-segmentacion">Laboratorio de Fundamentos y práctica de segmentación</h2>
 <p>Del laboratorio he localizado el plan docente. Preparé una demostración independiente para averiguar qué registro permitiría confirmar si la red de invitados alcanzó la zona de gestión.</p>
 
 <h3>Cómo funciona el código</h3><p>El programa cruza cada evento del CSV con el resultado esperado del control. Si encuentra tráfico contrario a la política lo marca como discrepancia. Si falta un registro del control, muestra «Sin evidencia». El JSON conserva el número de línea para volver al dato original.</p>
 <h3>Qué me llevo</h3><p>Un registro en blanco indica que queda una comprobación pendiente.</p>
-<p><a href="auditoria-segmentacion.html">Abrir Laboratorio de Fundamentos · M1.768 y práctica de segmentación</a></p>
+<p><a href="auditoria-segmentacion.html">Abrir Laboratorio de Fundamentos y práctica de segmentación</a></p>
 </section>
 <section id="legislacion" aria-labelledby="t-legislacion">
-<h2 id="t-legislacion">Legislación y protección de datos · M1.869</h2>
+<h2 id="t-legislacion">Legislación y protección de datos</h2>
 <p>Después de estudiar privacidad, servicios digitales y las figuras jurídicas que aparecen en incidentes, quise entender qué obligaciones pueden traducirse en decisiones técnicas.</p>
 <ol><li><strong>1. Protección de datos.</strong> Relacioné los datos tratados y los daños posibles con medidas de protección. Así puedo justificar qué control revisaría antes.</li>
 <li><strong>2. Servicios digitales y propiedad intelectual.</strong> Separé las preguntas sobre el servicio, el tratamiento de datos y el uso de contenidos para saber qué revisar en cada caso.</li>
@@ -78,10 +78,10 @@ footer { margin-top: 2rem; }
 <li><strong>4. Caso integrador.</strong> Revisé un mismo servicio desde varias perspectivas, incluida la información al usuario. Una decisión de diseño puede tener implicaciones en más de un área.</li></ol>
 <h3>Cómo funciona el código</h3><p>La práctica compara los campos de un formulario con su finalidad y revisa el plazo y la evidencia de supresión por separado. Los 7 y 30 días son cifras del ejemplo.</p>
 <h3>Qué me llevo</h3><p>Un campo y un plazo necesitan una finalidad. Una prueba de supresión requiere una observación registrada.</p>
-<p><a href="legislacion-proteccion-datos.html">Abrir Legislación y protección de datos · M1.869</a></p>
+<p><a href="legislacion-proteccion-datos.html">Abrir Legislación y protección de datos</a></p>
 </section>
 <section id="privacidad" aria-labelledby="t-privacidad">
-<h2 id="t-privacidad">Privacidad · M1.871</h2>
+<h2 id="t-privacidad">Privacidad</h2>
 <p>Quería entender qué puede revelar una combinación aparentemente inofensiva, por ejemplo, edad y zona. El objetivo era valorar qué pierde un análisis y qué gana en privacidad al reducir detalle.</p>
 <ol><li><strong>1. Unicidad.</strong> Comparé cómo cambia el grupo al añadir rasgos. Un conjunto de atributos comunes puede aislar a una persona cuando se combina.</li>
 <li><strong>2. Rastreo web.</strong> Comparé conexiones a terceros para entender qué podría relacionarse entre visitas a sitios distintos.</li>
@@ -89,10 +89,10 @@ footer { margin-top: 2rem; }
 <li><strong>4. Protocolos de privacidad.</strong> Revisé qué observador podría vincular una comunicación con una persona y qué supuestos sostiene cada protocolo.</li></ol>
 <h3>Cómo funciona el código</h3><p>El laboratorio agrupa registros por edad y zona. Cuenta cuántos conserva al exigir un tamaño mínimo por grupo. También señala grupos en los que todos comparten la misma modalidad.</p>
 <h3>Qué me llevo</h3><p>Generalizar puede conservar más filas que descartarlas. Un grupo grande puede seguir revelando un atributo si todos sus registros lo comparten.</p>
-<p><a href="privacidad-microdatos.html">Abrir Privacidad · M1.871</a></p>
+<p><a href="privacidad-microdatos.html">Abrir Privacidad</a></p>
 </section>
 <section id="software" aria-labelledby="t-software">
-<h2 id="t-software">Seguridad del software · M1.874</h2>
+<h2 id="t-software">Seguridad del software</h2>
 <p>Después de trabajar con ensamblador, memoria, validación y diseño seguro, me interesó pasar de «esto debería estar protegido» a una comprobación que pueda ejecutarse tras cambiar el código.</p>
 <ol><li><strong>1. Ensamblador y memoria.</strong> Observar registros y pila ayuda a entender dónde vive un dato mientras se ejecuta un programa.</li>
 <li><strong>2. Código seguro.</strong> La validación de entradas y los límites explícitos hacen que el programa pueda rechazar datos que no sabe interpretar con seguridad.</li>
@@ -100,10 +100,10 @@ footer { margin-top: 2rem; }
 <li><strong>4. Análisis del binario.</strong> Documenté comportamiento observado en laboratorio para separar los hechos de las inferencias sobre el programa.</li></ol>
 <h3>Cómo funciona el código</h3><p>La utilidad valida el formato y decide según cuenta activa, equipo, rol, titularidad y estado. Sus pruebas cubren permisos concedidos y denegaciones. En una aplicación real la identidad y el expediente proceden de fuentes controladas por el servidor.</p>
 <h3>Qué me llevo</h3><p>Una prueba de autorización también debe demostrar cuándo la respuesta tiene que ser «denegado».</p>
-<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/seguridad-software">Abrir Seguridad del software · M1.874</a></p>
+<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/seguridad-software">Abrir Seguridad del software</a></p>
 </section>
 <section id="blockchain" aria-labelledby="t-blockchain">
-<h2 id="t-blockchain">Sistemas de Blockchain · M1.875</h2>
+<h2 id="t-blockchain">Sistemas de Blockchain</h2>
 <p>Quería entender qué evidencia aporta un registro compartido y qué afirmaciones siguen dependiendo de otras fuentes.</p>
 <ol><li><strong>1. Transacciones.</strong> Usé un explorador para leer el estado y la huella de referencia de una operación ya registrada.</li>
 <li><strong>2. Contratos.</strong> Los ejercicios de reservas y tokens me permitieron pensar en estados, permisos y reglas que se aplican al ejecutar una operación.</li>
@@ -111,20 +111,20 @@ footer { margin-top: 2rem; }
 <li><strong>4. Red de prueba.</strong> El despliegue local con Hardhat y Geth me permitió observar el comportamiento antes de plantear un entorno compartido.</li></ol>
 <h3>Cómo funciona el código</h3><p>El verificador calcula la huella de la evidencia y combina las huellas hermanas para reconstruir una raíz. La raíz y el tamaño fiables del lote permiten verificar una inclusión sin compartir los demás registros.</p>
 <h3>Qué me llevo</h3><p>La inclusión responde a una pregunta sobre un lote concreto. Autoría, fecha y custodia requieren otras evidencias.</p>
-<p><a href="blockchain-merkle.html">Abrir Sistemas de Blockchain · M1.875</a></p>
+<p><a href="blockchain-merkle.html">Abrir Sistemas de Blockchain</a></p>
 </section>
 <section id="forense" aria-labelledby="t-forense">
-<h2 id="t-forense">Análisis Forense Informático · M1.771</h2>
+<h2 id="t-forense">Análisis Forense Informático</h2>
 <p>Después de estudiar custodia, adquisición y peritación, mi objetivo era que otra persona pudiera rastrear una conclusión hasta la observación que la sostiene.</p>
 <ol><li><strong>1. Fundamentos.</strong> Separé fuentes de disco, memoria y datos volátiles para decidir qué preservar y registrar.</li>
 <li><strong>2. Adquisición y análisis.</strong> Trabajé con copias, huellas y artefactos de laboratorio para poder comprobar qué se analizó.</li>
 <li><strong>3. Informe pericial.</strong> Relacioné artefactos de Autopsy, marcas de tiempo y límites del análisis para dejar claro qué podía concluir.</li></ol>
 <h3>Cómo funciona el código</h3><p>La utilidad convierte las fechas a UTC, guarda el texto original y la línea de cada evento, calcula el SHA-256 de los CSV y ordena el informe. Si dos eventos tienen la misma marca UTC, el orden por archivo solo facilita la lectura.</p>
 <h3>Qué me llevo</h3><p>Dos eventos en el mismo segundo pueden orientar una hipótesis. Comprobar la secuencia real exige revisar relojes y contexto.</p>
-<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/analisis-forense">Abrir Análisis Forense Informático · M1.771</a></p>
+<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/analisis-forense">Abrir Análisis Forense Informático</a></p>
 </section>
 <section id="cloud" aria-labelledby="t-cloud">
-<h2 id="t-cloud">Seguridad en el cloud computing · M1.777</h2>
+<h2 id="t-cloud">Seguridad en el cloud computing</h2>
 <p>Quería poder demostrar qué controles revisaría en la nube aunque la infraestructura la gestione un tercero.</p>
 <ol><li><strong>1. Nube privada.</strong> El trabajo con OpenNebula me ayudó a distinguir qué queda bajo control del operador y qué puede configurar quien usa el servicio.</li>
 <li><strong>2. IaaS.</strong> Revisé permisos, segmentación y supervisión en el entorno de prácticas para traducir riesgos a controles concretos.</li>
@@ -132,18 +132,18 @@ footer { margin-top: 2rem; }
 <li><strong>4. Cumplimiento.</strong> Examiné el papel de los acuerdos, las transferencias y del control técnico de acceso al revisar un proveedor.</li></ol>
 <h3>Cómo funciona el código</h3><p>El programa compara cada recurso con cuatro reglas ficticias sobre exposición, cifrado, versionado y auditoría. GitLab CI ejecuta pruebas, exige que el ejemplo con hallazgos se rechace y conserva los dos informes JSON.</p>
 <h3>Qué me llevo</h3><p>El inventario ayuda a revisar una política. Para documentar el estado de un entorno real hace falta evidencia del proveedor o de la configuración aplicada.</p>
-<p><a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Abrir Seguridad en el cloud computing · M1.777</a></p>
+<p><a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Abrir Seguridad en el cloud computing</a></p>
 </section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
-<h2 id="t-fortificacion">Fortificación y verificación de sistemas · M1.773</h2>
+<h2 id="t-fortificacion">Fortificación y verificación de sistemas</h2>
 <p>Después de estudiar fortificación de Windows y Linux, acceso, cortafuegos y registros, quise entender qué tendría que observar para dar una corrección por comprobada.</p>
-<ol><li><strong>PEC 1 · Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
-<li><strong>PEC 2 · Acceso y aislamiento.</strong> Analicé cómo la red y el cortafuegos condicionan qué sistemas pueden comunicarse. Me interesaba saber qué servicio debería ser accesible, desde dónde y cómo comprobarlo en el entorno de prácticas.</li>
-<li><strong>PEC 3 · Registros y medidas de mejora.</strong> Relacioné hallazgos con medidas y comprobaciones. Un registro permite volver a una observación; una prueba posterior permite saber si una corrección produjo el resultado esperado.</li>
+<ol><li><strong>Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
+<li><strong>Acceso y aislamiento.</strong> Analicé cómo la red y el cortafuegos condicionan qué sistemas pueden comunicarse. Me interesaba saber qué servicio debería ser accesible, desde dónde y cómo comprobarlo en el entorno de prácticas.</li>
+<li><strong>Registros y medidas de mejora.</strong> Relacioné hallazgos con medidas y comprobaciones. Un registro permite volver a una observación; una prueba posterior permite saber si una corrección produjo el resultado esperado.</li>
 <li><strong>Práctica final · Verificación en laboratorio.</strong> Documenté comprobaciones en un entorno aislado con Windows y Linux. El aprendizaje que llevo al portfolio es formular un hallazgo, proponer una mejora y definir qué evidencia pediría al repetir la comprobación.</li></ol>
 <h3>Cómo funciona el código</h3><p>El comparador valida dos instantáneas ficticias del mismo sistema y conserva las referencias de evidencia. Distingue una corrección comprobada, una regresión y un control que todavía necesita una prueba.</p>
 <h3>Qué me llevo</h3><p>Una configuración cambiada aún se tiene que comprobar. Puedo dar un hallazgo por cerrado cuando el resultado esperado está respaldado por una evidencia de la revisión.</p>
-<p><a href="fortificacion-sistemas.html">Abrir Fortificación y verificación de sistemas · M1.773</a></p>
+<p><a href="fortificacion-sistemas.html">Abrir Fortificación y verificación de sistemas</a></p>
 </section>
 <section id="integridad" aria-labelledby="t-integridad">
 <h2 id="t-integridad">Integridad de evidencias con SHA-256</h2>
