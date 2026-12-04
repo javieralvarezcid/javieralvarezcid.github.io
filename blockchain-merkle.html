@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas de Blockchain y pruebas de Merkle | Javier Álvarez Cid</title>
+<meta name="description" content="Cuatro retos de Sistemas de Blockchain de la UOC y una demostración de pruebas de inclusión de Merkle con evidencias sintéticas.">
+<style>
+:root { font: 1rem/1.6 system-ui, sans-serif; color: #172a3d; background: #f2f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto 4rem; }
+a { color: #124e7c; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+h2 { line-height: 1.25; }
+section { margin-block: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: white; border: 1px solid #ccdae8; border-radius: .75rem; }
+section h2 { margin-top: 0; }
+li + li { margin-top: .5rem; }
+label { display: block; font-weight: 650; }
+input, textarea, select, button { font: inherit; padding: .4rem .65rem; border: 1px solid #526882; border-radius: .35rem; max-width: 100%; }
+input, textarea, select { background: white; color: inherit; }
+textarea, input[type=text] { display: block; width: 100%; font-family: ui-monospace, monospace; }
+textarea { resize: vertical; }
+button { color: white; background: #164768; cursor: pointer; }
+button[type=button] { color: #164768; background: white; }
+:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+fieldset { margin: 1rem 0; padding: .8rem; border: 1px solid #657b91; border-radius: .35rem; min-width: 0; }
+fieldset p:first-of-type { margin-top: 0; }
+.campo { margin-block: .8rem; }
+#resultado { font-weight: 650; }
+</style>
+</head>
+<body><main>
+<nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
+<header><p>Máster Universitario en Ciberseguridad y Privacidad · UOC · M1.875</p><h1>Sistemas de Blockchain y pruebas de Merkle</h1><p>Javier Álvarez Cid · Cuatro retos académicos y una práctica de verificación con evidencias sintéticas.</p><p><a href="#practica">Abrir el verificador</a></p></header>
+<section aria-labelledby="retos"><h2 id="retos">Los cuatro retos</h2><ol>
+<li><strong>Fundamentos y transacciones.</strong> Examiné transacciones de Ethereum con un explorador de bloques y trabajé con huellas SHA-256 y un contrato sencillo en Remix.</li>
+<li><strong>Contratos inteligentes y tokenización.</strong> Desarrollé ejercicios en Solidity sobre reservas, tokens y un intercambio descentralizado, y documenté el comportamiento de las operaciones.</li>
+<li><strong>Casos de uso y datos externos.</strong> Trabajé con NFT, metadatos en IPFS y un contrato consumidor de datos de un oráculo. La práctica conectaba estos componentes con casos de trazabilidad.</li>
+<li><strong>Despliegue en redes de prueba.</strong> Documenté el despliegue de contratos con Hardhat y la puesta en marcha de una red local de tres nodos con Geth.</li>
+</ol><p>El verificador aplica la idea de una huella de referencia a un lote de evidencias. Complementa la <a href="tfm-auditoria.html">metodología de auditoría del TFM</a> y la <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">herramienta de integridad de archivos</a>.</p></section>
+<section aria-labelledby="practica"><h2 id="practica">Verificar la inclusión de una evidencia</h2>
+<p>Una prueba de Merkle aporta las huellas de los nodos hermanos para reconstruir la raíz desde un único registro. El ejemplo prepara las dos partes de la comprobación con un lote ficticio de cinco registros. En un flujo de custodia, se obtiene la raíz y el tamaño de una referencia fiable separada de la prueba.</p>
+<label for="ejemplo">Evidencia ficticia</label>
+<select id="ejemplo"><option value="0">EV-01 · Inventario sintético</option>
+<option value="1">EV-02 · Configuración de prueba</option>
+<option value="2">EV-03 · Registro de restauración</option>
+<option value="3">EV-04 · Informe de comprobación</option>
+<option value="4">EV-05 · Acta de cierre</option></select>
+<button type="button" id="cargar">Cargar ejemplo</button>
+<form id="verificador">
+<fieldset><legend>Referencia del lote</legend>
+<div class="campo"><label for="raiz">Raíz SHA-256 en hexadecimal</label><input id="raiz" name="raiz" type="text" spellcheck="false" autocomplete="off" required></div>
+<div class="campo"><label for="cantidad">Número de registros</label><input id="cantidad" name="cantidad" type="number" min="1" max="1000000" step="1" required></div>
+</fieldset>
+<div class="campo"><label for="registro">Texto de la evidencia</label><textarea id="registro" name="registro" rows="2" spellcheck="false"></textarea></div>
+<div class="campo"><label for="prueba">Prueba en JSON</label><textarea id="prueba" name="prueba" rows="7" required spellcheck="false" aria-describedby="formato"></textarea></div>
+<p id="formato">El índice empieza en cero. Las huellas hermanas se ordenan desde la hoja hacia la raíz. El navegador calcula la huella sobre el texto UTF-8 de la evidencia.</p>
+<button type="submit">Verificar inclusión</button>
+</form><noscript><p>Activa JavaScript para usar el verificador.</p></noscript><p id="resultado" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="comprobar"><h2 id="comprobar">Ejercicios de verificación</h2><ol>
+<li>Verifica la primera evidencia. Su prueba contiene tres huellas hermanas. Carga la quinta y comprueba que basta una huella.</li>
+<li>Modifica el texto de una evidencia sin cambiar la prueba ni la raíz. La verificación debe indicar que no coincide.</li>
+<li>Elimina una huella de la prueba de la primera evidencia. El verificador debe rechazar la longitud de la ruta.</li>
+</ol><p>La demostración usa la construcción de árbol del <a href="https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1">RFC 9162</a>. Los cálculos se ejecutan en el navegador sobre los datos introducidos. Una coincidencia acredita inclusión respecto a la referencia facilitada. La fecha, la autoría y la custodia requieren registros adicionales.</p></section>
+<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+</main><script>
+const records = [
+  "EV-01 · Inventario sintético",
+  "EV-02 · Configuración de prueba",
+  "EV-03 · Registro de restauración",
+  "EV-04 · Informe de comprobación",
+  "EV-05 · Acta de cierre"
+];
+function hexBytes(bytes) {
+  return [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function fromHex(text) {
+  if (typeof text !== 'string' || !/^[0-9a-f]{64}$/i.test(text)) throw new Error('Cada huella debe contener 64 caracteres hexadecimales.');
+  return Uint8Array.from(text.match(/../g), pair => Number.parseInt(pair, 16));
+}
+
+async function merkleDigest(prefix, ...parts) {
+  const data = new Uint8Array(1 + parts.reduce((total, part) => total + part.length, 0));
+  data[0] = prefix;
+  let offset = 1;
+  for (const part of parts) {
+    data.set(part, offset);
+    offset += part.length;
+  }
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+}
+
+function merkleSplit(size) {
+  let split = 1;
+  while (split * 2 < size) split *= 2;
+  return split;
+}
+
+async function buildMerkle(records) {
+  if (records.length === 1) return {hash: await merkleDigest(0, new TextEncoder().encode(records[0]))};
+  const split = merkleSplit(records.length);
+  const [left, right] = await Promise.all([buildMerkle(records.slice(0, split)), buildMerkle(records.slice(split))]);
+  return {left, right, split, hash: await merkleDigest(1, left.hash, right.hash)};
+}
+
+function merkleProof(tree, index) {
+  if (!tree.left) return [];
+  if (index < tree.split) return [...merkleProof(tree.left, index), hexBytes(tree.right.hash)];
+  return [...merkleProof(tree.right, index - tree.split), hexBytes(tree.left.hash)];
+}
+
+function merkleDirections(index, size) {
+  if (size === 1) return [];
+  const split = merkleSplit(size);
+  if (index < split) return [...merkleDirections(index, split), 'derecha'];
+  return [...merkleDirections(index - split, size - split), 'izquierda'];
+}
+
+async function verifyMerkle(record, root, size, proof) {
+  fromHex(root);
+  if (!Number.isSafeInteger(size) || size < 1 || size > 1_000_000) throw new Error('El tamaño del lote debe ser un entero de 1 a 1 000 000.');
+  if (!proof || !Number.isSafeInteger(proof.indice) || proof.indice < 0 || proof.indice >= size || !Array.isArray(proof.hermanos)) {
+    throw new Error('La prueba debe incluir un índice válido y una lista de huellas hermanas.');
+  }
+  const directions = merkleDirections(proof.indice, size);
+  if (directions.length !== proof.hermanos.length) throw new Error('La longitud de la prueba no coincide con la posición y el tamaño indicados.');
+  let hash = await merkleDigest(0, new TextEncoder().encode(record));
+  for (const [step, side] of directions.entries()) {
+    const sibling = fromHex(proof.hermanos[step]);
+    hash = side === 'izquierda' ? await merkleDigest(1, sibling, hash) : await merkleDigest(1, hash, sibling);
+  }
+  return hexBytes(hash) === root.toLowerCase();
+}
+
+function runMerkleDemo() {
+  const form = document.querySelector('#verificador');
+  const select = document.querySelector('#ejemplo');
+  const output = document.querySelector('#resultado');
+  const {registro, raiz, cantidad, prueba} = form.elements;
+  let revision = 0;
+  async function loadExample() {
+    const request = ++revision;
+    output.textContent = 'Preparando el ejemplo…';
+    const index = Number(select.value);
+    try {
+      const tree = await buildMerkle(records);
+      if (request !== revision) return;
+      registro.value = records[index];
+      raiz.value = hexBytes(tree.hash);
+      cantidad.value = String(records.length);
+      prueba.value = JSON.stringify({indice: index, hermanos: merkleProof(tree, index)}, null, 2);
+      output.textContent = 'Ejemplo cargado. Pulsa Verificar inclusión.';
+    } catch (error) {
+      if (request === revision) output.textContent = `Error al cargar el ejemplo. ${error.message}`;
+    }
+  }
+  form.addEventListener('input', () => {
+    revision++;
+    output.textContent = 'Datos modificados. Verifica de nuevo para obtener el resultado.';
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const request = ++revision;
+    output.textContent = 'Verificando…';
+    try {
+      const included = await verifyMerkle(registro.value, raiz.value.trim(), Number(cantidad.value), JSON.parse(prueba.value));
+      if (request !== revision) return;
+      output.textContent = included ? 'Inclusión verificada. La prueba reconstruye la raíz facilitada.' : 'La prueba no coincide con la raíz facilitada.';
+    } catch (error) {
+      if (request === revision) output.textContent = `Entrada inválida. ${error.message}`;
+    }
+  });
+  document.querySelector('#cargar').addEventListener('click', loadExample);
+  loadExample();
+}
+runMerkleDemo();
+</script></body></html>
