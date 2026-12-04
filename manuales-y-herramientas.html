@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manuales y herramientas de mi cuaderno de aprendizaje | Javier Álvarez Cid</title>
+<meta name="description" content="Manuales públicos, libros, programas gratuitos y código descargable para las prácticas de Javier Álvarez Cid, con una guía de compilación en C y C++.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/manuales-y-herramientas.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(65rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:23ch}p{max-width:76ch}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem;scroll-margin-top:1rem}
+li+li{margin-top:.65rem}pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}button{font:inherit;background:#165645;color:white;border:1px solid #165645;border-radius:.3rem;padding:.35rem .55rem;cursor:pointer}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="index.html#aprendizaje">Volver a mi cuaderno de aprendizaje</a></nav>
+<header>
+<h1>Manuales y herramientas de mis prácticas</h1>
+<p>Javier Álvarez Cid · Bachillerato, UMH, UA y Máster en Ciberseguridad</p>
+<p>Las prácticas son reconstrucciones actuales inspiradas en lo que estudié, en mis recuerdos y, cuando existe, en documentación de la época. Cada ficha explica para qué sirve el ejemplo y cómo ejecutarlo. Esta guía reúne lecturas públicas y herramientas con opción gratuita para volver a trabajarlo.</p>
+<nav aria-label="Contenido"><a href="#visual-basic">Visual Basic</a><a href="#c-cpp">C y C++</a><a href="#universidad">UMH y UA</a><a href="#ciberseguridad">Ciberseguridad</a></nav>
+</header>
+
+<section id="visual-basic">
+<h2>Mis primeros programas · Visual Basic</h2>
+<p>Recuerdo el entorno de Visual Basic clásico. La reconstrucción tiene una versión web y otra de escritorio en Visual Basic .NET. Sus formatos de proyecto se abren con herramientas de generaciones distintas.</p>
+<ul>
+<li><a href="primeros-programas.html">Ejercicios web y descarga del HTML</a> · <a href="https://developer.mozilla.org/es/docs/Learn_web_development">Guía pública de HTML, CSS y JavaScript</a>.</li>
+<li><a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic/-/blob/main/README.md">Código de escritorio y pasos para abrirlo</a> · <a href="https://learn.microsoft.com/es-es/dotnet/visual-basic/">Manual de Visual Basic .NET</a> · <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Community</a>.</li>
+</ul>
+</section>
+<section id="c-cpp">
+<h2>C y C++ · Del fuente al ejecutable</h2>
+<p>Recuerdo escribir el código y después pasar por herramientas que generaban ensamblador, archivos objeto y, por último, el ejecutable. Ese flujo encaja con la cadena compilador, ensamblador y enlazador. El recuerdo queda abierto respecto a la marca y la versión de aquellas herramientas. Con GCC se pueden repetir hoy las etapas en una terminal.</p>
+<ol>
+<li><code>-E</code> preprocesa el fuente. En C, el resultado suele guardarse como <code>.i</code> y en C++ como <code>.ii</code>.</li>
+<li><code>-S</code> se detiene después de generar el ensamblador legible, normalmente <code>.s</code>.</li>
+<li><code>-c</code> genera un archivo objeto, normalmente <code>.o</code>. Si recibe un <code>.s</code>, invoca el ensamblador.</li>
+<li>Invocar <code>gcc</code> o <code>g++</code> sobre los objetos enlaza el programa y sus bibliotecas. El enlazado de un programa C++ se invoca con <code>g++</code>.</li>
+</ol>
+<nav aria-label="Ejemplos y herramientas de C y C++"><button type="button" data-fuente="suma.c">Descargar suma.c</button><button type="button" data-fuente="suma.cpp">Descargar suma.cpp</button><a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html">Manual de GCC</a><a href="https://sourceware.org/binutils/docs/as/">Ensamblador GNU</a><a href="https://sourceware.org/binutils/docs/ld/">Enlazador GNU</a></nav>
+<pre><code>gcc -E suma.c -o suma.i
+gcc -S suma.i -o suma.s
+gcc -c suma.s -o suma.o
+gcc suma.o -o suma-c
+./suma-c
+
+g++ -E suma.cpp -o suma.ii
+g++ -S suma.ii -o suma-cpp.s
+g++ -c suma-cpp.s -o suma-cpp.o
+g++ suma-cpp.o -o suma-cpp
+./suma-cpp</code></pre>
+<p>Los dos ejemplos recorren un vector y muestran 14. Las órdenes están escritas para una terminal de estilo Unix. En Windows, <a href="https://www.mingw-w64.org/getting-started/msys2/">MSYS2 con MinGW-w64</a> ofrece GCC y G++. Puedes dar a la salida nombres como <code>suma-c.exe</code> y <code>suma-cpp.exe</code>. Si prefieres interfaz gráfica, <a href="https://code.visualstudio.com/docs/languages/cpp">Visual Studio Code puede usar un compilador instalado aparte</a>.</p>
+<p>Lecturas abiertas: <a href="https://beej.us/guide/bgc/">Beej’s Guide to C Programming</a> y <a href="https://opendatastructures.org/">Open Data Structures, con edición en C++</a>.</p>
+</section>
+
+<section id="universidad">
+<h2>UMH y UA · Referencias por materia</h2>
+<ul>
+<li><strong>Programación, estructuras y lógica.</strong> <a href="informatica-gestion-umh.html#programacion">Inventario en C y Java</a>, <a href="informatica-gestion-umh.html#ajedrez">ajedrez en Java</a>, <a href="busqueda-vectores.html">búsqueda en vectores</a>, <a href="informatica-gestion-umh.html#automata">autómata en C</a> y <a href="logica-proposicional.html">tablas de verdad</a>. <a href="https://dev.java/learn/">Guía pública de Java</a>, <a href="https://adoptium.net/temurin/releases/">descarga del JDK Temurin</a>, <a href="https://opendatastructures.org/">Open Data Structures</a> y <a href="https://forallx.openlogicproject.org/">libro abierto de lógica formal</a>.</li>
+<li><strong>Computadores y representación.</strong> <a href="estructura-computadores.html">CPU, sumador y diseño de software</a>, <a href="bytes-y-texto.html">texto y UTF-8</a> y <a href="montaje.html">montaje de PC</a>. <a href="https://www.digitaliapublishing.com/a/642/estructuras-de-computadores.-un-computador-ejemplo--manotas">Ficha del libro MaNoTaS</a>, <a href="https://aenui.org/actas/pdf/JENUI_1998_007.pdf">artículo público sobre su simulador</a>, <a href="https://www.nand2tetris.org/">proyectos abiertos de Nand2Tetris</a> y <a href="https://www.unicode.org/reports/tr15/">normalización Unicode</a>. Las demostraciones HTML se abren en el navegador.</li>
+<li><strong>Bases de datos y aplicaciones de gestión.</strong> <a href="informatica-gestion-umh.html#sql">Inventario SQL</a>, <a href="bases-datos-prestamos.html">préstamos y transacciones</a> y <a href="reservas-material.html">reservas con Python</a>. <a href="https://sqlite.org/cli.html">Manual de la consola SQLite</a>, <a href="https://docs.python.org/es/3/library/sqlite3.html">acceso a SQLite en Python</a>, <a href="https://sqlite.org/download.html">descarga de SQLite</a> y <a href="https://www.python.org/downloads/">descarga de Python</a>. Python 3 es la herramienta elegida para las reconstrucciones actuales.</li>
+<li><strong>Redes.</strong> <a href="informatica-gestion-umh.html#redes">ARP y transporte</a>, <a href="encaminamiento-ipv4.html">encaminamiento IPv4</a> y <a href="vlsm.html">planificador VLSM</a>. <a href="https://beej.us/guide/bgnet/">Beej’s Guide to Network Programming</a>, <a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a> y <a href="https://www.rfc-editor.org/rfc/rfc4632.html">CIDR</a>. Las simulaciones funcionan en el navegador.</li>
+<li><strong>Servidores web y cómputo distribuido.</strong> <a href="servidores-web.html">registros HTTP</a>, <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#condor">lote Condor</a>. <a href="https://aenui.org/actas/fichas/JENUI_2005_012.html">prácticas web de la UMH descritas en 2005</a>, <a href="https://httpd.apache.org/docs/2.4/">manual de Apache</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/">manual de MySQL</a> y <a href="https://htcondor.org/">HTCondor</a>. Hoy se pueden usar <a href="https://httpd.apache.org/download.cgi">Apache HTTP Server</a>, <a href="https://dev.mysql.com/downloads/mysql/">MySQL Community</a> y <a href="https://docs.docker.com/get-docker/">Docker</a>.</li>
+</ul>
+</section>
+
+<section id="ciberseguridad">
+<h2>Máster y TFM · Lecturas de consulta</h2>
+<p>En el <a href="cuaderno-ciberseguridad.html">cuaderno de ciberseguridad</a>, cada ficha indica qué se puede probar, con qué software y dónde descargar el ejemplo. Los escenarios son ficticios y las lecturas pertenecen a fuentes públicas.</p>
+<ul>
+<li><strong>Riesgos, segmentación y auditoría.</strong> <a href="cuaderno-ciberseguridad.html#fundamentos">Fundamentos</a>, <a href="auditoria-segmentacion.html">segmentación</a> y <a href="tfm-auditoria.html">TFM</a>. <a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST, evaluación de riesgos</a> y <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST, evaluación de controles</a>.</li>
+<li><strong>Forense, integridad y Merkle.</strong> <a href="cuaderno-ciberseguridad.html#forense">cronología forense</a>, <a href="cuaderno-ciberseguridad.html#integridad">huellas de evidencias</a> y <a href="blockchain-merkle.html">prueba de inclusión</a>. <a href="https://csrc.nist.gov/pubs/sp/800/86/final">guía forense de NIST</a>, <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">estándar de funciones hash</a>, <a href="https://www.rfc-editor.org/rfc/rfc9162.html">árboles de Merkle en RFC 9162</a> y <a href="https://www.autopsy.com/download/">descarga de Autopsy</a>.</li>
+<li><strong>Privacidad y seguridad del software.</strong> <a href="legislacion-proteccion-datos.html">protección de datos</a>, <a href="privacidad-microdatos.html">microdatos</a> y <a href="cuaderno-ciberseguridad.html#software">autorización</a>. <a href="https://www.aepd.es/">guías de la AEPD</a> y <a href="https://asvs.owasp.org/">estándar abierto de verificación de OWASP</a>.</li>
+<li><strong>Sistemas, nube y restauración.</strong> <a href="fortificacion-sistemas.html">fortificación</a>, <a href="cuaderno-ciberseguridad.html#cloud">control de inventario cloud</a> y <a href="cuaderno-ciberseguridad.html#sqlite">restauración de SQLite</a>. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">libro abierto Operating Systems: Three Easy Pieces</a>, <a href="https://docs.gitlab.com/ci/">manual de GitLab CI</a> y <a href="https://docs.docker.com/get-docker/">instalación de Docker</a>.</li>
+</ul>
+</section>
+<footer><p>Ejemplos de C y C++ bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script type="text/plain" id="suma.c">
+// SPDX-License-Identifier: Apache-2.0
+#include <stdio.h>
+int main(void) {
+    const int valores[] = {2, 5, 7};
+    int total = 0;
+    for (size_t i = 0; i < sizeof valores / sizeof valores[0]; ++i) {
+        total += valores[i];
+    }
+    printf("%d\n", total);
+    return 0;
+}
+</script>
+<script type="text/plain" id="suma.cpp">
+// SPDX-License-Identifier: Apache-2.0
+#include <iostream>
+int main() {
+    const int valores[] = {2, 5, 7};
+    int total = 0;
+    for (int valor : valores) total += valor;
+    std::cout << total << '\n';
+}
+</script>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+document.querySelectorAll('button[data-fuente]').forEach(boton => {
+    boton.addEventListener('click', () => {
+        const nombre = boton.dataset.fuente;
+        const fuente = document.getElementById(nombre).textContent.trimStart();
+        const url = URL.createObjectURL(new Blob([fuente], {type:'text/plain;charset=utf-8'}));
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = nombre;
+        enlace.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+});
+</script>
+</body></html>
