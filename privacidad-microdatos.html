@@ -76,7 +76,8 @@ summary { cursor: pointer; margin-top: 1rem; }
 <li>Mantén ambas agrupaciones y la exclusión. Sube k a 4. Comprueba qué zonas pierden registros y explica cómo afectaría esa pérdida a un análisis posterior.</li>
 </ol><p>El cálculo se ejecuta en el navegador sobre los datos ficticios incluidos. El umbral describe el tamaño de los grupos respecto a los dos campos elegidos. Si todos comparten una modalidad, conocer el grupo permite deducir esa modalidad. Una evaluación real también tendría que considerar los datos auxiliares, las divulgaciones anteriores y la finalidad del análisis.</p>
 <p><a href="https://csrc.nist.gov/pubs/sp/800/188/final">Referencia técnica sobre desidentificación de datos, NIST SP 800-188</a> · <a href="legislacion-proteccion-datos.html">Práctica de minimización y conservación</a></p></section>
-<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p></main>
+<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p><p><a href="cuaderno-ciberseguridad.html#privacidad">Leer el propósito, la conclusión y las referencias en mi cuaderno</a></p>
+</main>
 <script>
 const records = [
   [
@@ -140,6 +141,7 @@ const records = [
     "Presencial"
   ]
 ];
+// Edad y zona definen el grupo. Agrupar reduce el detalle, y excluir grupos pequeños reduce el número de filas conservadas.
 function analyzeGroups(records, {band, district, k, suppress}) {
   if (!Number.isInteger(k) || k < 2 || k > records.length) throw new RangeError('Umbral fuera del rango del ejercicio');
   const groups = new Map();
@@ -154,6 +156,7 @@ function analyzeGroups(records, {band, district, k, suppress}) {
     group.modalities.add(modality);
   }
   const rows = [...groups.values()].map(({age, zone, count, modalities}) => ({age, zone, count, homogeneous: modalities.size === 1, removed: suppress && count < k}));
+  // Contamos la modalidad por grupo porque alcanzar k no evita que todos compartan el mismo atributo.
   const retained = rows.filter(row => !row.removed);
   return {
     rows,
