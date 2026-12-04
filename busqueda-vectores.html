@@ -94,7 +94,7 @@ function consultar() {
     const a = lineal(datos, clave), b = binaria(datos, clave);
     id('estado').textContent = a.indice === -1 ? 'Valor ausente.' : 'Primera aparición en el índice ' + a.indice + '.';
     for (const [nombre, resultado] of [['lineal',a], ['binaria',b]]) {
-        id(nombre).textContent = [resultado.pasos.length + ' accesos al vector', ...resultado.pasos].join('\n');
+        id(nombre).textContent = [resultado.pasos.length + (resultado.pasos.length === 1 ? ' acceso al vector' : ' accesos al vector'), ...resultado.pasos].join('\n');
     }
 }
 id('consulta').addEventListener('submit', evento => { evento.preventDefault(); consultar(); });
