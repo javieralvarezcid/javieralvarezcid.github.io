@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legislación y protección de datos | Javier Álvarez Cid</title>
+<meta name="description" content="Recorrido por cuatro retos de Legislación y protección de datos de la UOC y caso interactivo sobre minimización, conservación y supresión.">
+<style>
+:root { font: 1rem/1.6 system-ui, sans-serif; color: #172a3d; background: #f2f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto 4rem; }
+a { color: #124e7c; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+h2 { line-height: 1.25; }
+section { margin-block: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: white; border: 1px solid #ccdae8; border-radius: .75rem; }
+section h2 { margin-top: 0; }
+li + li { margin-top: .5rem; }
+fieldset { margin: 1rem 0; border: 1px solid #657b91; border-radius: .35rem; }
+fieldset label, .control { display: block; margin-block: .4rem; }
+legend, .control { font-weight: 650; }
+select, input[type=number], button { font: inherit; padding: .35rem .65rem; border: 1px solid #526882; border-radius: .35rem; max-width: 100%; }
+input[type=number] { width: 8rem; }
+button { font-weight: 650; padding: .45rem .8rem; background: #164768; color: white; cursor: pointer; }
+button[type=button] { background: white; color: #164768; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+#estado { font-weight: 650; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
+<header><p>Máster Universitario en Ciberseguridad y Privacidad · UOC · M1.869</p><h1>Legislación y protección de datos</h1><p>Javier Álvarez Cid · Cuatro retos académicos y una demostración de auditoría con datos sintéticos.</p><p><a href="#practica">Abrir el caso interactivo</a></p></header>
+<section aria-labelledby="retos">
+<h2 id="retos">Los cuatro retos</h2>
+<ol>
+<li><strong>Protección de datos y evaluación de riesgos.</strong> Analicé un supuesto de tratamiento de datos personales, construí una matriz de amenazas, vulnerabilidades, probabilidad e impacto y propuse medidas para los riesgos prioritarios.</li>
+<li><strong>Servicios digitales y propiedad intelectual.</strong> Analicé supuestos de prestación de servicios en línea, tratamiento de datos y derechos de autor. Contrasté los hechos de cada caso con los requisitos que debía examinar.</li>
+<li><strong>Ciberdelitos e intimidad.</strong> Analicé supuestos desde la perspectiva del Código Penal, con atención a los hechos, la intimidad y la posible responsabilidad de los distintos intervinientes.</li>
+<li><strong>Caso integrador.</strong> Revisé un servicio en línea desde varias perspectivas, entre ellas la protección de datos, el comercio electrónico, la propiedad intelectual y la información al usuario sobre cookies.</li>
+</ol>
+<p>En el <a href="tfm-auditoria.html">TFM de auditoría</a> apliqué esta forma de trabajo al análisis de riesgos y al seguimiento de controles. El caso interactivo aplica esa secuencia a un formulario ficticio.</p>
+</section>
+<section aria-labelledby="practica">
+<h2 id="practica">Revisar un formulario ficticio</h2>
+<p>Una asociación ficticia quiere revisar qué campos recoge, durante cuánto tiempo se conservan y qué registro demuestra su supresión. El ejercicio compara la configuración con dos políticas internas de ejemplo. Los plazos de 7 y 30 días son criterios del ejercicio. La configuración se procesa en el navegador.</p>
+<form id="config" novalidate>
+<label class="control" for="finalidad">Finalidad del formulario</label>
+<select id="finalidad" name="finalidad"><option value="reserva">Reserva de una sesión</option><option value="aviso">Aviso de cancelación</option></select>
+<p id="criterios"></p>
+<fieldset><legend>Campos que recoge el formulario</legend>
+<label><input type="checkbox" name="campo" value="email" checked> Correo de contacto</label>
+<label><input type="checkbox" name="campo" value="turno" checked> Turno elegido</label>
+<label><input type="checkbox" name="campo" value="telefono"> Teléfono</label>
+<label><input type="checkbox" name="campo" value="dni" checked> DNI</label>
+<label><input type="checkbox" name="campo" value="direccion"> Domicilio</label>
+</fieldset>
+<label class="control" for="plazo">Plazo configurado en días</label>
+<input type="number" id="plazo" name="plazo" min="1" max="3650" step="1" value="90" aria-describedby="plazo-ayuda">
+<p id="plazo-ayuda">Deja el campo vacío si falta documentar el plazo.</p>
+<label><input name="evidencia" type="checkbox"> El caso incluye un registro de una prueba de supresión</label>
+<div class="actions"><button type="submit">Revisar configuración</button><button type="button" id="ejemplo">Restaurar ejemplo</button></div>
+</form>
+<noscript><p>Activa JavaScript para comprobar la configuración.</p></noscript>
+<p id="estado" role="status" aria-live="polite"></p>
+<h3>Resultado de la revisión</h3>
+<ul id="hallazgos"></ul>
+</section>
+<section aria-labelledby="verificacion">
+<h2 id="verificacion">Ejercicios y referencias</h2>
+<ol>
+<li>En la configuración inicial, localiza el campo sobrante, el exceso de plazo y la falta de evidencia de supresión.</li>
+<li>Quita el DNI y fija 30 días. Comprueba qué hallazgo permanece pendiente. Marca la evidencia ficticia y revisa cómo cambia su estado.</li>
+<li>Cambia la finalidad a «Aviso de cancelación». Revisa por qué vuelven a aparecer diferencias en los campos y el plazo.</li>
+</ol>
+<p>El ejercicio se apoya en los principios de minimización y limitación del plazo de conservación del <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">artículo 5 del RGPD</a> y en la guía de <a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/proteccion-de-datos-por-defecto">protección de datos por defecto de la AEPD</a>. Los resultados comparan la configuración con la política ficticia del supuesto.</p>
+</section>
+<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+</main>
+<script>
+const scenarios = {
+  "reserva": {
+    "name": "Reserva de una sesión",
+    "fields": [
+      "email",
+      "turno"
+    ],
+    "max": 30
+  },
+  "aviso": {
+    "name": "Aviso de cancelación",
+    "fields": [
+      "email"
+    ],
+    "max": 7
+  }
+};
+const fields = {
+  "email": "Correo de contacto",
+  "turno": "Turno elegido",
+  "telefono": "Teléfono",
+  "dni": "DNI",
+  "direccion": "Domicilio"
+};
+function evaluatePrivacy(config, limits) {
+  const extra = config.fields.filter(field => !limits.fields.includes(field));
+  const missing = limits.fields.filter(field => !config.fields.includes(field));
+  const days = config.days === '' ? null : Number(config.days);
+  if (days !== null && (!Number.isSafeInteger(days) || days < 1 || days > 3650)) throw new Error('Introduce un plazo entero entre 1 y 3650 días o deja el campo vacío.');
+  return {
+    extra,
+    missing,
+    retention: days === null ? 'pendiente' : days > limits.max ? 'excedido' : 'dentro',
+    deletion: config.deletion ? 'documentada' : 'pendiente'
+  };
+}
+function runPrivacyDemo() {
+  const form = document.querySelector('#config');
+  const purpose = form.elements.finalidad;
+  const days = form.elements.plazo;
+  const deletion = form.elements.evidencia;
+  const rules = document.querySelector('#criterios');
+  const status = document.querySelector('#estado');
+  const results = document.querySelector('#hallazgos');
+  const fieldInputs = [...form.querySelectorAll('input[name=campo]')];
+  const fieldNames = values => values.map(value => fields[value]).join(', ');
+  function updateCriteria() {
+    const rule = scenarios[purpose.value];
+    rules.textContent = `La política ficticia prevé ${fieldNames(rule.fields)} y un máximo de ${rule.max} días desde el cierre de la gestión. La supresión se comprueba con un registro de ejecución.`;
+  }
+  function addResult(name, state, detail) {
+    const li = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = `${name} · ${state}. `;
+    li.append(title, detail);
+    results.append(li);
+  }
+  function render() {
+    results.replaceChildren();
+    status.textContent = '';
+    const rule = scenarios[purpose.value];
+    let result;
+    try {
+      if (days.validity.badInput) throw new Error('Introduce un plazo en días o deja el campo vacío.');
+    result = evaluatePrivacy({fields: fieldInputs.filter(input => input.checked).map(input => input.value), days: days.value, deletion: deletion.checked}, rule);
+    } catch (error) {
+      status.textContent = error.message;
+      return;
+    }
+    const {extra, missing, retention} = result;
+    const aligned = !extra.length && !missing.length;
+    const notes = [];
+    if (extra.length) notes.push(`Retira del formulario ${fieldNames(extra)} para ajustarlo a esta finalidad.`);
+    if (missing.length) notes.push(`Faltan ${fieldNames(missing)} para completar la gestión del supuesto.`);
+    addResult('Campos', aligned ? 'Ajustados al caso' : 'Revisar el formulario', aligned ? 'Los campos coinciden con la política del caso.' : notes.join(' '));
+    const retentionText = {
+      pendiente: ['Sin plazo documentado', 'Localiza la configuración o registra el criterio de conservación.'],
+      excedido: ['Supera el máximo del caso', `Ajusta el valor y comprueba la configuración frente a los ${rule.max} días de la política ficticia.`],
+      dentro: ['Dentro del máximo del caso', `El valor indicado no supera los ${rule.max} días del supuesto.`]
+    };
+    addResult('Conservación', ...retentionText[retention]);
+    const documented = result.deletion === 'documentada';
+    addResult('Supresión', documented ? 'Ejecución documentada en el caso' : 'Sin evidencia de ejecución', documented ? 'Contrasta la fecha y el resultado del registro con el plazo configurado.' : 'Ejecuta una prueba con un registro de ensayo vencido y conserva el resultado.');
+    status.textContent = 'Revisión actualizada. Consulta los tres resultados.';
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); render(); });
+  form.addEventListener('input', () => {
+    updateCriteria();
+    results.replaceChildren();
+    status.textContent = 'Configuración modificada. Pulsa Revisar configuración para actualizar el resultado.';
+  });
+  document.querySelector('#ejemplo').addEventListener('click', () => { form.reset(); updateCriteria(); render(); });
+  updateCriteria();
+  render();
+}
+runPrivacyDemo();
+</script>
+</body>
+</html>
