@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redes de Computadores · Encaminamiento IPv4 | Javier Álvarez Cid</title>
+<meta name="description" content="Laboratorio de Javier Álvarez Cid para elegir una ruta IPv4 por prefijo y comparar rutas específicas con la ruta por defecto.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/encaminamiento-ipv4.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(64rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:73ch}
+nav,.acciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+label{display:block}button,input{font:inherit;padding:.35rem .55rem;border:1px solid #607c71;border-radius:.3rem;max-width:100%}button{color:white;background:#165645;cursor:pointer}
+output{display:block;font-weight:650;margin-top:.5rem}th,td{text-align:start;padding:.3rem .5rem;border-bottom:1px solid #c9d0c4}
+table{width:100%;border-collapse:collapse}.tabla{overflow-x:auto;margin-top:1rem}.elegida{background:#d9eedf}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#redes">Volver a la práctica de ARP y redes</a></nav>
+<header>
+<h1>Encaminamiento IPv4</h1>
+<p>Javier Álvarez Cid · Redes de Computadores, UMH y UA</p>
+<p>En el primer ejercicio decidía cuándo usar la puerta de enlace. Aquí miro qué hace esa puerta de enlace cuando recibe un paquete. Comparo la IP de destino con su tabla de rutas y sigo únicamente el siguiente salto.</p>
+<nav aria-label="Descargas y documentación"><a href="encaminamiento-ipv4.html" download="encaminamiento-ipv4.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/encaminamiento-ipv4.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3">Selección del siguiente salto</a><a href="https://www.rfc-editor.org/rfc/rfc4632.html">Prefijos CIDR</a></nav>
+</header>
+<section>
+<h2>Elige una ruta</h2>
+<p>El router del ejercicio prefiere el prefijo coincidente más largo. Entre rutas del mismo prefijo aplica la métrica menor. La ruta <code>0.0.0.0/0</code> coincide con cualquier dirección y solo se elige si las demás no coinciden.</p>
+<form id="consulta">
+<label for="destino">Dirección IPv4 de destino</label><input id="destino" type="text" value="10.20.30.50" maxlength="15" required spellcheck="false">
+<label><input id="ruta-defecto" type="checkbox" checked> Incluir la ruta por defecto</label>
+<button>Consultar tabla</button>
+</form>
+<output id="eleccion" aria-live="polite"></output>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla de rutas y resultados"><table>
+<thead><tr><th scope="col">Prefijo</th><th scope="col">Siguiente salto</th><th scope="col">Métrica</th><th scope="col">Resultado</th></tr></thead>
+<tbody id="rutas"></tbody>
+</table></div>
+</section>
+<section>
+<h2>Pruebas para el aula</h2>
+<ul>
+<li><strong>10.20.30.50</strong>. Coincide con /8 y /24. Comprueba qué ruta /24 gana y por qué.</li>
+<li><strong>10.20.30.140</strong>. Coincide también con /25. Comprueba por qué esta ruta gana aunque su métrica sea mayor.</li>
+<li><strong>10.20.4.1</strong>. Comprueba cuándo basta la ruta /8.</li>
+<li><strong>198.51.100.8</strong>. Consulta con y sin ruta por defecto.</li>
+</ul>
+<p>La práctica usa rutas fijas y direcciones ficticias. Aplica una regla de desempate didáctica entre métricas comparables. Los protocolos dinámicos, las políticas de enrutamiento y el envío real de paquetes quedan fuera del modelo.</p>
+</section>
+<footer><p>El HTML se puede abrir sin conexión y editar con un editor de texto. Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const id = nombre => document.getElementById(nombre);
+const rutas = [
+    {red:'10.0.0.0', bits:8, salto:'192.0.2.1', metrica:5},
+    {red:'10.20.30.0', bits:24, salto:'192.0.2.2', metrica:20},
+    {red:'10.20.30.0', bits:24, salto:'192.0.2.3', metrica:10},
+    {red:'10.20.30.128', bits:25, salto:'192.0.2.4', metrica:90},
+    {red:'0.0.0.0', bits:0, salto:'192.0.2.254', metrica:1}
+];
+
+function numeroIPv4(texto) {
+    const octetos = texto.trim().split('.');
+    if (octetos.length !== 4 || octetos.some(o => !/^(?:0|[1-9]\d{0,2})$/.test(o) || Number(o) > 255)) {
+        return null;
+    }
+    return octetos.reduce((numero, octeto) => numero * 256 + Number(octeto), 0);
+}
+
+function coincide(numero, ruta) {
+    // Dividir por el tamaño del bloque equivale a quedarse con los bits del prefijo.
+    const tamano = 2 ** (32 - ruta.bits);
+    return Math.floor(numero / tamano) === Math.floor(numeroIPv4(ruta.red) / tamano);
+}
+
+function elegir(numero, disponibles) {
+    return disponibles.filter(ruta => coincide(numero, ruta))
+        .sort((a, b) => b.bits - a.bits || a.metrica - b.metrica)[0];
+}
+
+function consultar() {
+    const numero = numeroIPv4(id('destino').value);
+    const disponibles = rutas.filter(ruta => ruta.bits !== 0 || id('ruta-defecto').checked);
+    const seleccion = numero === null ? undefined : elegir(numero, disponibles);
+    id('eleccion').textContent = numero === null ? 'Escribe cuatro octetos de 0 a 255, sin ceros a la izquierda.'
+        : seleccion ? 'Ruta elegida: ' + seleccion.red + '/' + seleccion.bits + ' → ' + seleccion.salto + '.'
+        : 'No hay una ruta coincidente.';
+    id('rutas').replaceChildren(...disponibles.map(ruta => {
+        const tr = document.createElement('tr');
+        const ganadora = ruta === seleccion;
+        if (ganadora) tr.className = 'elegida';
+        const estado = numero === null ? 'Sin evaluar' : ganadora ? 'Elegida' : coincide(numero, ruta) ? 'Coincide' : 'No coincide';
+        for (const valor of [ruta.red + '/' + ruta.bits, ruta.salto, ruta.metrica, estado]) {
+            const td = document.createElement('td');
+            td.textContent = valor;
+            tr.append(td);
+        }
+        return tr;
+    }));
+}
+
+id('consulta').addEventListener('submit', evento => { evento.preventDefault(); consultar(); });
+id('ruta-defecto').addEventListener('change', consultar);
+consultar();
+</script>
+</body></html>
