@@ -19,7 +19,7 @@ label{display:block;font-weight:650} select,button{display:block;font:inherit;bo
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><nav class="wrap" aria-label="Principal"><strong>Javier Álvarez Cid</strong><a href="index.html#aula">Volver al aula de FP</a></nav></header>
+<header><nav class="wrap" aria-label="Principal"><a href="informatica-gestion-umh.html#computacion">Volver a Ciencias de la computación y hardware</a></nav></header>
 <main class="wrap" id="contenido">
 <div class="hero"><h1>Simulador de montaje de PC</h1><p>Elige una configuración, anticipa qué piezas fallarán y comprueba tu hipótesis. Si cargas un reto, intenta resolverlo cambiando el menor número de piezas.</p></div>
 <noscript><p>Activa JavaScript para usar el simulador.</p></noscript>
@@ -38,8 +38,8 @@ label{display:block;font-weight:650} select,button{display:block;font:inherit;bo
 <section class="panel" aria-labelledby="resultado"><h2 id="resultado">Diagnóstico</h2><p id="estado" role="status">Comprueba el montaje para ver los resultados.</p><p id="potencia" hidden></p><ul class="resultados" id="comprobaciones"></ul></section>
 </div>
 <p class="nota">Catálogo ficticio. El objetivo de potencia usa la suma de CPU, gráfica y 45 W para el resto del equipo, con un 25 % de margen. En un montaje real, consulta también la lista de compatibilidad de la placa, la versión de BIOS y las especificaciones del fabricante.</p>
-<p><a href="cuaderno-ciberseguridad.html#montaje">Leer el propósito y la conclusión en mi cuaderno</a></p>
-</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer>
+<p><a href="informatica-gestion-umh.html#computacion">Más prácticas de esta área</a></p>
+</main><footer><div class="wrap"><a href="index.html">Cuaderno de informática</a></div></footer>
 <script>
 "use strict";
 const catalogo = {
@@ -73,7 +73,7 @@ const catalogo = {
   ],
 };
 
-// Comprobamos cada compatibilidad por separado para que el alumno pueda explicar la causa de cada fallo.
+// Comprobamos cada compatibilidad por separado para poder explicar la causa de cada fallo.
 function evaluar({placa,cpu,ram,disco,caja,gpu,fuente}) {
   const consumo = cpu.vatios + gpu.vatios + 45;
   const objetivo = Math.ceil(consumo * 1.25);
