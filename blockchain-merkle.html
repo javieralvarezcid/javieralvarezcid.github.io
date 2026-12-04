@@ -66,6 +66,7 @@ fieldset p:first-of-type { margin-top: 0; }
 <li>Elimina una huella de la prueba de la primera evidencia. El verificador debe rechazar la longitud de la ruta.</li>
 </ol><p>La demostración usa la construcción de árbol del <a href="https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1">RFC 9162</a>. Los cálculos se ejecutan en el navegador sobre los datos introducidos. Una coincidencia acredita inclusión respecto a la referencia facilitada. La fecha, la autoría y la custodia requieren registros adicionales.</p></section>
 <p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+<p><a href="cuaderno-ciberseguridad.html#blockchain">Leer el propósito, la conclusión y las referencias en mi cuaderno</a></p>
 </main><script>
 const records = [
   "EV-01 · Inventario sintético",
@@ -83,6 +84,7 @@ function fromHex(text) {
   return Uint8Array.from(text.match(/../g), pair => Number.parseInt(pair, 16));
 }
 
+// El primer byte distingue una hoja de un nodo interno. Así, los dos tipos de dato se calculan de forma separada.
 async function merkleDigest(prefix, ...parts) {
   const data = new Uint8Array(1 + parts.reduce((total, part) => total + part.length, 0));
   data[0] = prefix;
@@ -113,6 +115,7 @@ function merkleProof(tree, index) {
   return [...merkleProof(tree.right, index - tree.split), hexBytes(tree.left.hash)];
 }
 
+// El tamaño del lote y la posición indican a qué lado se combina cada huella hermana.
 function merkleDirections(index, size) {
   if (size === 1) return [];
   const split = merkleSplit(size);
@@ -120,6 +123,7 @@ function merkleDirections(index, size) {
   return [...merkleDirections(index - split, size - split), 'izquierda'];
 }
 
+// La prueba es válida si permite reconstruir la raíz que se obtuvo como referencia de confianza.
 async function verifyMerkle(record, root, size, proof) {
   fromHex(root);
   if (!Number.isSafeInteger(size) || size < 1 || size > 1_000_000) throw new Error('El tamaño del lote debe ser un entero de 1 a 1 000 000.');
