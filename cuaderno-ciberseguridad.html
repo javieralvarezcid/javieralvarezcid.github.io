@@ -27,8 +27,8 @@ footer { margin-top: 2rem; }
 </style>
 </head>
 <body><main id="inicio">
-<nav aria-label="Portfolio"><a href="index.html#proyectos">Volver a proyectos</a></nav>
-<header><p>Javier Álvarez Cid</p><h1>Cuaderno de prácticas de ciberseguridad</h1><p>Reúno aquí lo que fui aprendiendo durante el máster y en las prácticas posteriores. Cada nota explica qué quería entender, cómo puedo volver a comprobarlo y qué límites tiene el ejemplo. Los datos son ficticios.</p></header>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#seguridad">Volver a Ciberseguridad</a></nav>
+<header><h1>Cuaderno de prácticas de ciberseguridad</h1><p>Reúno aquí lo que fui aprendiendo durante el máster y en las prácticas posteriores. Cada nota explica qué quería entender, cómo puedo volver a comprobarlo y qué límites tiene el ejemplo. Los datos son ficticios.</p></header>
 <p><a href="manuales-y-herramientas.html#ciberseguridad">Más manuales públicos y herramientas por tema</a>.</p>
 <nav aria-label="Índice del cuaderno"><h2>Actividades</h2><ul class="menu"><li><a href="#tfm">TFM de auditoría de ciberseguridad</a></li>
 <li><a href="#fundamentos">Fundamentos de Ciberseguridad</a></li>
@@ -43,9 +43,9 @@ footer { margin-top: 2rem; }
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
 <li><a href="#sqlite">Restauración de SQLite</a></li>
-<li><a href="#aula">Numeración, almacenamiento, redes y máquinas virtuales</a></li>
-<li><a href="#vlsm">Planificador IPv4 y VLSM</a></li>
-<li><a href="#montaje">Simulador de montaje y diagnóstico de PC</a></li></ul></nav>
+
+
+</ul></nav>
 <section id="tfm" aria-labelledby="t-tfm">
 <h2 id="t-tfm">TFM de auditoría de ciberseguridad</h2>
 <p><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST · evaluación de controles</a></p>
@@ -206,30 +206,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El ensayo crea datos ficticios, toma una copia, simula un borrado y restaura en otra base. Compara los registros recuperados y ejecuta la comprobación de integridad de SQLite. La comparación comprueba el contenido y SQLite revisa la estructura de la base.</p>
 <h3>Qué me llevo</h3><p>Compruebo tanto que la base se puede leer como que vuelven los registros que esperaba recuperar.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Abrir Restauración de SQLite</a></p>
-</section>
-<section id="aula" aria-labelledby="t-aula">
-<h2 id="t-aula">Numeración, almacenamiento, redes y máquinas virtuales</h2>
-<p>Preparé ejercicios de base para entender las herramientas técnicas. Leer hexadecimal ayuda a reconocer cómo se representan bytes. Distinguir GB de GiB ayuda a calcular el espacio de una imagen o copia. Reservar memoria para el anfitrión permite planificar un entorno de prácticas.</p>
-
-<h3>Cómo funciona el código</h3><p>Las herramientas validan la entrada y devuelven conversiones o estimaciones. El cálculo de subred muestra la red, la dirección de difusión y el rango a partir de un prefijo. La reserva de memoria es un cálculo de capacidad.</p>
-<h3>Qué me llevo</h3><p>Estas actividades preparan para leer evidencias, planificar recursos y razonar sobre redes.</p>
-<p><a href="index.html#aula">Abrir Numeración, almacenamiento, redes y máquinas virtuales</a></p>
-</section>
-<section id="vlsm" aria-labelledby="t-vlsm">
-<h2 id="t-vlsm">Planificador IPv4 y VLSM</h2>
-<p>Antes de definir qué redes se pueden comunicar, necesito saber qué direcciones corresponden a cada zona y si sus rangos se pisan.</p>
-
-<h3>Cómo funciona el código</h3><p>El planificador calcula el tamaño de bloque según el número de hosts y comprueba que las asignaciones caben en la red de partida.</p>
-<h3>Qué me llevo</h3><p>Un plan de direccionamiento facilita revisar el perímetro. Las reglas de red son las que aplican la separación.</p>
-<p><a href="vlsm.html">Abrir Planificador IPv4 y VLSM</a></p>
-</section>
-<section id="montaje" aria-labelledby="t-montaje">
-<h2 id="t-montaje">Simulador de montaje y diagnóstico de PC</h2>
-<p>Cuando un equipo no arranca, primero reviso las conexiones, la alimentación y la compatibilidad. Así puedo acotar el fallo antes de cambiar piezas o tratarlo como un incidente.</p>
-
-<h3>Cómo funciona el código</h3><p>El simulador contrasta las piezas elegidas con las condiciones del montaje. Los retos permiten modificar una elección y volver a comprobar qué incompatibilidades quedan.</p>
-<h3>Qué me llevo</h3><p>Identificar, probar y verificar una causa también es una destreza útil al investigar incidentes.</p>
-<p><a href="montaje.html">Abrir Simulador de montaje y diagnóstico de PC</a></p>
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
 </main></body></html>
