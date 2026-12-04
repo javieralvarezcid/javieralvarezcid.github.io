@@ -90,6 +90,21 @@ java Ajedrez.java --probar</code></pre>
 <nav aria-label="Herramientas de datos"><a href="https://sqlite.org/cli.html">Consola de SQLite</a><button type="button" data-source="almacen.sql">Descargar SQL</button></nav>
 <p>Para avanzar desde el inventario, prueba el <a href="bases-datos-prestamos.html">laboratorio de préstamos con transacciones en SQLite</a>.</p>
 <p><strong>Límite.</strong> La vista web reproduce el ejemplo con datos fijos. El archivo SQL sí crea tablas, aplica restricciones y lanza la consulta en SQLite.</p>
+</details><details id="normalizacion"><summary>Diseño de bases de datos · Normalización hasta 3FN</summary>
+<p>Si un proveedor aparece en cada fila del catálogo, un cambio de nombre puede quedar a medias. En esta reconstrucción separo productos, proveedores, municipios y ofertas para que cada dato se actualice donde se guarda.</p>
+<ol>
+<li><strong>1FN.</strong> Cada celda contiene un solo valor. Una fila por pareja de producto y proveedor sustituye a una lista de proveedores en una celda.</li>
+<li><strong>2FN.</strong> La pareja identifica la oferta, pero el nombre del producto depende solo del producto y el nombre del proveedor solo del proveedor. Cada nombre pasa a su propia tabla.</li>
+<li><strong>3FN.</strong> El nombre del municipio depende de su identificador, no del proveedor. Guardo el municipio en otra tabla y lo enlazo desde el proveedor.</li>
+</ol>
+<form id="cambio-proveedor"><label for="alcance-cambio">Cambio de nombre de «Suministros Delta» a «Delta Técnica»</label>
+<select id="alcance-cambio"><option value="una">Editar solo la fila de Cable</option><option value="todas">Editar todas las filas repetidas</option></select>
+<button>Comparar los dos diseños</button><output aria-live="polite"></output></form>
+<p><strong>Qué mirar.</strong> Si solo editas la fila de Cable, Adaptador conserva el nombre anterior en la tabla plana. En el diseño normalizado basta un cambio en Proveedor. Un <code>JOIN</code> recompone el catálogo con el nombre nuevo para ambos productos.</p>
+<p><strong>Límite.</strong> La vista web simula este cambio con dos ofertas ficticias. El archivo SQL ejecuta las actualizaciones y la consulta en SQLite. El modelo admite una oferta por pareja de producto y proveedor y guarda el precio actual, sin historial.</p>
+<nav aria-label="Fuentes y herramientas de normalización"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/">Normalización · libro abierto Database Design</a><a href="https://www.sqlite.org/foreignkeys.html">Manual de claves foráneas</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="normalizacion.sql">Descargar código SQL</button></nav>
+<pre><code>sqlite3 -header -column :memory: ".read normalizacion.sql"</code></pre>
+<p>La primera consulta muestra dos nombres para el proveedor 1. La segunda devuelve «Delta Técnica» en ambas ofertas. Prueba a cambiar <code>WHERE producto_id = 1 AND proveedor_id = 1</code> por <code>WHERE proveedor_id = 1</code> y repite el ejercicio.</p>
 </details></section>
 <section class="area" id="seguridad"><h2>Ciberseguridad</h2><ul><li><a href="cuaderno-ciberseguridad.html">Cuaderno de ciberseguridad</a> · Prácticas y código del máster.</li>
 <li><a href="tfm-auditoria.html">Auditoría del TFM</a> y <a href="cuaderno-ciberseguridad.html#controles">registro de controles</a> · Evidencias y verificación de medidas.</li>
@@ -188,6 +203,61 @@ public class Inventario {
         System.out.printf("Valor: %d,%02d euros%n", total / 100, total % 100);
     }
 }
+</script>
+<script type="text/plain" id="normalizacion.sql">
+-- SPDX-License-Identifier: Apache-2.0
+PRAGMA foreign_keys = ON;
+
+-- La tabla plana repite los datos del proveedor en cada producto que ofrece.
+CREATE TABLE catalogo_plano (
+    producto_id INTEGER NOT NULL,
+    producto TEXT NOT NULL,
+    proveedor_id INTEGER NOT NULL,
+    proveedor TEXT NOT NULL,
+    municipio_id INTEGER NOT NULL,
+    municipio TEXT NOT NULL,
+    precio_centimos INTEGER NOT NULL CHECK (precio_centimos >= 0),
+    PRIMARY KEY (producto_id, proveedor_id)
+);
+INSERT INTO catalogo_plano VALUES
+    (1, 'Cable', 1, 'Suministros Delta', 1, 'Municipio Norte', 350),
+    (2, 'Adaptador', 1, 'Suministros Delta', 1, 'Municipio Norte', 600);
+
+-- Cada tabla guarda los datos que identifica su clave.
+CREATE TABLE municipio (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);
+CREATE TABLE proveedor (
+    id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    municipio_id INTEGER NOT NULL REFERENCES municipio(id)
+);
+CREATE TABLE producto (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);
+CREATE TABLE oferta (
+    producto_id INTEGER NOT NULL REFERENCES producto(id),
+    proveedor_id INTEGER NOT NULL REFERENCES proveedor(id),
+    precio_centimos INTEGER NOT NULL CHECK (precio_centimos >= 0),
+    PRIMARY KEY (producto_id, proveedor_id)
+);
+INSERT INTO municipio VALUES (1, 'Municipio Norte');
+INSERT INTO proveedor VALUES (1, 'Suministros Delta', 1);
+INSERT INTO producto VALUES (1, 'Cable'), (2, 'Adaptador');
+INSERT INTO oferta VALUES (1, 1, 350), (2, 1, 600);
+
+CREATE VIEW catalogo_normalizado AS
+SELECT p.id AS producto_id, p.nombre AS producto, v.id AS proveedor_id,
+       v.nombre AS proveedor, m.id AS municipio_id, m.nombre AS municipio, o.precio_centimos
+FROM oferta AS o
+JOIN producto AS p ON p.id = o.producto_id
+JOIN proveedor AS v ON v.id = o.proveedor_id
+JOIN municipio AS m ON m.id = v.municipio_id;
+
+-- El cambio parcial deja dos nombres para el mismo proveedor en la tabla plana.
+UPDATE catalogo_plano SET proveedor = 'Delta Técnica'
+WHERE producto_id = 1 AND proveedor_id = 1;
+SELECT producto, proveedor, precio_centimos FROM catalogo_plano ORDER BY producto_id;
+
+-- El catálogo normalizado lee las dos ofertas desde la misma fila de proveedor.
+UPDATE proveedor SET nombre = 'Delta Técnica' WHERE id = 1;
+SELECT producto, proveedor, precio_centimos FROM catalogo_normalizado ORDER BY producto_id;
 </script>
 <script type="text/plain" id="almacen.sql">
 -- SPDX-License-Identifier: Apache-2.0
@@ -290,6 +360,12 @@ conectar('cpu', () => {
         const tiempos = metricas.map(({nombre, respuesta, fin}) => nombre + ' responde en ' + respuesta + ' y termina en ' + fin);
         return politica + '\n' + secuencia.join(' · ') + '\n' + tiempos.join(' · ');
     }).join('\n\n');
+});
+
+conectar('cambio-proveedor', () => {
+    const nombreAdaptador = byId('alcance-cambio').value === 'una' ? 'Suministros Delta' : 'Delta Técnica';
+    return 'Tabla plana: Cable = Delta Técnica · Adaptador = ' + nombreAdaptador +
+        '\nTablas normalizadas: Cable = Delta Técnica · Adaptador = Delta Técnica';
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
