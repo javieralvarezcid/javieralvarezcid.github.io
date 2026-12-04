@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estructura de Computadores y diseño de software | Javier Álvarez Cid</title>
+<meta name="description" content="Prácticas originales de Javier Álvarez Cid. CPU de 8 bits paso a paso, sumador de puertas lógicas y pruebas de un sistema de préstamos.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/estructura-computadores.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(65rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:76ch}
+nav,.acciones,.datos{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem;scroll-margin-top:1rem}
+section h2{margin-top:0}label{display:block}input,button,select{font:inherit;padding:.32rem .55rem;border:1px solid #607c71;border-radius:.3rem;max-width:100%}
+button{color:white;background:#165645;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}output{display:block;font-weight:650;margin-top:.5rem}th,td{text-align:start;padding:.25rem .4rem}td,th{border-bottom:1px solid #c9d0c4}table{border-collapse:collapse;max-width:100%}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<header>
+<h1>De las puertas lógicas a una CPU</h1>
+<p>Javier Álvarez Cid · Estructura de Computadores, Tecnología de Computadores y diseño de software</p>
+<p>Recuerdo MaNoTaS de aquella etapa. Le veo valor a poder seguir un programa y observar cómo se mueven los datos. A mí me habría resultado más claro empezar con una sola suma, pararme en cada registro y ampliar el modelo después.</p>
+<p>El libro de la Universidad de Alicante usa un computador de ejemplo y tiene un simulador descrito en una publicación docente. La CPU de esta página es un modelo propio con cuatro instrucciones y dos memorias separadas.</p>
+<nav aria-label="Lecturas y descargas"><a href="https://www.digitaliapublishing.com/a/642/estructuras-de-computadores.-un-computador-ejemplo--manotas">Ficha de MaNoTaS</a><a href="https://aenui.org/actas/pdf/JENUI_1998_007.pdf">Artículo sobre su simulador</a><a href="estructura-computadores.html" download="estructura-computadores.html">Descargar HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/estructura-computadores.html">Ver código en GitHub</a></nav>
+</header>
+<nav aria-label="Prácticas"><a href="#cpu">CPU paso a paso</a><a href="#sumador">Sumador lógico</a><a href="#diseno">Diseño y pruebas</a></nav>
+
+<section id="cpu"><h2>Estructura de Computadores · Ejecutar una suma</h2>
+<p>La memoria de programa contiene <code>LOAD 0</code>, <code>ADD 1</code>, <code>STORE 2</code> y <code>HALT</code>. En la búsqueda, el contador de programa (PC) indica qué instrucción leer y el registro de instrucción (IR) la conserva. La decodificación identifica la operación. La ejecución modifica el acumulador (ACC) o la memoria de datos.</p>
+<form id="cpu-entrada">
+<div class="datos"><div><label for="operando-a">Dato en memoria 0</label><input id="operando-a" type="number" min="0" max="255" value="250" required></div><div><label for="operando-b">Dato en memoria 1</label><input id="operando-b" type="number" min="0" max="255" value="10" required></div></div>
+<div class="acciones"><button>Cargar programa</button><button type="button" id="paso">Avanzar una fase</button></div>
+</form>
+<output id="fase" aria-live="polite"></output><pre id="registros" aria-label="Registros y memoria de datos"></pre>
+<p>Con 250 y 10, predice qué habrá en memoria 2. La suma vale 260, el acumulador conserva 4 y el acarreo vale 1. Los indicadores C y Z se registran en la última suma. El modelo no incluye caché, interrupciones ni segmentación.</p>
+</section>
+
+<section id="sumador"><h2>Tecnología de Computadores y Lógica · Sumar bit a bit</h2>
+<p>El sumador usa XOR para obtener el bit de resultado y AND y OR para calcular el acarreo. La tabla muestra cómo el acarreo de cada posición pasa a la siguiente. Se usan los operandos cargados en la CPU.</p>
+<table><caption>Suma de ocho bits, del menos al más significativo</caption><thead><tr><th scope="col">Bit</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Entra</th><th scope="col">Suma</th><th scope="col">Sale</th></tr></thead><tbody id="bits"></tbody></table>
+<output id="suma" aria-live="polite"></output>
+<p>Prueba 255 más 1. El resultado de ocho bits es cero y sale un acarreo. La práctica usa enteros sin signo. El desbordamiento de enteros con signo requiere otra interpretación.</p>
+<p><a href="https://www.nand2tetris.org/project02">Nand2Tetris · sumadores y ALU</a></p>
+</section>
+
+<section id="diseno"><h2>Ingeniería del Software y Diseño de Sistemas Software · Préstamo de material</h2>
+<p>Formulo las reglas de un sistema de préstamos como cambios de estado. Un equipo disponible puede prestarse. Solo un equipo prestado puede devolverse. Cuando vuelve, pasa por revisión antes de quedar disponible.</p>
+<label for="accion">Acción</label><select id="accion"><option value="prestar">Prestar</option><option value="devolver">Devolver</option><option value="revisar">Completar revisión</option></select>
+<div class="acciones"><button type="button" id="aplicar">Aplicar acción</button><button type="button" id="reiniciar">Reiniciar préstamo</button><button type="button" id="pruebas">Ejecutar pruebas</button></div>
+<output id="prestamo" aria-live="polite"></output><pre id="resultados" hidden></pre>
+<p>Intenta devolver un equipo disponible. Debe conservar su estado. Las pruebas cubren las nueve combinaciones de estado y acción. El ejemplo funciona en memoria y se reinicia al recargar.</p>
+</section>
+<footer><p>Abre el HTML descargado en un navegador moderno para usarlo sin conexión. Puedes editarlo con <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>. Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const id = nombre => document.getElementById(nombre);
+const programa = [['LOAD', 0], ['ADD', 1], ['STORE', 2], ['HALT']];
+
+function sumar(a, b) {
+    let acarreo = 0, valor = 0;
+    const filas = [];
+    for (let bit = 0; bit < 8; bit++) {
+        const x = (a >> bit) & 1, y = (b >> bit) & 1, entrada = acarreo;
+        const suma = x ^ y ^ entrada;
+        // Hay acarreo cuando al menos dos de las tres entradas valen uno.
+        acarreo = (x & y) | ((x ^ y) & entrada);
+        valor |= suma << bit;
+        filas.push([bit, x, y, entrada, suma, acarreo]);
+    }
+    return {valor, acarreo, filas};
+}
+
+function iniciar(a, b) {
+    return {pc:0, ir:null, acc:0, c:0, z:0, fase:0, memoria:[a,b,0]};
+}
+
+function avanzar(cpu) {
+    if (cpu.fase === 0) {
+        cpu.ir = programa[cpu.pc++];
+        cpu.fase = 1;
+        return 'Búsqueda. El PC avanza y el IR recibe ' + cpu.ir.join(' ') + '.';
+    }
+    const [operacion, dir] = cpu.ir;
+    if (cpu.fase === 1) {
+        cpu.fase = 2;
+        return 'Decodificación. La unidad de control reconoce ' + operacion + '.';
+    }
+    if (cpu.fase === 3) return 'El programa está detenido.';
+    if (operacion === 'LOAD') cpu.acc = cpu.memoria[dir];
+    if (operacion === 'ADD') {
+        const suma = sumar(cpu.acc, cpu.memoria[dir]);
+        cpu.acc = suma.valor;
+        cpu.c = suma.acarreo;
+        cpu.z = Number(cpu.acc === 0);
+    }
+    if (operacion === 'STORE') cpu.memoria[dir] = cpu.acc;
+    cpu.fase = operacion === 'HALT' ? 3 : 0;
+    return 'Ejecución. ' + (cpu.fase === 3 ? 'Programa detenido.' : operacion + ' completada.');
+}
+
+let cpu;
+function mostrarCPU(mensaje) {
+    id('fase').textContent = mensaje;
+    id('registros').textContent = ['PC ' + cpu.pc, 'IR ' + (cpu.ir ? cpu.ir.join(' ') : '—'),
+        'ACC ' + cpu.acc, 'C ' + cpu.c + ' · Z ' + cpu.z,
+        'Memoria de datos [' + cpu.memoria.join(', ') + ']'].join('\n');
+    id('paso').disabled = cpu.fase === 3;
+}
+
+function cargar() {
+    const a = id('operando-a').valueAsNumber, b = id('operando-b').valueAsNumber;
+    cpu = iniciar(a, b);
+    mostrarCPU('Programa cargado. La siguiente fase es la búsqueda.');
+    const suma = sumar(a, b);
+    id('bits').replaceChildren(...suma.filas.map(fila => {
+        const tr = document.createElement('tr');
+        for (const [i, valor] of fila.entries()) {
+            const celda = document.createElement(i === 0 ? 'th' : 'td');
+            if (i === 0) celda.scope = 'row';
+            celda.textContent = valor;
+            tr.append(celda);
+        }
+        return tr;
+    }));
+    id('suma').textContent = 'Resultado de 8 bits: ' + suma.valor + ' · Acarreo final: ' + suma.acarreo;
+}
+id('cpu-entrada').addEventListener('submit', evento => { evento.preventDefault(); cargar(); });
+id('paso').addEventListener('click', () => mostrarCPU(avanzar(cpu)));
+cargar();
+
+const reglas = {disponible:{prestar:'prestado'}, prestado:{devolver:'en revisión'}, 'en revisión':{revisar:'disponible'}};
+const transicion = (estado, accion) => reglas[estado][accion] ?? estado;
+let estado = 'disponible';
+id('prestamo').textContent = 'Estado: ' + estado;
+id('aplicar').addEventListener('click', () => {
+    const siguiente = transicion(estado, id('accion').value);
+    const mensaje = siguiente === estado ? 'Acción rechazada. ' : 'Acción aplicada. ';
+    estado = siguiente;
+    id('prestamo').textContent = mensaje + 'Estado: ' + estado;
+});
+id('reiniciar').addEventListener('click', () => {
+    estado = 'disponible';
+    id('prestamo').textContent = 'Estado: ' + estado;
+});
+id('pruebas').addEventListener('click', () => {
+    const casos = [
+        ['disponible','prestar','prestado'], ['disponible','devolver','disponible'], ['disponible','revisar','disponible'],
+        ['prestado','prestar','prestado'], ['prestado','devolver','en revisión'], ['prestado','revisar','prestado'],
+        ['en revisión','prestar','en revisión'], ['en revisión','devolver','en revisión'], ['en revisión','revisar','disponible']
+    ];
+    let correctos = 0;
+    const lineas = casos.map(([inicial, accion, esperado]) => {
+        const obtenido = transicion(inicial, accion);
+        const coincide = obtenido === esperado;
+        if (coincide) correctos++;
+        return (coincide ? 'OK' : 'Error') + ' · ' + inicial + ' + ' + accion + ' → ' + obtenido + ' (esperado: ' + esperado + ')';
+    });
+    id('resultados').hidden = false;
+    id('resultados').textContent = correctos + ' de ' + casos.length + ' pruebas correctas\n\n' + lineas.join('\n');
+});
+</script>
+</body></html>
