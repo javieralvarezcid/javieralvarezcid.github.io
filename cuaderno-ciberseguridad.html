@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuaderno de prácticas de ciberseguridad | Javier Álvarez Cid</title>
-<meta name="description" content="Por qué desarrollé cada práctica del máster y del portfolio. Apuntes de Javier Álvarez Cid con ejemplos sintéticos, explicaciones del código y referencias públicas.">
+<meta name="description" content="Por qué desarrollé cada práctica del máster y del portfolio. Apuntes de Javier Álvarez Cid con ejemplos sintéticos, explicaciones del código y conclusiones.">
 <link rel="canonical" href="https://javieralvarezcid.github.io/cuaderno-ciberseguridad.html">
 <style>
 :root { font: 1rem/1.65 system-ui,sans-serif; color: #172a3d; background: #f2f6fa; }
@@ -20,13 +20,12 @@ section h2 { margin-top: 0; }
 li + li { margin-top: .5rem; }
 .menu { columns: 2 17rem; padding-left: 1.3rem; }
 .menu li { break-inside: avoid; }
-.refs { padding-left: 1.2rem; }
 footer { margin-top: 2rem; }
 </style>
 </head>
 <body><main id="inicio">
 <nav aria-label="Portfolio"><a href="index.html#proyectos">Volver a proyectos</a></nav>
-<header><p>Javier Álvarez Cid</p><h1>Cuaderno de prácticas de ciberseguridad</h1><p>Reviso por qué trabajé cada actividad, qué decisión me ayuda a tomar y qué comprueba la demostración pública. Las referencias enlazan normas y guías públicas. Los ejemplos del portfolio usan datos ficticios.</p></header>
+<header><p>Javier Álvarez Cid</p><h1>Cuaderno de prácticas de ciberseguridad</h1><p>Reviso por qué trabajé cada actividad, qué decisión me ayuda a tomar y qué comprueba la demostración pública. Los ejemplos del portfolio usan datos ficticios.</p></header>
 <nav aria-label="Índice del cuaderno"><h2>Actividades</h2><ul class="menu"><li><a href="#tfm">TFM de auditoría de ciberseguridad</a></li>
 <li><a href="#fundamentos">Fundamentos de Ciberseguridad · M1.870</a></li>
 <li><a href="#segmentacion">Laboratorio de Fundamentos · M1.768 y práctica de segmentación</a></li>
@@ -50,7 +49,6 @@ footer { margin-top: 2rem; }
 
 <h3>Qué me llevo</h3><p>Una recomendación es más útil si incluye qué comprobar, con qué evidencia y quién lo verifica.</p>
 <p><a href="tfm-auditoria.html">Abrir TFM de auditoría de ciberseguridad</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://www.nist.gov/publications/guide-conducting-risk-assessments">NIST SP 800-30 Rev. 1 · Evaluación de riesgos</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf#page=90">NIST SP 800-86 · Técnicas forenses y correlación</a></li></ul>
 </section>
 <section id="fundamentos" aria-labelledby="t-fundamentos">
 <h2 id="t-fundamentos">Fundamentos de Ciberseguridad · M1.870</h2>
@@ -70,7 +68,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El programa cruza cada evento del CSV con el resultado esperado del control. Si encuentra tráfico contrario a la política lo marca como discrepancia. Si falta un registro del control, muestra «Sin evidencia». El JSON conserva el número de línea para volver al dato original.</p>
 <h3>Qué me llevo</h3><p>Un registro en blanco indica que queda una comprobación pendiente.</p>
 <p><a href="auditoria-segmentacion.html">Abrir Laboratorio de Fundamentos · M1.768 y práctica de segmentación</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://www.nist.gov/publications/guidelines-firewalls-and-firewall-policy?pub_id=901083">NIST SP 800-41 Rev. 1 · Política de cortafuegos</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf#page=35">CISA · Detección, registro y respuesta</a></li></ul>
 </section>
 <section id="legislacion" aria-labelledby="t-legislacion">
 <h2 id="t-legislacion">Legislación y protección de datos · M1.869</h2>
@@ -82,7 +79,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La práctica compara los campos de un formulario con su finalidad y revisa el plazo y la evidencia de supresión por separado. Los 7 y 30 días son cifras del ejemplo.</p>
 <h3>Qué me llevo</h3><p>Un campo y un plazo necesitan una finalidad. Una prueba de supresión requiere una observación registrada.</p>
 <p><a href="legislacion-proteccion-datos.html">Abrir Legislación y protección de datos · M1.869</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">EUR-Lex · RGPD, artículo 5</a></li><li><a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/proteccion-de-datos-por-defecto">AEPD · Protección de datos por defecto</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&amp;lang=es&amp;p=&amp;tn=2">BOE · Ley de servicios de la sociedad de la información</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444&amp;p=20260409&amp;tn=2">BOE · Código Penal</a></li></ul>
 </section>
 <section id="privacidad" aria-labelledby="t-privacidad">
 <h2 id="t-privacidad">Privacidad · M1.871</h2>
@@ -94,7 +90,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El laboratorio agrupa registros por edad y zona. Cuenta cuántos conserva al exigir un tamaño mínimo por grupo. También señala grupos en los que todos comparten la misma modalidad.</p>
 <h3>Qué me llevo</h3><p>Generalizar puede conservar más filas que descartarlas. Un grupo grande puede seguir revelando un atributo si todos sus registros lo comparten.</p>
 <p><a href="privacidad-microdatos.html">Abrir Privacidad · M1.871</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/188/final">NIST SP 800-188 · Desidentificación de datos</a></li><li><a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/proteccion-de-datos-por-defecto">AEPD · Protección de datos por defecto</a></li></ul>
 </section>
 <section id="software" aria-labelledby="t-software">
 <h2 id="t-software">Seguridad del software · M1.874</h2>
@@ -106,7 +101,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La utilidad valida el formato y decide según cuenta activa, equipo, rol, titularidad y estado. Sus pruebas cubren permisos concedidos y denegaciones. En una aplicación real la identidad y el expediente proceden de fuentes controladas por el servidor.</p>
 <h3>Qué me llevo</h3><p>Una prueba de autorización también debe demostrar cuándo la respuesta tiene que ser «denegado».</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/seguridad-software">Abrir Seguridad del software · M1.874</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218 · Desarrollo seguro</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Patterns_Cheat_Sheet.html">OWASP · Principios de autorización</a></li></ul>
 </section>
 <section id="blockchain" aria-labelledby="t-blockchain">
 <h2 id="t-blockchain">Sistemas de Blockchain · M1.875</h2>
@@ -118,7 +112,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El verificador calcula la huella de la evidencia y combina las huellas hermanas para reconstruir una raíz. La raíz y el tamaño fiables del lote permiten verificar una inclusión sin compartir los demás registros.</p>
 <h3>Qué me llevo</h3><p>La inclusión responde a una pregunta sobre un lote concreto. Autoría, fecha y custodia requieren otras evidencias.</p>
 <p><a href="blockchain-merkle.html">Abrir Sistemas de Blockchain · M1.875</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://www.nist.gov/publications/blockchain-technology-overview">NISTIR 8202 · Introducción a blockchain</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1">RFC 9162, §2.1 · Árboles y pruebas de Merkle</a></li></ul>
 </section>
 <section id="forense" aria-labelledby="t-forense">
 <h2 id="t-forense">Análisis Forense Informático · M1.771</h2>
@@ -129,7 +122,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La utilidad convierte las fechas a UTC, guarda el texto original y la línea de cada evento, calcula el SHA-256 de los CSV y ordena el informe. Si dos eventos tienen la misma marca UTC, el orden por archivo solo facilita la lectura.</p>
 <h3>Qué me llevo</h3><p>Dos eventos en el mismo segundo pueden orientar una hipótesis. Comprobar la secuencia real exige revisar relojes y contexto.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/analisis-forense">Abrir Análisis Forense Informático · M1.771</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf#page=90">NIST SP 800-86 · Técnicas forenses y correlación</a></li><li><a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf#page=9">NIST FIPS 180-4 · SHA-256</a></li></ul>
 </section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing · M1.777</h2>
@@ -141,7 +133,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El programa compara cada recurso con cuatro reglas ficticias sobre exposición, cifrado, versionado y auditoría. GitLab CI ejecuta pruebas, exige que el ejemplo con hallazgos se rechace y conserva los dos informes JSON.</p>
 <h3>Qué me llevo</h3><p>El inventario ayuda a revisar una política. Para documentar el estado de un entorno real hace falta evidencia del proveedor o de la configuración aplicada.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Abrir Seguridad en el cloud computing · M1.777</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/144/final">NIST SP 800-144 · Seguridad y privacidad en la nube pública</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218 · Desarrollo seguro</a></li><li><a href="https://docs.gitlab.com/ci/jobs/job_artifacts/">GitLab · Artefactos de CI/CD</a></li><li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">EUR-Lex · RGPD, artículo 5</a></li></ul>
 </section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
 <h2 id="t-fortificacion">Fortificación y verificación de sistemas · M1.773</h2>
@@ -153,7 +144,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El comparador valida dos instantáneas ficticias del mismo sistema y conserva las referencias de evidencia. Distingue una corrección comprobada, una regresión y un control que todavía necesita una prueba.</p>
 <h3>Qué me llevo</h3><p>Una configuración cambiada aún se tiene que comprobar. Puedo dar un hallazgo por cerrado cuando el resultado esperado está respaldado por una evidencia de la revisión.</p>
 <p><a href="fortificacion-sistemas.html">Abrir Fortificación y verificación de sistemas · M1.773</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/pubs/sp/800/123/final">NIST SP 800-123 · Seguridad general de servidores</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128 · Gestión de configuración orientada a seguridad</a></li></ul>
 </section>
 <section id="integridad" aria-labelledby="t-integridad">
 <h2 id="t-integridad">Integridad de evidencias con SHA-256</h2>
@@ -162,7 +152,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La utilidad individual lee el archivo por bloques. El manifiesto asocia cada ruta relativa con una huella. Al verificar, compara la lista esperada y las huellas con las de la copia.</p>
 <h3>Qué me llevo</h3><p>Guardo la huella o el manifiesto por separado para que la comparación tenga una referencia fiable.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Abrir Integridad de evidencias con SHA-256</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf#page=9">NIST FIPS 180-4 · SHA-256</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf#page=90">NIST SP 800-86 · Técnicas forenses y correlación</a></li></ul>
 </section>
 <section id="controles" aria-labelledby="t-controles">
 <h2 id="t-controles">Registro de controles de auditoría</h2>
@@ -171,7 +160,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La herramienta comprueba la estructura del CSV, traduce los estados a acciones y ordena las pendientes por riesgo. La escala de probabilidad e impacto pertenece al supuesto.</p>
 <h3>Qué me llevo</h3><p>Asignar un estado explícito ayuda a distinguir una medida pendiente de verificar de un incumplimiento ya observado.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Abrir Registro de controles de auditoría</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://www.nist.gov/publications/guide-conducting-risk-assessments">NIST SP 800-30 Rev. 1 · Evaluación de riesgos</a></li></ul>
 </section>
 <section id="sqlite" aria-labelledby="t-sqlite">
 <h2 id="t-sqlite">Restauración de SQLite</h2>
@@ -180,7 +168,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El ensayo crea datos ficticios, toma una copia, simula un borrado y restaura en otra base. Compara los registros recuperados y ejecuta la comprobación de integridad de SQLite. La comparación comprueba el contenido y SQLite revisa la estructura de la base.</p>
 <h3>Qué me llevo</h3><p>Compruebo tanto que la base se puede leer como que vuelven los registros que esperaba recuperar.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Abrir Restauración de SQLite</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf#page=112">NIST SP 800-34 Rev. 1 · Planificación y recuperación</a></li><li><a href="https://www3.sqlite.org/pragma.html#pragma_integrity_check">SQLite · Comprobaciones de integridad</a></li></ul>
 </section>
 <section id="aula" aria-labelledby="t-aula">
 <h2 id="t-aula">Aula de FP · Numeración, almacenamiento, redes y máquinas virtuales</h2>
@@ -189,7 +176,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El aula valida la entrada y devuelve conversiones o estimaciones. El cálculo de subred del aula muestra red, difusión y rango a partir de un prefijo. La reserva de memoria es un cálculo de capacidad.</p>
 <h3>Qué me llevo</h3><p>Estas actividades preparan para leer evidencias, planificar recursos y razonar sobre redes.</p>
 <p><a href="index.html#aula">Abrir Aula de FP · Numeración, almacenamiento, redes y máquinas virtuales</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://pml.nist.gov/cuu/Units/binary.html">NIST · Prefijos binarios</a></li><li><a href="https://www.rfc-editor.org/info/rfc4632/">RFC 4632 · Direcciones y prefijos CIDR</a></li><li><a href="https://www.nist.gov/publications/guide-security-full-virtualization-technologies">NIST SP 800-125 · Seguridad de la virtualización</a></li></ul>
 </section>
 <section id="vlsm" aria-labelledby="t-vlsm">
 <h2 id="t-vlsm">Planificador IPv4 y VLSM</h2>
@@ -198,7 +184,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El planificador calcula el tamaño de bloque según el número de hosts y comprueba que las asignaciones caben en la red de partida.</p>
 <h3>Qué me llevo</h3><p>Un plan de direccionamiento facilita revisar el perímetro. Las reglas de red son las que aplican la separación.</p>
 <p><a href="vlsm.html">Abrir Planificador IPv4 y VLSM</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://www.rfc-editor.org/info/rfc4632/">RFC 4632 · Direcciones y prefijos CIDR</a></li><li><a href="https://www.nist.gov/publications/guidelines-firewalls-and-firewall-policy?pub_id=901083">NIST SP 800-41 Rev. 1 · Política de cortafuegos</a></li></ul>
 </section>
 <section id="montaje" aria-labelledby="t-montaje">
 <h2 id="t-montaje">Simulador de montaje y diagnóstico de PC</h2>
@@ -207,7 +192,6 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>El simulador contrasta las piezas elegidas con las condiciones del montaje. Los retos permiten modificar una elección y volver a comprobar qué incompatibilidades quedan.</p>
 <h3>Qué me llevo</h3><p>Identificar, probar y verificar una causa también es una destreza útil al investigar incidentes.</p>
 <p><a href="montaje.html">Abrir Simulador de montaje y diagnóstico de PC</a></p>
-<h3>Referencias públicas</h3><ul class="refs"><li><a href="https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-a-220-1101-exam-objectives-%287-0%29-1.pdf#page=13">CompTIA A+ · Método de diagnóstico de hardware</a></li></ul>
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
 </main></body></html>
