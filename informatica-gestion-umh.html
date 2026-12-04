@@ -123,6 +123,22 @@ java Ajedrez.java --probar</code></pre>
 ./automata 101</code></pre>
 <nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
 <p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
+</details><details id="grafos-tareas"><summary>Matemática discreta · Grafos y dependencias entre tareas</summary>
+<p>Compilar y preparar los datos son tareas independientes. Las pruebas necesitan que ambas hayan terminado y el empaquetado espera a las pruebas. Un grafo dirigido representa esas condiciones con flechas que van del requisito a la tarea que depende de él.</p>
+<ul>
+<li>Preparar datos → Ejecutar pruebas</li>
+<li>Compilar → Ejecutar pruebas</li>
+<li>Ejecutar pruebas → Empaquetar</li>
+</ul>
+<form id="orden-tareas">
+<label><input id="ciclo-tareas" type="checkbox" style="display:inline"> Añadir Empaquetar → Compilar</label>
+<button>Calcular el orden</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Al añadir la flecha, compilar espera al paquete, el paquete espera a las pruebas y las pruebas esperan a la compilación. Preparar los datos sigue siendo posible, pero ya no existe un orden completo. Sin el ciclo, también sería válido compilar antes de preparar los datos.</p>
+<p><strong>Límite.</strong> El ejemplo comprueba qué debe ir antes de qué, sin estimar duraciones ni repartir tareas entre equipos. El listado «Pendientes» incluye tanto las tareas del ciclo como las que dependen de él.</p>
+<nav aria-label="Fuentes y código de grafos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=340">Mathematics for Computer Science · libro abierto del MIT</a><button type="button" data-source="grafos-tareas.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Desde la carpeta del archivo descargado, prueba el mismo motor con una cadena corta. Añade <code>['C','A']</code> a la lista de flechas para cerrar el ciclo.</p>
+<pre><code>node -e "const {ordenarTareas}=require('./grafos-tareas.js'); console.log(ordenarTareas(['A','B','C'],[['A','B'],['B','C']]))"</code></pre>
 </details></section>
 <footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
@@ -297,6 +313,40 @@ error = trabajo-$(Cluster)-$(Process).err
 log = lote-$(Cluster).log
 queue 4
 </script>
+<script id="grafos-tareas.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function ordenarTareas(tareas, dependencias) {
+    const siguientes = new Map(tareas.map(tarea => [tarea, new Set()]));
+    if (siguientes.size !== tareas.length) throw new RangeError('Las tareas deben ser únicas.');
+    const requisitos = new Map(tareas.map(tarea => [tarea, 0]));
+    for (const [antes, despues] of dependencias) {
+        if (!siguientes.has(antes) || !siguientes.has(despues)) {
+            throw new RangeError('Cada flecha debe unir dos tareas conocidas.');
+        }
+        const destinos = siguientes.get(antes);
+        if (!destinos.has(despues)) {
+            destinos.add(despues);
+            requisitos.set(despues, requisitos.get(despues) + 1);
+        }
+    }
+
+    // Empezamos por las tareas que no esperan a ninguna otra.
+    const orden = tareas.filter(tarea => requisitos.get(tarea) === 0);
+    for (let turno = 0; turno < orden.length; turno++) {
+        for (const tarea of siguientes.get(orden[turno])) {
+            // Al completar un requisito, la siguiente tarea puede quedar libre.
+            const pendientes = requisitos.get(tarea) - 1;
+            requisitos.set(tarea, pendientes);
+            if (pendientes === 0) orden.push(tarea);
+        }
+    }
+    return {orden, pendientes: tareas.filter(tarea => requisitos.get(tarea) > 0)};
+}
+
+if (typeof module !== 'undefined') module.exports = {ordenarTareas};
+</script>
 <script id="planificacion-cpu.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -366,6 +416,16 @@ conectar('cambio-proveedor', () => {
     const nombreAdaptador = byId('alcance-cambio').value === 'una' ? 'Suministros Delta' : 'Delta Técnica';
     return 'Tabla plana: Cable = Delta Técnica · Adaptador = ' + nombreAdaptador +
         '\nTablas normalizadas: Cable = Delta Técnica · Adaptador = Delta Técnica';
+});
+
+conectar('orden-tareas', () => {
+    const tareas = ['Preparar datos', 'Compilar', 'Ejecutar pruebas', 'Empaquetar'];
+    const flechas = [[tareas[0], tareas[2]], [tareas[1], tareas[2]], [tareas[2], tareas[3]]];
+    if (byId('ciclo-tareas').checked) flechas.push([tareas[3], tareas[1]]);
+    const {orden, pendientes} = ordenarTareas(tareas, flechas);
+    if (!pendientes.length) return 'Un orden válido: ' + orden.join(' → ');
+    return 'Hay un ciclo. Se puede completar: ' + orden.join(', ') +
+        '.\nPendientes: ' + pendientes.join(', ') + '.';
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
