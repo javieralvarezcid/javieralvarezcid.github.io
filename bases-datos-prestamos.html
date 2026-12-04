@@ -37,7 +37,7 @@ pre{overflow:auto;background:#efefe5;padding:.75rem}output{display:block;font-we
 <section id="sqlite">
 <h2>Ejecutar el modelo en SQLite</h2>
 <p>Las claves foráneas vinculan cada préstamo con un equipo y una persona. Un índice único filtrado solo cuenta los préstamos abiertos y permite conservar los devueltos. La consulta con JOIN recupera los nombres de las otras tablas.</p>
-<nav aria-label="SQLite y código SQL"><button type="button" id="descargar-sql">Descargar prestamos.sql</button><a href="https://sqlite.org/cli.html">Consola SQLite</a><a href="https://sqlite.org/foreignkeys.html">Claves foráneas</a><a href="https://sqlite.org/partialindex.html">Índices filtrados</a><a href="https://sqlite.org/lang_savepoint.html">Transacciones y puntos de retorno</a></nav>
+<nav aria-label="SQLite y código SQL"><button type="button" id="descargar-sql">Descargar prestamos.sql</button><a href="https://sqlite.org/cli.html">Consola SQLite</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><a href="https://sqlite.org/foreignkeys.html">Claves foráneas</a><a href="https://sqlite.org/partialindex.html">Índices filtrados</a><a href="https://sqlite.org/lang_savepoint.html">Transacciones y puntos de retorno</a></nav>
 <p>En la carpeta de descarga, ejecuta el script sobre una base temporal. Verás un préstamo previo, otro que aparece durante la prueba y su desaparición al deshacerla.</p>
 <pre><code>sqlite3 :memory: ".read prestamos.sql"</code></pre>
 <p>Para experimentar, abre <code>sqlite3</code> y ejecuta <code>.read prestamos.sql</code>. Después prueba el siguiente INSERT. SQLite debe rechazarlo porque el portátil ya tiene un préstamo abierto.</p>
