@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bases de Datos · Préstamos con SQLite | Javier Álvarez Cid</title>
+<meta name="description" content="Laboratorio de Javier Álvarez Cid sobre claves foráneas, consultas, restricciones y transacciones en SQLite.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/bases-datos-prestamos.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(64rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:73ch}
+nav,.acciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+label{display:block}button,select{font:inherit;padding:.35rem .55rem;border:1px solid #607c71;border-radius:.3rem;max-width:100%}button{color:white;background:#165645;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+pre{overflow:auto;background:#efefe5;padding:.75rem}output{display:block;font-weight:650;margin-top:.5rem}th,td{text-align:start;padding:.25rem .4rem;border-bottom:1px solid #c9d0c4}table{border-collapse:collapse;max-width:100%}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<header>
+<h1>Bases de Datos · Préstamos de equipos</h1>
+<p>Javier Álvarez Cid · Fundamentos de Base de Datos en la UMH y Bases de Datos I en la UA</p>
+<p>Amplío el ejercicio de inventario con un problema de gestión. Quiero conservar el historial y evitar que el mismo equipo tenga dos préstamos abiertos. El caso y los datos son ficticios.</p>
+<nav aria-label="Descargas"><a href="bases-datos-prestamos.html" download="bases-datos-prestamos.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/bases-datos-prestamos.html">Ver código en GitHub</a></nav>
+</header>
+<section id="simulacion">
+<h2>Preparar, confirmar y deshacer un préstamo</h2>
+<p>Prepara el préstamo de un equipo disponible. Comprueba qué ve la transacción y qué sigue confirmado. Luego elige si lo confirmas o lo deshaces. Un equipo con un préstamo abierto admite una devolución, pero rechaza un segundo préstamo.</p>
+<label for="equipo">Equipo</label><select id="equipo"><option value="1">Portátil</option><option value="2">Proyector</option></select>
+<label for="accion">Operación</label><select id="accion"><option value="prestar">Prestar a Sara</option><option value="devolver">Devolver</option></select>
+<div class="acciones"><button id="preparar">Preparar operación</button><button id="confirmar" disabled>Confirmar</button><button id="deshacer" disabled>Deshacer</button></div>
+<output id="estado" aria-live="polite"></output>
+<table><caption>Historial de préstamos</caption><thead><tr><th scope="col">Registro</th><th scope="col">Equipo</th><th scope="col">Persona</th><th scope="col">Estado</th></tr></thead><tbody id="historial"></tbody></table>
+<p>El navegador simula una sola transacción en memoria. Al recargar vuelve al ejemplo inicial. La versión descargable ejecuta las restricciones y la transacción en SQLite.</p>
+</section>
+<section id="sqlite">
+<h2>Ejecutar el modelo en SQLite</h2>
+<p>Las claves foráneas vinculan cada préstamo con un equipo y una persona. Un índice único filtrado solo cuenta los préstamos abiertos y permite conservar los devueltos. La consulta con JOIN recupera los nombres de las otras tablas.</p>
+<nav aria-label="SQLite y código SQL"><button type="button" id="descargar-sql">Descargar prestamos.sql</button><a href="https://sqlite.org/cli.html">Consola SQLite</a><a href="https://sqlite.org/foreignkeys.html">Claves foráneas</a><a href="https://sqlite.org/partialindex.html">Índices filtrados</a><a href="https://sqlite.org/lang_savepoint.html">Transacciones y puntos de retorno</a></nav>
+<p>En la carpeta de descarga, ejecuta el script sobre una base temporal. Verás un préstamo previo, otro que aparece durante la prueba y su desaparición al deshacerla.</p>
+<pre><code>sqlite3 :memory: ".read prestamos.sql"</code></pre>
+<p>Para experimentar, abre <code>sqlite3</code> y ejecuta <code>.read prestamos.sql</code>. Después prueba el siguiente INSERT. SQLite debe rechazarlo porque el portátil ya tiene un préstamo abierto.</p>
+<pre><code>INSERT INTO prestamo(equipo_id, persona_id) VALUES (1, 2);</code></pre>
+<p><strong>Reto.</strong> Marca como devuelto el préstamo abierto del portátil y vuelve a intentar ese INSERT. Consulta la vista <code>historial</code> para comprobar que las dos operaciones permanecen registradas.</p>
+</section>
+<footer><p>El HTML se puede abrir sin conexión en un navegador moderno y editar en cualquier editor de texto. Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
+</main>
+<script type="text/plain" id="prestamos.sql">
+-- SPDX-License-Identifier: Apache-2.0
+PRAGMA foreign_keys = ON;
+CREATE TABLE equipo (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);
+CREATE TABLE persona (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);
+CREATE TABLE prestamo (
+    id INTEGER PRIMARY KEY,
+    equipo_id INTEGER NOT NULL REFERENCES equipo(id),
+    persona_id INTEGER NOT NULL REFERENCES persona(id),
+    devuelto INTEGER NOT NULL DEFAULT 0 CHECK (devuelto IN (0, 1))
+);
+-- Solo se exige unicidad entre los prestamos abiertos.
+CREATE UNIQUE INDEX equipo_unico_abierto ON prestamo(equipo_id) WHERE devuelto = 0;
+INSERT INTO equipo VALUES (1, 'Portátil'), (2, 'Proyector');
+INSERT INTO persona VALUES (1, 'Álex'), (2, 'Sara');
+INSERT INTO prestamo(equipo_id, persona_id) VALUES (1, 1);
+CREATE VIEW historial AS
+SELECT p.id, e.nombre AS equipo, u.nombre AS persona,
+       CASE p.devuelto WHEN 0 THEN 'Abierto' ELSE 'Devuelto' END AS estado
+FROM prestamo p JOIN equipo e ON e.id = p.equipo_id JOIN persona u ON u.id = p.persona_id;
+
+SELECT 'Antes' AS fase, * FROM historial ORDER BY id;
+SAVEPOINT prueba;
+INSERT INTO prestamo(equipo_id, persona_id) VALUES (2, 2);
+SELECT 'En prueba' AS fase, * FROM historial ORDER BY id;
+ROLLBACK TO prueba;
+RELEASE prueba;
+SELECT 'Después' AS fase, * FROM historial ORDER BY id;
+</script>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const id = nombre => document.getElementById(nombre);
+const equipos = {1:'Portátil', 2:'Proyector'};
+let confirmados = [{equipo:1, persona:'Álex', devuelto:false}];
+let borrador = null;
+
+function dibujar(mensaje) {
+    id('estado').textContent = mensaje;
+    id('preparar').disabled = Boolean(borrador);
+    id('confirmar').disabled = id('deshacer').disabled = !borrador;
+    const registros = confirmados.map(fila => ['Confirmado', fila]);
+    if (borrador) borrador.forEach((fila, i) => {
+        if (fila !== confirmados[i]) registros.push(['Pendiente', fila]);
+    });
+    id('historial').replaceChildren(...registros.map(([tipo, fila]) => {
+        const tr = document.createElement('tr');
+        for (const valor of [tipo, equipos[fila.equipo], fila.persona, fila.devuelto ? 'Devuelto' : 'Abierto']) {
+            const td = document.createElement('td');
+            td.textContent = valor;
+            tr.append(td);
+        }
+        return tr;
+    }));
+}
+
+id('preparar').addEventListener('click', () => {
+    const equipo = Number(id('equipo').value);
+    const prestar = id('accion').value === 'prestar';
+    const abierto = confirmados.findIndex(fila => fila.equipo === equipo && !fila.devuelto);
+    if (prestar === (abierto !== -1)) {
+        dibujar(prestar ? 'Operación rechazada. Ya existe un préstamo abierto.' : 'Operación rechazada. No hay un préstamo abierto.');
+        return;
+    }
+    // El historial confirmado mantiene sus filas hasta que se decide la operación.
+    borrador = confirmados.slice();
+    if (prestar) borrador.push({equipo, persona:'Sara', devuelto:false});
+    else borrador[abierto] = {...borrador[abierto], devuelto:true};
+    dibujar('Operación pendiente. Puedes confirmarla o deshacerla.');
+});
+id('confirmar').addEventListener('click', () => {
+    confirmados = borrador;
+    borrador = null;
+    dibujar('Operación confirmada.');
+});
+id('deshacer').addEventListener('click', () => {
+    borrador = null;
+    dibujar('Operación deshecha. Se conserva el historial previo.');
+});
+id('descargar-sql').addEventListener('click', () => {
+    const nombre = 'prestamos.sql';
+    const url = URL.createObjectURL(new Blob([id(nombre).textContent.trimStart()], {type:'text/plain;charset=utf-8'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = nombre;
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+dibujar('Hay un préstamo confirmado.');
+</script>
+</body></html>
