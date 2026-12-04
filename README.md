@@ -1,10 +1,14 @@
 # Portfolio de Javier Álvarez Cid y aula de FP
 
-[Visitar la web](https://javieralvarezcid.github.io/) · [Abrir el aula](https://javieralvarezcid.github.io/#aula)
+[Visitar la web](https://javieralvarezcid.github.io/) · [Cuaderno de aprendizaje](https://javieralvarezcid.github.io/#aprendizaje) · [Abrir el aula de FP](https://javieralvarezcid.github.io/#aula)
 
 Sitio estático con HTML, CSS y JavaScript en `index.html`. Para usarlo sin conexión, guarda el archivo y ábrelo en el navegador. Los cálculos y las respuestas se procesan en el dispositivo.
 
-## Ejemplos para clase
+## Recorrido y materiales
+
+El cuaderno reúne mis primeros programas, prácticas de la UMH y la UA y notas de ciberseguridad para repasar y consultar con su código.
+
+## Ejemplos para clase de FP
 
 - **FP Básica:** convierte `101101` de binario a hexadecimal agrupando los bits de cuatro en cuatro. Comprueba `2D`. En el diagnóstico, explica qué comprobarías primero si un monitor indica «sin señal».
 - **ASIR:** calcula la red de `192.168.10.130/26`, verifica los 62 hosts y compara 1000 GB con 931,3226 GiB. Estima cuántas máquinas virtuales de 3 GiB caben con 16 GiB de RAM total y 4 GiB reservados.
