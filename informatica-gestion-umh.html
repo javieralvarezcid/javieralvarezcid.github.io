@@ -82,6 +82,7 @@ java Inventario.java</code></pre>
 <p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
 <label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
 <p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
+<p>Continúa con el <a href="encaminamiento-ipv4.html">laboratorio de encaminamiento IPv4</a> para ver cómo la puerta de enlace elige el siguiente salto.</p>
 <nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
 </section>
 
