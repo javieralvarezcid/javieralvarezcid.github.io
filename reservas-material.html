@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplicaciones de Gestión · Reservas de material | Javier Álvarez Cid</title>
+<meta name="description" content="Cuaderno de aprendizaje de Javier Álvarez Cid. Aplicación de reservas con Python y SQLite, ejemplos y código descargable.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/reservas-material.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(63rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-underline-offset:.2em}
+h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:73ch}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
+pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}button{font:inherit;background:#165645;color:white;border:1px solid #165645;border-radius:.3rem;padding:.35rem .55rem;cursor:pointer}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<header>
+<h1>Aplicaciones de Gestión · Reservas de material</h1>
+<p>Javier Álvarez Cid · Proyectos de Aplicaciones de Gestión, Universidad Miguel Hernández</p>
+<p>Retomo el almacén ficticio del cuaderno para hacer una aplicación de terminal que guarda las operaciones en SQLite. El problema es comprometer material sin descontarlo del almacén hasta el momento de la entrega.</p>
+<nav aria-label="Descargas y documentación"><button type="button" id="descargar">Descargar reservas.py</button><a href="reservas-material.html" download="reservas-material.html">Descargar ficha HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/reservas-material.html">Ver código en GitHub</a><a href="https://docs.python.org/3/library/sqlite3.html">Python y SQLite</a></nav>
+</header>
+<section>
+<h2>Reproducir el ejemplo</h2>
+<p>Guarda el script en una carpeta y usa un nombre nuevo para la base de ejemplo. El comando de inicio crea ocho cables y cuatro adaptadores. Puedes consultar después el estado con el mismo archivo, incluso desde otra terminal.</p>
+<pre><code>python3 reservas.py ejemplo.db iniciar
+python3 reservas.py ejemplo.db reservar cable 3
+python3 reservas.py ejemplo.db estado
+python3 reservas.py ejemplo.db confirmar 1
+python3 reservas.py ejemplo.db estado</code></pre>
+<p>Al reservar tres cables quedan ocho unidades físicas y cinco disponibles. Al confirmar la reserva 1, se entregan tres cables y siguen quedando cinco disponibles. Para ver la otra opción, crea una reserva nueva y ejecuta <code>cancelar</code> con el identificador que devuelva el programa. Las unidades vuelven a estar disponibles.</p>
+</section>
+<section>
+<h2>Qué conviene recordar</h2>
+<p>El cálculo de unidades disponibles y la escritura de la reserva forman parte de la misma transacción de escritura. <code>BEGIN IMMEDIATE</code> hace que dos peticiones concurrentes comprueben las existencias por turno. Cuando una reserva ya está confirmada o cancelada, repetir la operación se rechaza sin modificar el inventario.</p>
+<p><strong>Prueba de borde.</strong> Intenta reservar seis cables después de confirmar la primera entrega. El programa debe rechazarlo y seguir mostrando cinco unidades disponibles.</p>
+<p>La aplicación trabaja con dos referencias ficticias y un archivo SQLite local. El alcance se limita a reserva, entrega y cancelación. Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. <a href="https://www.sqlite.org/lang_transaction.html">Transacciones en SQLite</a>.</p>
+</section>
+</main>
+<script type="text/plain" id="codigo">
+# SPDX-License-Identifier: Apache-2.0
+"""Gestiona reservas de material en una base SQLite local."""
+import argparse
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS producto (
+    codigo TEXT PRIMARY KEY,
+    stock INTEGER NOT NULL CHECK (stock >= 0)
+);
+CREATE TABLE IF NOT EXISTS reserva (
+    id INTEGER PRIMARY KEY,
+    producto TEXT NOT NULL REFERENCES producto(codigo),
+    cantidad INTEGER NOT NULL CHECK (cantidad > 0),
+    estado TEXT NOT NULL CHECK (estado IN ('pendiente', 'confirmada', 'cancelada'))
+);
+INSERT OR IGNORE INTO producto VALUES ('cable', 8), ('adaptador', 4);
+"""
+
+DISPONIBILIDAD = """
+SELECT p.codigo, p.stock, COALESCE(SUM(r.cantidad), 0) AS comprometidas
+FROM producto p
+LEFT JOIN reserva r ON r.producto = p.codigo AND r.estado = 'pendiente'
+GROUP BY p.codigo, p.stock
+"""
+
+def iniciar(db):
+    # La creación y los datos de ejemplo se guardan juntos.
+    db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\nCOMMIT;")
+    print("Inventario inicializado.")
+
+def reservar(db, producto, cantidad):
+    if not 1 <= cantidad <= 1000000:
+        raise ValueError("Indica una cantidad positiva de hasta un millón.")
+    with db:
+        # Reservar el turno de escritura antes de leer evita prometer el mismo stock dos veces.
+        db.execute("BEGIN IMMEDIATE")
+        datos = db.execute(
+            "SELECT stock, comprometidas FROM (" + DISPONIBILIDAD + ") WHERE codigo = ?",
+            (producto,),
+        ).fetchone()
+        if datos is None:
+            raise ValueError("El producto no existe.")
+        if cantidad > datos[0] - datos[1]:
+            raise ValueError("No hay suficientes unidades disponibles.")
+        fila = db.execute(
+            "INSERT INTO reserva(producto, cantidad, estado) VALUES (?, ?, 'pendiente')",
+            (producto, cantidad),
+        )
+        numero = fila.lastrowid
+    print(f"Reserva pendiente: {numero}")
+
+def cerrar_reserva(db, numero, confirmar):
+    if not 1 <= numero <= (1 << 63) - 1:
+        raise ValueError("Indica un identificador de reserva válido.")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        fila = db.execute(
+            "SELECT producto, cantidad FROM reserva WHERE id = ? AND estado = 'pendiente'",
+            (numero,),
+        ).fetchone()
+        if fila is None:
+            raise ValueError("La reserva no existe o ya fue cerrada.")
+        producto, cantidad = fila
+        if confirmar:
+            db.execute("UPDATE producto SET stock = stock - ? WHERE codigo = ?", (cantidad, producto))
+        nuevo = "confirmada" if confirmar else "cancelada"
+        db.execute("UPDATE reserva SET estado = ? WHERE id = ?", (nuevo, numero))
+    print(f"Reserva {numero}: {nuevo}.")
+
+def mostrar(db):
+    with db:
+        # Una lectura consistente sirve para el resumen y el detalle.
+        db.execute("BEGIN")
+        print("Producto      Físico   Comprometido   Disponible")
+        for codigo, stock, comprometidas in db.execute(DISPONIBILIDAD + " ORDER BY codigo"):
+            print(f"{codigo:12} {stock:7} {comprometidas:14} {stock - comprometidas:12}")
+        for numero, producto, cantidad, estado in db.execute(
+            "SELECT id, producto, cantidad, estado FROM reserva ORDER BY id"
+        ):
+            print(f"#{numero} {producto} x{cantidad} {estado}")
+
+def principal():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("base", type=Path)
+    sub = cli.add_subparsers(dest="accion", required=True)
+    sub.add_parser("iniciar")
+    sub.add_parser("estado")
+    pedido = sub.add_parser("reservar")
+    pedido.add_argument("producto")
+    pedido.add_argument("cantidad", type=int)
+    for operacion in ("confirmar", "cancelar"):
+        sub.add_parser(operacion).add_argument("numero", type=int)
+    args = cli.parse_args()
+    modo = "rwc" if args.accion == "iniciar" else "rw"
+    url = args.base.resolve().as_uri() + "?mode=" + modo
+    try:
+        with closing(sqlite3.connect(url, uri=True, timeout=5)) as db:
+            db.execute("PRAGMA foreign_keys = ON")
+            if args.accion == "iniciar":
+                iniciar(db)
+            elif args.accion == "estado":
+                mostrar(db)
+            elif args.accion == "reservar":
+                reservar(db, args.producto, args.cantidad)
+            else:
+                cerrar_reserva(db, args.numero, args.accion == "confirmar")
+    except (sqlite3.Error, ValueError) as error:
+        cli.exit(2, f"{error}\n")
+
+if __name__ == "__main__":
+    principal()
+</script>
+<script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+document.getElementById('descargar').addEventListener('click', () => {
+    const codigo = document.getElementById('codigo').textContent.trimStart();
+    const url = URL.createObjectURL(new Blob([codigo], {type:'text/plain;charset=utf-8'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'reservas.py';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body></html>
