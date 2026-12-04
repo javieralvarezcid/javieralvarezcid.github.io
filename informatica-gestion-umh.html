@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Informática de Gestión en la UMH | Javier Álvarez Cid</title>
-<meta name="description" content="La etapa de Javier Álvarez Cid en la UMH y cuatro prácticas de Informática de Gestión con C, Java, SQL, redes y Condor.">
+<meta name="description" content="La etapa de Javier Álvarez Cid en la UMH y prácticas de la UMH y la UA con ajedrez en Java, autómatas en C, SQL, redes y Condor.">
 <link rel="canonical" href="https://javieralvarezcid.github.io/informatica-gestion-umh.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
@@ -26,7 +26,33 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <p>He preparado estas prácticas actuales a partir de las asignaturas de aquella etapa y de mis recuerdos. El caso común es un almacén ficticio. Se puede explorar sin instalar nada y descargar los ejemplos para ejecutarlos con sus propias herramientas.</p>
 <nav aria-label="Descargas"><a href="informatica-gestion-umh.html" download>Descargar el laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Ver código en GitHub</a></nav>
 </header>
-<nav aria-label="Prácticas"><a href="#programacion">C y Java</a><a href="#sql">SQL</a><a href="#redes">Redes</a><a href="#condor">Condor</a></nav>
+<nav aria-label="Prácticas"><a href="#asignaturas">Asignaturas</a><a href="#ajedrez">Ajedrez</a><a href="#automata">Autómata</a><a href="#programacion">C y Java</a><a href="#sql">SQL</a><a href="#redes">Redes</a><a href="#condor">Condor</a></nav>
+
+<section id="asignaturas"><h2>De la UMH a la Universidad de Alicante</h2>
+<p><strong>UMH · Informática de Gestión.</strong> Fundamentos y Metodología de la Programación, Estructura de Datos, Programación Gráfica y Visual e Ingeniería del Software forman el punto de partida del ajedrez. Fundamentos de Base de Datos y Redes de Computadores se relacionan con el almacén SQL y el ejercicio de protocolos.</p>
+<p><strong>UA · Informática de Sistemas.</strong> En mi matrícula figuran Fundamentos de Programación I y II, Informática Básica, Lógica Computacional y Computabilidad. Redes, Bases de Datos I, Estructuras de Computadores y Diseño de Sistemas Software figuran entre las convalidaciones. El autómata en C enlaza programación con lógica y computabilidad.</p>
+<p>Las prácticas son reconstrucciones actuales. C y Java se usan como lenguajes de esta serie y los ejercicios muestran el tipo de problemas de programación básica que permiten resolver.</p>
+<p><a href="https://cvnet.cpd.ua.es/webcvnet/planestudio/planestudiond.aspx?plan=B205">Plan de estudios de Sistemas de la UA</a></p>
+</section>
+<section id="ajedrez"><h2>Ajedrez para dos jugadores en Java</h2>
+<p>Una práctica de vectores, clases, condiciones y eventos con una ventana Swing. El tablero guarda 64 posiciones. Para saber si una jugada es válida, el programa la ensaya en una copia y comprueba si el rey queda en jaque.</p>
+<nav aria-label="Ajedrez en Java"><a href="Ajedrez.java" download="Ajedrez.java">Descargar Ajedrez.java</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/Ajedrez.java">Leer código y pruebas</a><a href="https://dev.java/learn/">Java y JDK</a><a href="https://handbook.fide.com/chapter/e012023">Reglas de referencia de la FIDE</a></nav>
+<p>Guarda el archivo y abre una terminal en la misma carpeta. Con un JDK 11 o posterior y un entorno gráfico puedes abrir la partida. El segundo comando prueba el motor desde la terminal.</p>
+<pre><code>java Ajedrez.java
+java Ajedrez.java --probar</code></pre>
+<p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
+<p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
+<p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
+</section>
+<section id="automata"><h2>Computabilidad y Lógica · Un autómata en C</h2>
+<p>El programa lee una cadena binaria de izquierda a derecha y mantiene solo tres estados, los restos 0, 1 y 2 al dividir entre 3. Con cada bit calcula el siguiente resto. El resultado depende del último estado, así que no hace falta guardar ni convertir la cadena completa.</p>
+<p>Traza <code>110</code> a mano. Los estados que recorre son 0, 1, 0 y 0. Después prueba <code>101</code>, que deja resto 2. La entrada admite ceros y unos y exige al menos un bit.</p>
+<pre><code>cc -std=c99 -Wall -Wextra -o automata automata.c
+./automata 110
+./automata 101</code></pre>
+<nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
+<p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
+</section>
 
 <section id="programacion"><h2>Programación en C y Java</h2>
 <p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
@@ -65,6 +91,35 @@ java Inventario.java</code></pre>
 
 <footer><p>Fuentes de contexto: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">plan oficial de estudios de la UMH publicado en el BOE</a> y documentación enlazada en las prácticas. Ejemplos y código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
 </main>
+<script type="text/plain" id="automata.c">
+/* SPDX-License-Identifier: Apache-2.0 */
+#include <stdio.h>
+
+/* El estado es el resto del prefijo leído. Añadir un bit duplica el valor y suma ese bit. */
+static int resto_binario(const char *bits) {
+    if (*bits == '\0') return -1;
+    int resto = 0;
+    for (; *bits != '\0'; ++bits) {
+        if (*bits != '0' && *bits != '1') return -1;
+        resto = (2 * resto + (*bits - '0')) % 3;
+    }
+    return resto;
+}
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        fputs("Uso: automata 110\n", stderr);
+        return 2;
+    }
+    int resto = resto_binario(argv[1]);
+    if (resto < 0) {
+        fputs("Indica una secuencia no vacía de ceros y unos.\n", stderr);
+        return 2;
+    }
+    printf("Resto: %d. %s\n", resto, resto == 0 ? "Divisible entre 3" : "No divisible entre 3");
+    return 0;
+}
+</script>
 <script type="text/plain" id="inventario.c">
 /* SPDX-License-Identifier: Apache-2.0 */
 #include <stdio.h>
