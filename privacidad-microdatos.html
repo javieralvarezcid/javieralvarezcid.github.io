@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad y publicación de microdatos | Javier Álvarez Cid</title>
+<meta name="description" content="Cuatro retos de Privacidad de la UOC y laboratorio interactivo de k-anonimato, generalización y supresión con microdatos ficticios.">
+<style>
+:root { font: 1rem/1.6 system-ui, sans-serif; color: #172a3d; background: #f2f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto 4rem; }
+a { color: #124e7c; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+h2 { line-height: 1.25; }
+section { margin-block: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: white; border: 1px solid #ccdae8; border-radius: .75rem; }
+section h2 { margin-top: 0; }
+li + li { margin-top: .5rem; }
+fieldset { margin: 1rem 0; border: 1px solid #657b91; border-radius: .35rem; }
+fieldset label { display: block; margin-block: .4rem; }
+legend, #resumen { font-weight: 650; }
+select, button { font: inherit; padding: .35rem .65rem; border: 1px solid #526882; border-radius: .35rem; }
+button { margin-top: 1rem; color: white; background: #164768; cursor: pointer; }
+:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; }
+thead { background: #e9f1f8; }
+summary { cursor: pointer; margin-top: 1rem; }
+</style>
+</head>
+<body><main>
+<nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
+<header><p>Máster Universitario en Ciberseguridad y Privacidad · UOC · M1.871</p>
+<h1>Privacidad y publicación de microdatos</h1>
+<p>Javier Álvarez Cid · Recorrido por la asignatura y laboratorio de k-anonimato con datos sintéticos.</p><p><a href="#practica">Abrir el laboratorio</a></p></header>
+<section aria-labelledby="retos"><h2 id="retos">Los cuatro retos</h2><ol>
+<li><strong>Privacidad y unicidad.</strong> Analicé cómo combinar rasgos de comportamiento reduce el tamaño de un grupo de anonimato y puede distinguir a una persona dentro de una población.</li>
+<li><strong>Rastreo web.</strong> Comparé conexiones a terceros observadas con Lightbeam y Thunderbeam. Revisé qué terceros aparecían en sitios distintos y qué podía revelar esa exposición sobre la navegación.</li>
+<li><strong>Publicación de microdatos.</strong> La Práctica 1 planteaba un ejercicio en Python y Jupyter. Los materiales del reto abordaban k-anonimato y privacidad diferencial como modelos para razonar sobre la divulgación de datos.</li>
+<li><strong>Protocolos de privacidad.</strong> La Práctica 2 incluyó un cuestionario en Jupyter sobre el protocolo de comunicación Crowds. El reto revisó también protocolos criptográficos orientados a preservar la privacidad.</li>
+</ol><p>Este laboratorio desarrolla un ejemplo propio a partir de los conceptos del tercer reto. La <a href="tfm-auditoria.html">auditoría del TFM</a> muestra cómo documentar riesgos, evidencias y acciones de seguimiento.</p></section>
+<section aria-labelledby="practica"><h2 id="practica">Laboratorio de k-anonimato</h2>
+<p>Una entidad ficticia quiere publicar 12 registros de participación. Para este ejercicio, edad y zona son los cuasiidentificadores. Cada grupo reúne registros con la misma combinación de ambos campos. La modalidad permite ver si varias filas comparten también el mismo valor del atributo que se quiere proteger.</p>
+<form id="config"><fieldset><legend>Transformaciones</legend>
+<label><input name="edad" type="checkbox"> Agrupar edades por décadas</label>
+<label><input name="zona" type="checkbox"> Agrupar zonas en Norte y Sur</label>
+<label><input name="suprimir" type="checkbox"> Excluir grupos con menos de k registros</label>
+</fieldset>
+<label for="umbral">Umbral k</label>
+<select id="umbral" name="umbral"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+<div><button type="button" id="restaurar">Restaurar ejemplo</button></div></form>
+<noscript><p>Activa JavaScript para calcular los grupos.</p></noscript>
+<p id="resumen" role="status" aria-live="polite"></p><p id="detalle"></p>
+<div class="table" role="region" aria-label="Tabla de agrupación" tabindex="0"><table><caption>Resultado por combinación de edad y zona</caption>
+<thead><tr><th scope="col">Edad</th><th scope="col">Zona</th><th scope="col">Registros</th><th scope="col">Estado</th><th scope="col">Modalidad en el grupo</th></tr></thead><tbody id="grupos"></tbody></table></div>
+<details><summary>Ver los 12 registros ficticios</summary><div class="table" role="region" aria-label="Tabla de datos sintéticos" tabindex="0"><table><caption>Microdatos de partida</caption><thead><tr><th scope="col">Edad</th><th scope="col">Zona</th><th scope="col">Modalidad</th></tr></thead><tbody>
+<tr><td>22</td><td>Norte A</td><td>Presencial</td></tr>
+<tr><td>22</td><td>Norte A</td><td>Presencial</td></tr>
+<tr><td>23</td><td>Norte A</td><td>Presencial</td></tr>
+<tr><td>25</td><td>Norte B</td><td>Remota</td></tr>
+<tr><td>27</td><td>Norte B</td><td>Presencial</td></tr>
+<tr><td>27</td><td>Norte B</td><td>Remota</td></tr>
+<tr><td>21</td><td>Sur A</td><td>Remota</td></tr>
+<tr><td>22</td><td>Sur A</td><td>Remota</td></tr>
+<tr><td>25</td><td>Sur B</td><td>Remota</td></tr>
+<tr><td>31</td><td>Sur A</td><td>Presencial</td></tr>
+<tr><td>31</td><td>Sur A</td><td>Remota</td></tr>
+<tr><td>34</td><td>Sur B</td><td>Presencial</td></tr>
+</tbody></table></div></details></section>
+<section aria-labelledby="verificar"><h2 id="verificar">Ejercicios de verificación</h2><ol>
+<li>Con k = 3, activa solo la exclusión. Las combinaciones exactas conservan 0 de 12 registros.</li>
+<li>Agrupa edades y zonas. Con k = 3 se conservan los 12 registros y el grupo más pequeño tiene 3. Busca el grupo que tiene una única modalidad.</li>
+<li>Mantén ambas agrupaciones y la exclusión. Sube k a 4. Comprueba qué zonas pierden registros y explica cómo afectaría esa pérdida a un análisis posterior.</li>
+</ol><p>El cálculo se ejecuta en el navegador sobre los datos ficticios incluidos. El umbral describe el tamaño de los grupos respecto a los dos campos elegidos. Si todos comparten una modalidad, conocer el grupo permite deducir esa modalidad. Una evaluación real también tendría que considerar los datos auxiliares, las divulgaciones anteriores y la finalidad del análisis.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/188/final">Referencia técnica sobre desidentificación de datos, NIST SP 800-188</a> · <a href="legislacion-proteccion-datos.html">Práctica de minimización y conservación</a></p></section>
+<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p></main>
+<script>
+const records = [
+  [
+    22,
+    "Norte A",
+    "Presencial"
+  ],
+  [
+    22,
+    "Norte A",
+    "Presencial"
+  ],
+  [
+    23,
+    "Norte A",
+    "Presencial"
+  ],
+  [
+    25,
+    "Norte B",
+    "Remota"
+  ],
+  [
+    27,
+    "Norte B",
+    "Presencial"
+  ],
+  [
+    27,
+    "Norte B",
+    "Remota"
+  ],
+  [
+    21,
+    "Sur A",
+    "Remota"
+  ],
+  [
+    22,
+    "Sur A",
+    "Remota"
+  ],
+  [
+    25,
+    "Sur B",
+    "Remota"
+  ],
+  [
+    31,
+    "Sur A",
+    "Presencial"
+  ],
+  [
+    31,
+    "Sur A",
+    "Remota"
+  ],
+  [
+    34,
+    "Sur B",
+    "Presencial"
+  ]
+];
+function analyzeGroups(records, {band, district, k, suppress}) {
+  if (!Number.isInteger(k) || k < 2 || k > records.length) throw new RangeError('Umbral fuera del rango del ejercicio');
+  const groups = new Map();
+  for (const [age, zone, modality] of records) {
+    const decade = Math.floor(age / 10) * 10;
+    const ageKey = band ? `${decade}–${decade + 9}` : String(age);
+    const zoneKey = district ? zone.split(' ')[0] : zone;
+    const key = JSON.stringify([ageKey, zoneKey]);
+    if (!groups.has(key)) groups.set(key, {age: ageKey, zone: zoneKey, count: 0, modalities: new Set()});
+    const group = groups.get(key);
+    group.count++;
+    group.modalities.add(modality);
+  }
+  const rows = [...groups.values()].map(({age, zone, count, modalities}) => ({age, zone, count, homogeneous: modalities.size === 1, removed: suppress && count < k}));
+  const retained = rows.filter(row => !row.removed);
+  return {
+    rows,
+    kept: retained.reduce((sum, row) => sum + row.count, 0),
+    minimum: retained.length ? Math.min(...retained.map(row => row.count)) : null,
+    small: rows.filter(row => row.count < k).length,
+    homogeneous: retained.filter(row => row.homogeneous).length
+  };
+}
+function runPrivacyLab() {
+  const form = document.querySelector('#config');
+  const body = document.querySelector('#grupos');
+  const summary = document.querySelector('#resumen');
+  const notes = document.querySelector('#detalle');
+  function render() {
+    const {edad, zona, umbral, suprimir} = form.elements;
+    const k = Number(umbral.value);
+    const result = analyzeGroups(records, {band: edad.checked, district: zona.checked, k, suppress: suprimir.checked});
+    body.replaceChildren();
+    for (const group of result.rows) {
+      const row = body.insertRow();
+      const state = group.removed ? 'Excluido' : group.count < k ? 'Por debajo de k' : 'Alcanza k';
+      const homogeneity = group.removed ? '—' : group.homogeneous ? 'Única' : 'Varias';
+      for (const value of [group.age, group.zone, group.count, state, homogeneity]) row.insertCell().textContent = String(value);
+    }
+    const rejected = records.length - result.kept;
+    summary.textContent = `Se conservan ${result.kept} de ${records.length} registros. Se excluyen ${rejected}.`;
+    notes.textContent = result.minimum === null
+      ? `Los ${result.small} grupos quedan por debajo de k = ${k}. La configuración no retiene registros.`
+      : `El menor grupo conservado tiene ${result.minimum} registros. ${result.small} grupos de partida quedan por debajo de k = ${k}. ${result.homogeneous} grupos conservados comparten una única modalidad.`;
+  }
+  form.addEventListener('change', render);
+  document.querySelector('#restaurar').addEventListener('click', () => { form.reset(); render(); });
+  render();
+}
+runPrivacyLab();
+</script></body></html>
