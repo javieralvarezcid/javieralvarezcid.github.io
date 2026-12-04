@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortificación y verificación de sistemas | Javier Álvarez Cid</title>
+<meta name="description" content="Prácticas de seguridad de sistemas y comparador de evidencias antes y después de una revisión de fortificación.">
+<style>
+:root { font: 1rem/1.6 system-ui, sans-serif; color: #172a3d; background: #f2f6fa; }
+* { box-sizing: border-box; } body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto 4rem; }
+a { color: #124e7c; } h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+h2 { line-height: 1.25; } section { margin-block: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: white; border: 1px solid #ccdae8; border-radius: .75rem; }
+section h2 { margin-top: 0; } li + li { margin-top: .5rem; } label, #estado { font-weight: 650; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap: 1rem; }
+textarea { display: block; width: 100%; margin-top: .4rem; padding: .65rem; border: 1px solid #657b91; border-radius: .35rem; resize: vertical; font: .9rem/1.45 ui-monospace, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+button { font: inherit; font-weight: 650; padding: .45rem .8rem; border: 1px solid #164768; border-radius: .35rem; background: #164768; color: white; cursor: pointer; }
+button[type=button] { background: white; color: #164768; }
+:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; } thead { background: #e9f1f8; }
+</style></head>
+<body><main>
+<nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
+<header><p>Javier Álvarez Cid · Máster Universitario en Ciberseguridad y Privacidad · M1.773</p><h1>Fortificación y verificación de sistemas</h1><p>Recapitulación de Seguridad y pentesting de sistemas y demostración defensiva con datos ficticios.</p><p><a href="#practica">Abrir el comparador</a></p></header>
+<section aria-labelledby="retos"><h2 id="retos">Qué trabajé y para qué</h2><ol>
+<li><strong>PEC 1 · Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
+<li><strong>PEC 2 · Acceso y aislamiento.</strong> Analicé cómo la red y el cortafuegos condicionan qué sistemas pueden comunicarse. Me interesaba saber qué servicio debería ser accesible, desde dónde y cómo comprobarlo en el entorno de prácticas.</li>
+<li><strong>PEC 3 · Registros y medidas de mejora.</strong> Relacioné hallazgos con medidas y comprobaciones. Un registro permite volver a una observación; una prueba posterior permite saber si una corrección produjo el resultado esperado.</li>
+<li><strong>Práctica final · Verificación en laboratorio.</strong> Documenté comprobaciones en un entorno aislado con Windows y Linux. El aprendizaje que llevo al portfolio es formular un hallazgo, proponer una mejora y definir qué evidencia pediría al repetir la comprobación.</li>
+</ol><p>La misma pregunta aparece en mi <a href="tfm-auditoria.html">TFM de auditoría</a>. ¿Qué podría observar otra persona para confirmar la mejora?</p></section>
+<section aria-labelledby="practica"><h2 id="practica">Comparar la revisión de un servidor ficticio</h2>
+<p>Las dos instantáneas declaran lo que se observó antes y después. Cada control evaluado tiene un resultado y una referencia de evidencia. Si un control falta, queda pendiente de comprobar. Todo se calcula en el navegador.</p>
+<form id="comparador"><div class="inputs">
+<div><label for="antes">Antes de la revisión</label><textarea id="antes" name="antes" rows="12" spellcheck="false" required></textarea></div>
+<div><label for="despues">Después de la revisión</label><textarea id="despues" name="despues" rows="12" spellcheck="false" required></textarea></div>
+</div><div class="actions"><button type="submit">Comparar controles</button><button type="button" id="restaurar">Restaurar ejemplo</button></div></form>
+<noscript><p>Activa JavaScript para comparar las instantáneas.</p></noscript><p id="estado" role="status" aria-live="polite"></p>
+<div id="resultados" hidden><div class="table" role="region" aria-label="Resultados de la comparación" tabindex="0"><table><caption>Resultado por control</caption><thead><tr><th scope="col">Control</th><th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Evaluación</th></tr></thead><tbody></tbody></table></div></div>
+<h3>Cómo funciona el código</h3><p>Primero valida que ambas instantáneas describen el mismo equipo y que cada resultado tiene una referencia. Después compara los estados de cada control. Un incumplimiento anterior con un resultado conforme en la revisión aparece como corrección verificada en el ejercicio.</p>
+<h3>Ejercicios de verificación</h3><ol><li>Con el ejemplo inicial, localiza la corrección del acceso administrativo, la regresión de servicios y el registro que falta.</li><li>Añade dentro de los controles de «Después» la entrada <code>"registros": { "cumple": true, "evidencia": "EV-13" }</code> separada por una coma. Comprueba que el estado pasa a «Corrección verificada».</li><li>Cambia el identificador de equipo en «Después». El comparador debe rechazar la comparación.</li></ol></section>
+<section aria-labelledby="cierre"><h2 id="cierre">Qué me llevo</h2><p>Aplicar un cambio es el primer paso. Para cerrar un hallazgo necesito comprobar el control, conservar la referencia y poder explicar qué observé. En este ejercicio las referencias son etiquetas ficticias. En una revisión real, cada etiqueta debe corresponder a una evidencia que pueda inspeccionarse.</p><h3>Referencias públicas</h3><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/123/final">NIST SP 800-123 · Seguridad general de servidores</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128 · Gestión de configuración orientada a seguridad</a></li></ul><p><a href="cuaderno-ciberseguridad.html#fortificacion">Leer la conclusión y el contexto en mi cuaderno</a></p></section>
+<p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p></main>
+<script>
+const rules = {
+  "acceso": "Acceso administrativo con segundo factor",
+  "servicios": "Solo se ejecutan los servicios aprobados",
+  "registros": "Los eventos de prueba llegan al registro central",
+  "parches": "Se cumple el criterio de actualizaciones del caso"
+};
+const exampleBefore = {
+  "equipo": "servidor-aula",
+  "controles": {
+    "acceso": {
+      "cumple": false,
+      "evidencia": "EV-01"
+    },
+    "servicios": {
+      "cumple": true,
+      "evidencia": "EV-02"
+    },
+    "registros": {
+      "cumple": false,
+      "evidencia": "EV-03"
+    },
+    "parches": {
+      "cumple": true,
+      "evidencia": "EV-04"
+    }
+  }
+};
+const exampleAfter = {
+  "equipo": "servidor-aula",
+  "controles": {
+    "acceso": {
+      "cumple": true,
+      "evidencia": "EV-11"
+    },
+    "servicios": {
+      "cumple": false,
+      "evidencia": "EV-12"
+    },
+    "parches": {
+      "cumple": true,
+      "evidencia": "EV-14"
+    }
+  }
+};
+function readSnapshot(snapshot, label, rules) {
+  // Solo aceptamos los campos del caso. Una omisión se registra como falta de evidencia.
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!isObject(snapshot) || Object.keys(snapshot).length !== 2 || typeof snapshot.equipo !== 'string' ||
+      !/^[a-z0-9][a-z0-9-]{0,62}$/.test(snapshot.equipo) || !isObject(snapshot.controles)) {
+    throw new Error(`${label}: se requieren un identificador de equipo y un objeto controles.`);
+  }
+  for (const [id, control] of Object.entries(snapshot.controles)) {
+    if (!Object.hasOwn(rules, id)) throw new Error(`${label}: control desconocido «${id}».`);
+    if (!isObject(control) || Object.keys(control).length !== 2 || typeof control.cumple !== 'boolean' ||
+        typeof control.evidencia !== 'string' || !/^EV-[0-9]{2,6}$/.test(control.evidencia)) {
+      throw new Error(`${label}: «${id}» necesita un resultado booleano y una referencia como EV-01.`);
+    }
+  }
+  return snapshot;
+}
+
+function compareHardening(before, after, rules) {
+  const initial = readSnapshot(before, 'Antes', rules);
+  const reviewed = readSnapshot(after, 'Después', rules);
+  if (initial.equipo !== reviewed.equipo) throw new Error('Las dos instantáneas deben corresponder al mismo equipo.');
+  // La segunda instantánea decide si hay evidencia de cierre; la primera permite calificar el cambio.
+  const outcomes = {
+    true: {true: 'Se mantiene conforme', false: 'Regresión', unknown: 'Sin evidencia de revisión'},
+    false: {true: 'Corrección verificada', false: 'Sigue pendiente', unknown: 'Sin evidencia de revisión'},
+    unknown: {true: 'Conforme en la revisión', false: 'Hallazgo en la revisión', unknown: 'Sin evidencia de revisión'}
+  };
+  return Object.entries(rules).map(([id, name]) => {
+    const first = initial.controles[id];
+    const last = reviewed.controles[id];
+    return {id, name, first, last, status: outcomes[first?.cumple ?? 'unknown'][last?.cumple ?? 'unknown']};
+  });
+}
+
+function runHardeningDemo() {
+  const form = document.querySelector('#comparador');
+  const {antes, despues} = form.elements;
+  const results = document.querySelector('#resultados');
+  const body = results.querySelector('tbody');
+  const status = document.querySelector('#estado');
+  const describe = value => value ? `${value.cumple ? 'Cumple' : 'Incumple'} · ${value.evidencia}` : 'Sin evidencia';
+  function render() {
+    // Quitamos el informe anterior antes de validar para que un error no deje resultados obsoletos.
+    body.replaceChildren();
+    results.hidden = true;
+    try {
+      const rows = compareHardening(JSON.parse(antes.value), JSON.parse(despues.value), rules);
+      for (const control of rows) {
+        const row = body.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = control.name;
+        row.append(heading);
+        for (const value of [describe(control.first), describe(control.last), control.status]) {
+          row.insertCell().textContent = value;
+        }
+      }
+      status.textContent = `Comparación completada para ${rows.length} controles.`;
+      results.hidden = false;
+    } catch (error) {
+      status.textContent = `Entrada inválida. ${error.message}`;
+    }
+  }
+  function reset() {
+    antes.value = JSON.stringify(exampleBefore, null, 2);
+    despues.value = JSON.stringify(exampleAfter, null, 2);
+    render();
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); render(); });
+  form.addEventListener('input', () => {
+    results.hidden = true;
+    status.textContent = 'Instantánea modificada. Pulsa Comparar controles.';
+  });
+  document.querySelector('#restaurar').addEventListener('click', reset);
+  reset();
+}
+runHardeningDemo();
+</script></body></html>
