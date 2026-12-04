@@ -18,15 +18,15 @@ label{display:block;font-weight:650}input,textarea,button{font:inherit;border:1p
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><nav class="wrap" aria-label="Principal"><strong>Javier Álvarez Cid</strong><a href="index.html#aula">Volver al aula de FP</a></nav></header>
+<header><nav class="wrap" aria-label="Principal"><a href="informatica-gestion-umh.html#sistemas">Volver a Sistemas, redes y cloud</a></nav></header>
 <main class="wrap" id="contenido">
 <div class="hero"><h1>Planificador de subredes IPv4</h1><p>Reparte un bloque entre redes de distintos tamaños con VLSM. Calcula primero una propuesta a mano y comprueba después la máscara, el rango de hosts y la dirección de difusión.</p></div>
 <noscript><p>Activa JavaScript para calcular las subredes.</p></noscript>
 <div class="grid">
 <form class="panel" id="plan"><h2>Datos del ejercicio</h2>
 <label for="bloque">Bloque IPv4 en notación CIDR</label><input id="bloque" value="192.168.10.0/24" required maxlength="18" spellcheck="false">
-<label for="peticiones">Redes y hosts necesarios</label><p id="formato">Escribe una red por línea, con el nombre y la cantidad de hosts separados por una coma.</p><textarea id="peticiones" rows="6" maxlength="2500" aria-describedby="formato" required>Aula, 60
-Docencia, 28
+<label for="peticiones">Redes y hosts necesarios</label><p id="formato">Escribe una red por línea, con el nombre y la cantidad de hosts separados por una coma.</p><textarea id="peticiones" rows="6" maxlength="2500" aria-describedby="formato" required>Oficina, 60
+Soporte, 28
 Impresoras, 6</textarea>
 <div class="botones"><button>Calcular subredes</button><button type="button" class="secundario" id="ejemplo">Cargar ejemplo</button><button type="button" class="secundario" id="reto">Cargar reto /26</button></div>
 </form>
@@ -34,8 +34,8 @@ Impresoras, 6</textarea>
 </div>
 <section class="panel nota" id="detalle" aria-labelledby="asignacion" hidden><h2 id="asignacion">Asignación</h2><div class="tabla" role="region" aria-label="Tabla desplazable de subredes" tabindex="0"><table><caption>Subredes de mayor a menor tamaño</caption><thead><tr><th scope="col">Red</th><th scope="col">Hosts pedidos</th><th scope="col">Hosts útiles</th><th scope="col">Red y prefijo</th><th scope="col">Máscara</th><th scope="col">Primer host</th><th scope="col">Último host</th><th scope="col">Difusión</th></tr></thead><tbody id="filas"></tbody></table></div></section>
 <section class="nota"><h2>Cómo se calcula</h2><p>Se reserva un bloque de potencia de dos para cada red, sumando dos direcciones a los hosts pedidos para red y difusión. Se asignan primero los bloques grandes. Esta práctica usa subredes convencionales hasta /30.</p><p><strong>Reto.</strong> Carga el bloque /26. La suma de hosts solicitados parece caber. Explica por qué la asignación falla y encuentra el bloque menor que la admite.</p></section>
-<p><a href="cuaderno-ciberseguridad.html#vlsm">Leer el propósito y la conclusión en mi cuaderno</a></p>
-</main><footer><div class="wrap"><a href="index.html">Portfolio de Javier Álvarez Cid</a></div></footer>
+<p><a href="informatica-gestion-umh.html#sistemas">Más prácticas de esta área</a></p>
+</main><footer><div class="wrap"><a href="index.html">Cuaderno de informática</a></div></footer>
 <script>
 "use strict";
 const IPV4_SIZE = 2 ** 32;
@@ -102,8 +102,8 @@ function loadExample(block, rows) {
   field("peticiones").value = rows;
   clearResult();
 }
-field("ejemplo").addEventListener("click",()=>loadExample("192.168.10.0/24","Aula, 60\nDocencia, 28\nImpresoras, 6"));
-field("reto").addEventListener("click",()=>loadExample("192.168.10.0/26","Aula, 30\nDocencia, 20\nImpresoras, 6"));
+field("ejemplo").addEventListener("click",()=>loadExample("192.168.10.0/24","Oficina, 60\nSoporte, 28\nImpresoras, 6"));
+field("reto").addEventListener("click",()=>loadExample("192.168.10.0/26","Oficina, 30\nSoporte, 20\nImpresoras, 6"));
 field("plan").addEventListener("input",clearResult);
 field("plan").addEventListener("submit",event=>{
   event.preventDefault();
