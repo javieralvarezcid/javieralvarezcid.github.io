@@ -78,6 +78,7 @@ button[type=button] { background: white; color: #164768; }
 <p>El ejercicio se apoya en los principios de minimización y limitación del plazo de conservación del <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">artículo 5 del RGPD</a> y en la guía de <a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/proteccion-de-datos-por-defecto">protección de datos por defecto de la AEPD</a>. Los resultados comparan la configuración con la política ficticia del supuesto.</p>
 </section>
 <p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+<p><a href="cuaderno-ciberseguridad.html#legislacion">Leer el propósito, la conclusión y las referencias en mi cuaderno</a></p>
 </main>
 <script>
 const scenarios = {
@@ -104,6 +105,7 @@ const fields = {
   "dni": "DNI",
   "direccion": "Domicilio"
 };
+// Comparamos campos con la finalidad del supuesto. La conservación y la evidencia de borrado son comprobaciones separadas.
 function evaluatePrivacy(config, limits) {
   const extra = config.fields.filter(field => !limits.fields.includes(field));
   const missing = limits.fields.filter(field => !config.fields.includes(field));
