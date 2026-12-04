@@ -77,6 +77,7 @@ pre { overflow: auto; }
 <p><a href="tfm-auditoria.html">Ver la metodología de auditoría del TFM</a></p>
 </section>
 <p>Javier Álvarez Cid · Demostración con datos ficticios · <a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p>
+<p><a href="cuaderno-ciberseguridad.html#segmentacion">Leer el propósito, la conclusión y las referencias en mi cuaderno</a></p>
 </main>
 <script>
 const policy = [
@@ -102,6 +103,7 @@ const policy = [
   }
 ];
 const example = "fecha_utc,control,resultado\n2025-01-15T10:00:00Z,SEG-01,permitido\n2025-01-15T10:01:00Z,SEG-02,bloqueado\n2025-01-15T10:02:00Z,SEG-03,permitido\n2025-01-15T10:05:00Z,SEG-03,bloqueado";
+// La política define qué debería pasar. El CSV aporta lo observado y la línea para volver a la evidencia.
 function evaluateSegmentation(csv, policy) {
   const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (lines[0].trim() !== 'fecha_utc,control,resultado') {
@@ -124,6 +126,7 @@ function evaluateSegmentation(csv, policy) {
     control.eventos.push({fecha, resultado, linea: line});
     if (resultado !== control.esperado) control.discrepancias++;
   }
+  // Una discrepancia requiere un evento contrario a la regla. Un control sin observaciones queda pendiente de comprobar.
   return [...controls.values()].map(control => ({
     ...control,
     estado: control.discrepancias ? 'Discrepancia' : control.eventos.length ? 'Conforme en la muestra' : 'Sin evidencia'
