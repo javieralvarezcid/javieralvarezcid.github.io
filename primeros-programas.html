@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis primeros programas en Visual Basic | Javier Álvarez Cid</title><meta name="description" content="Los primeros ejercicios de programación de Javier Álvarez Cid en el Bachillerato Tecnológico y su reconstrucción interactiva.">
+<style>
+:root{color:#172e28;background:#f4f3e9;font:1rem/1.6 system-ui,sans-serif;--accent:#165645;--line:#c9d0c4;--panel:#fffdf6}*{box-sizing:border-box}body{margin:0}main{width:min(72rem,100% - 2rem);margin:2rem auto 4rem}a{color:var(--accent);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;max-width:15ch}h2,h3{line-height:1.2}.lead{max-width:66ch}header{margin-bottom:2rem}.secciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.2rem}.grupo{margin-block:2rem}.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:1rem}.tarjeta{border:1px solid var(--line);border-radius:.7rem;background:var(--panel);padding:1rem;min-width:0}.tarjeta h3{margin-top:0}.detalle{max-width:70ch}.tarjeta label{display:block;font-weight:650;margin-top:.35rem}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #6b837a;border-radius:.35rem;background:#fff;padding:.35rem .55rem;max-width:100%}input[type=range],textarea,input[type=text]{width:100%}textarea{resize:vertical;min-height:6rem}button{background:var(--accent);color:white;border-color:var(--accent);cursor:pointer}button.secundario{background:#fff;color:var(--accent)}.acciones{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}output{display:block;font-weight:650;min-height:1.5rem;margin-top:.4rem}.muestra{height:3.3rem;border:1px solid var(--line);margin-top:.7rem;border-radius:.4rem}#imagen-elegida{max-width:100%;max-height:13rem;object-fit:contain}#luces{display:flex;gap:.55rem}#luces span{width:2.2rem;height:2.2rem;border-radius:100%;background:#c9cdc8;border:1px solid #718478}#luces .roja.activa{background:#bd392d}#luces .verde.activa{background:#20855b}#luces .ambar.activa{background:#d7951c}#lienzo{width:100%;max-width:420px;display:block;border:1px solid var(--line);background:#fff;border-radius:.3rem;touch-action:pan-y}#dado,#cronometro{font-size:1.7rem}#marcador{font-weight:650}:focus-visible{outline:3px solid #b04f31;outline-offset:3px}
+</style></head><body><main>
+<nav aria-label="Portfolio"><a href="index.html#origen">Volver a mi trayectoria</a></nav>
+<header><p>Javier Álvarez Cid · Bachillerato Tecnológico</p><h1>Mis primeros programas en Visual Basic</h1><p class="lead">En el IES El Palmeral de Orihuela empecé a programar con botones, cajas de texto, temporizadores y archivos. Ver que podía convertir una idea sencilla en un programa que respondía a lo que hacía el usuario fue lo que me animó a empezar Ingeniería Informática.</p><p class="lead">He reconstruido hoy aquellos tipos de ejercicio para que se puedan probar en el navegador y volver a leer el código con calma. <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic">Ver el proyecto de escritorio en Visual Basic</a>.</p><nav class="secciones" aria-label="Ejercicios"><a href="#calculos">Cálculos</a><a href="#archivos">Colores y archivos</a><a href="#tiempo">Temporizadores</a><a href="#juegos">Juegos</a></nav></header>
+<section class="grupo" id="calculos"><h2>Cálculos</h2><div class="tarjetas">
+<form class="tarjeta" id="pesetas"><h3>Conversor de pesetas</h3><label for="cantidad">Pesetas</label><input id="cantidad" type="text" inputmode="decimal" value="1000"><div class="acciones"><button>Convertir a euros</button></div><output aria-live="polite"></output></form>
+<form class="tarjeta" id="calculadora"><h3>Calculadora</h3><label for="numero-a">Primer número</label><input id="numero-a" type="text" inputmode="decimal" value="8"><label for="operacion">Operación</label><select id="operacion"><option>+</option><option>−</option><option>×</option><option>÷</option></select><label for="numero-b">Segundo número</label><input id="numero-b" type="text" inputmode="decimal" value="2"><div class="acciones"><button>Calcular</button></div><output aria-live="polite"></output></form>
+<form class="tarjeta" id="notas"><h3>Media de tres notas</h3><label for="nota-a">Primera evaluación</label><input type="text" inputmode="decimal" id="nota-a" value="4"><label for="nota-b">Segunda evaluación</label><input type="text" inputmode="decimal" id="nota-b" value="5"><label for="nota-c">Tercera evaluación</label><input type="text" inputmode="decimal" id="nota-c" value="6"><div class="acciones"><button>Obtener media</button></div><output aria-live="polite"></output></form>
+</div></section>
+<section class="grupo" id="archivos"><h2>Colores y archivos</h2><div class="tarjetas">
+<article class="tarjeta"><h3>Mezclador RGB</h3><label for="rojo">Rojo <span id="valor-rojo"></span></label><input type="range" id="rojo" min="0" max="255" value="64"><label for="verde">Verde <span id="valor-verde"></span></label><input type="range" id="verde" min="0" max="255" value="128"><label for="azul">Azul <span id="valor-azul"></span></label><input type="range" id="azul" min="0" max="255" value="192"><div class="muestra" id="muestra-color" aria-hidden="true"></div><output id="hex-color"></output></article>
+<article class="tarjeta"><h3>Visor de imágenes</h3><label for="archivo-imagen">Imagen local</label><input type="file" id="archivo-imagen" accept="image/*"><p id="estado-imagen" role="status">Elige una imagen de tu dispositivo.</p><img id="imagen-elegida" alt="Imagen elegida" hidden></article>
+<article class="tarjeta"><h3>Bloc de notas</h3><label for="archivo-nota">Abrir archivo TXT</label><input type="file" id="archivo-nota" accept=".txt,text/plain"><label for="texto-nota">Texto</label><textarea id="texto-nota"></textarea><div class="acciones"><button id="guardar-nota">Descargar nota TXT</button></div><p id="estado-nota" role="status"></p></article>
+</div></section>
+<section class="grupo" id="tiempo"><h2>Temporizadores</h2><div class="tarjetas">
+<article class="tarjeta"><h3>Semáforo automático</h3><div id="luces" aria-hidden="true"><span class="roja"></span><span class="verde"></span><span class="ambar"></span></div><output id="color-semaforo">Rojo</output><div class="acciones"><button id="iniciar-semaforo">Iniciar semáforo</button><button class="secundario" id="parar-semaforo">Detener</button></div></article>
+<article class="tarjeta"><h3>Cronómetro</h3><output id="cronometro">00:00.0</output><div class="acciones"><button id="iniciar-reloj">Iniciar cronómetro</button><button class="secundario" id="parar-reloj">Pausar</button><button class="secundario" id="reiniciar-reloj">Reiniciar</button></div></article>
+</div></section>
+<section class="grupo" id="juegos"><h2>Juegos</h2><div class="tarjetas">
+<form id="adivina" class="tarjeta"><h3>Adivina el número</h3><label for="intento">Entero del 1 al 100</label><input id="intento" type="text" inputmode="numeric" value="50"><div class="acciones"><button>Probar número</button><button type="button" class="secundario" id="nuevo-numero">Nuevo número</button></div><output id="pista" aria-live="polite"></output></form>
+<article class="tarjeta"><h3>Dado virtual</h3><output id="dado" aria-live="polite">—</output><div class="acciones"><button id="tirar-dado">Tirar el dado</button></div></article>
+<article class="tarjeta"><h3>Atrapa los puntos</h3><p>Mueve la barra con el ratón, las flechas o los botones. Tienes diez intentos.</p><canvas id="lienzo" width="420" height="190" tabindex="0" aria-label="Tablero. Usa flecha izquierda y derecha para mover la barra.">Tu navegador no puede mostrar el tablero.</canvas><p id="marcador" role="status">Aciertos 0 de 0</p><div class="acciones"><button id="empezar-juego">Empezar</button><button class="secundario" id="detener-juego">Parar</button><button class="secundario" id="izquierda">Izquierda</button><button class="secundario" id="derecha">Derecha</button></div></article>
+</div></section>
+<section class="detalle"><h2>Qué me llevo</h2><p>Aprendí que una interfaz y la lógica tienen trabajos distintos. El botón inicia la acción. La lógica decide qué hacer con un dato válido y qué mostrar cuando algo falla. Un temporizador permite repetir la acción sin que el usuario tenga que pulsar continuamente.</p><p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p></section>
+</main><script>
+function leerNumero(s) {
+  const value=s.trim();
+  if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value))throw new Error('Introduce un número, sin separadores de miles.');
+  const n=Number(value.replace(',','.'));
+  if(!Number.isFinite(n))throw new Error('La cifra supera el rango admitido.');
+  return n;
+}
+
+function euros(pesetas) { return pesetas/166.386; }
+
+function calcular(a,op,b) {
+  if(op==='÷'&&b===0)throw new Error('No se puede dividir entre cero.');
+  const valor={'+':()=>a+b,'−':()=>a-b,'×':()=>a*b,'÷':()=>a/b}[op]();
+  if(!Number.isFinite(valor))throw new Error('El resultado supera el rango admitido.');
+  return valor;
+}
+
+function media(notas) {
+  if(notas.some(n=>n<0||n>10))throw new Error('Las notas deben estar entre 0 y 10.');
+  return notas.reduce((s,n)=>s+n,0)/notas.length;
+}
+
+function hexColor(rgb) { return '#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase(); }
+
+function pista(objetivo,intento) {
+  if(!Number.isInteger(intento)||intento<1||intento>100)throw new Error('Elige un entero del 1 al 100.');
+  return intento===objetivo?'¡Acertaste!':intento<objetivo?'Más alto.':'Más bajo.';
+}
+
+function sortear(min,max,rng=Math.random) { return min+Math.floor(rng()*(max-min+1)); }
+
+function capturado(centro,radio,inicio,ancho){return centro+radio>=inicio&&centro-radio<=inicio+ancho;}
+
+function montarAulaVisual() {
+  const el=id=>document.getElementById(id);
+  const texto=(id,value)=>{el(id).textContent=value;};
+  const decimal=id=>leerNumero(el(id).value);
+  const numero=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+  const dinero=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  // Todos los formularios leen sus entradas al pulsar el botón y dejan el resultado en su propia tarjeta.
+  function alEnviar(id,accion){
+    const form=el(id);
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      try{form.querySelector('output').textContent=accion();}
+      catch(error){form.querySelector('output').textContent=error.message;}
+    });
+  }
+  alEnviar('pesetas',()=>dinero.format(euros(decimal('cantidad'))));
+  alEnviar('calculadora',()=>numero.format(calcular(decimal('numero-a'),el('operacion').value,decimal('numero-b'))));
+  alEnviar('notas',()=>{const promedio=media(['nota-a','nota-b','nota-c'].map(decimal));return `${numero.format(promedio)} · ${promedio>=5?'aprobado':'suspenso'}`;});
+  function pintarColor(){
+    const rgb=['rojo','verde','azul'].map(id=>Number(el(id).value));
+    for(const [i,id] of ['rojo','verde','azul'].entries())texto('valor-'+id,rgb[i]);
+    const color=hexColor(rgb);
+    el('muestra-color').style.backgroundColor=color;
+    texto('hex-color',color);
+  }
+  for(const id of ['rojo','verde','azul'])el(id).addEventListener('input',pintarColor);
+  pintarColor();
+  // La URL temporal permite mostrar el archivo local en el navegador.
+  let imgUrl='';
+  el('archivo-imagen').addEventListener('change',()=>{
+    const archivo=el('archivo-imagen').files[0];
+    if(!archivo)return;
+    const img=el('imagen-elegida');
+    if(imgUrl)URL.revokeObjectURL(imgUrl);
+    img.hidden=true;
+    imgUrl=URL.createObjectURL(archivo);
+    img.onload=()=>{img.hidden=false;texto('estado-imagen',archivo.name);};
+    img.onerror=()=>texto('estado-imagen','No se pudo abrir la imagen elegida.');
+    img.src=imgUrl;
+  });
+  window.addEventListener('pagehide',()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);});
+  let revisionNota=0;
+  el('texto-nota').addEventListener('input',()=>{revisionNota++;});
+  el('archivo-nota').addEventListener('change',async()=>{
+    const archivo=el('archivo-nota').files[0];
+    if(!archivo)return;
+    const revision=++revisionNota;
+    try{const content=await archivo.text();if(revision===revisionNota){el('texto-nota').value=content;texto('estado-nota','Nota abierta.');}}
+    catch{if(revision===revisionNota)texto('estado-nota','No se pudo abrir la nota.');}
+    finally{el('archivo-nota').value='';}
+  });
+  el('guardar-nota').addEventListener('click',()=>{
+    const enlace=document.createElement('a');
+    const url=URL.createObjectURL(new Blob([el('texto-nota').value],{type:'text/plain;charset=utf-8'}));
+    enlace.href=url;
+    enlace.download='mi-nota.txt';
+    enlace.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    texto('estado-nota','Nota preparada para descargar.');
+  });
+  let fase=0, semaforo=0;
+  const fases=['Rojo','Verde','Ámbar'];
+  function pintarSemaforo(){
+    texto('color-semaforo',fases[fase]);
+    for(const [i,luz] of [...el('luces').children].entries())luz.classList.toggle('activa',i===fase);
+  }
+  el('iniciar-semaforo').addEventListener('click',()=>{
+    if(!semaforo)semaforo=setInterval(()=>{fase=(fase+1)%fases.length;pintarSemaforo();},1800);
+  });
+  el('parar-semaforo').addEventListener('click',()=>{clearInterval(semaforo);semaforo=0;});
+  pintarSemaforo();
+  let acumulado=0,inicio=null,reloj=0;
+  // La etiqueta se refresca con un temporizador. El tiempo sale del reloj monotónico.
+  function refrescar(){
+    const decimas=Math.floor((acumulado+(inicio===null?0:performance.now()-inicio))/100);
+    texto('cronometro',`${String(Math.floor(decimas/600)).padStart(2,'0')}:${String(Math.floor(decimas/10)%60).padStart(2,'0')}.${decimas%10}`);
+  }
+  el('iniciar-reloj').addEventListener('click',()=>{
+    if(inicio!==null)return;
+    inicio=performance.now();
+    reloj=setInterval(refrescar,100);
+  });
+  el('parar-reloj').addEventListener('click',()=>{
+    if(inicio!==null)acumulado+=performance.now()-inicio;
+    inicio=null;
+    clearInterval(reloj);
+    refrescar();
+  });
+  el('reiniciar-reloj').addEventListener('click',()=>{acumulado=0;inicio=null;clearInterval(reloj);refrescar();});
+  let secreto=sortear(1,100);
+  alEnviar('adivina',()=>pista(secreto,decimal('intento')));
+  el('nuevo-numero').addEventListener('click',()=>{secreto=sortear(1,100);texto('pista','Ya hay un número nuevo.');});
+  el('tirar-dado').addEventListener('click',()=>texto('dado',sortear(1,6)));
+  const lienzo=el('lienzo');
+  const dibujo=lienzo.getContext('2d');
+  const ancho=72,radio=7,linea=162;
+  let barra=160,x=25,y=8,aciertos=0,intentos=0,animacion=0,ultimo=0;
+  function pintarJuego(){
+    dibujo.clearRect(0,0,lienzo.width,lienzo.height);
+    dibujo.fillStyle='#147354';dibujo.fillRect(barra,linea,ancho,9);
+    dibujo.fillStyle='#bb4b2d';dibujo.beginPath();dibujo.arc(x,y,radio,0,Math.PI*2);dibujo.fill();
+  }
+  function mover(valor){barra=Math.max(0,Math.min(lienzo.width-ancho,valor));pintarJuego();}
+  function paso(ahora){
+    y+=Math.min(32,ahora-ultimo)*0.15;
+    ultimo=ahora;
+    if(y+radio>=linea){
+      intentos++;
+      if(capturado(x,radio,barra,ancho))aciertos++;
+      texto('marcador',`Aciertos ${aciertos} de ${intentos}`);
+      y=8;
+      x=sortear(radio,lienzo.width-radio);
+    }
+    pintarJuego();
+    animacion=intentos<10?requestAnimationFrame(paso):0;
+  }
+  el('empezar-juego').addEventListener('click',()=>{
+    cancelAnimationFrame(animacion);
+    aciertos=0;intentos=0;y=8;x=sortear(radio,lienzo.width-radio);
+    texto('marcador','Aciertos 0 de 0');
+    ultimo=performance.now();
+    animacion=requestAnimationFrame(paso);
+  });
+  el('detener-juego').addEventListener('click',()=>{cancelAnimationFrame(animacion);animacion=0;});
+  for(const [id,pasoLateral] of [['izquierda',-24],['derecha',24]])el(id).addEventListener('click',()=>mover(barra+pasoLateral));
+  lienzo.addEventListener('pointermove',event=>{
+    const rect=lienzo.getBoundingClientRect();
+    mover((event.clientX-rect.left)*lienzo.width/rect.width-ancho/2);
+  });
+  lienzo.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    mover(barra+(event.key==='ArrowLeft'?-24:24));
+  });
+  pintarJuego();
+}
+montarAulaVisual();
+</script></body></html>
