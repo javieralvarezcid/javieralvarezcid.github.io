@@ -94,6 +94,26 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código de planificación"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan de estudios público de la UMH</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Manual abierto OSTEP · Planificación</a><button type="button" data-source="planificacion-cpu.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>El navegador ejecuta el mismo motor que se descarga. Para usarlo en una terminal con Node.js, guarda el archivo en la carpeta actual y ejecuta:</p>
 <pre><code>node -e "const {compararCPU}=require('./planificacion-cpu.js'); console.dir(compararCPU([8,2,1],2),{depth:null})"</code></pre>
+</details><details id="memoria-virtual"><summary>Sistemas Operativos · Memoria virtual y paginación</summary>
+<p>Dos procesos pueden usar la misma dirección virtual y acceder a lugares distintos de la memoria física. En esta reconstrucción cada proceso tiene su propia tabla de páginas. Una página es un bloque del espacio virtual. Un marco es un bloque del mismo tamaño en la memoria física.</p>
+<table>
+<caption>Tablas del ejemplo · 16 bytes por página o marco</caption>
+<thead><tr><th scope="col">Página virtual</th><th scope="col">Proceso A</th><th scope="col">Proceso B</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>Marco 2</td><td>Marco 3</td></tr>
+<tr><th scope="row">1</th><td>Marco 0</td><td>Marco 1</td></tr>
+<tr><th scope="row">2</th><td>Fuera de RAM</td><td>Sin asignar</td></tr>
+<tr><th scope="row">3</th><td>Sin asignar</td><td>Fuera de RAM</td></tr></tbody>
+</table>
+<form id="traductor-memoria">
+<label for="proceso-memoria">Proceso</label><select id="proceso-memoria"><option>A</option><option>B</option></select>
+<label for="direccion-memoria">Dirección virtual (0 a 63)</label><input id="direccion-memoria" type="number" value="22" min="0" max="63" step="1" required>
+<button>Traducir dirección</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Al dividir 22 por 16, el cociente da la página 1 y el resto da el desplazamiento 6. El proceso A usa el marco 0 y llega a la dirección física 6. El B usa el marco 1 y llega a la 22. Prueba después la dirección 34. En A la página existe pero falta en RAM. En B esa página está sin asignar.</p>
+<p><strong>Límite.</strong> El simulador distingue una página ausente de un acceso a una página sin asignar. Solo muestra la traducción o el motivo que la impide. Las tablas son fijas y no se simulan permisos, la caché TLB ni la carga o sustitución de páginas.</p>
+<nav aria-label="Fuentes y código de paginación"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">OSTEP · Introducción a la paginación</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">OSTEP · Páginas fuera de RAM</a><button type="button" data-source="paginacion.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Ejecuta el mismo motor desde la carpeta donde guardes el archivo. Cambia <code>'A'</code> por <code>'B'</code> para comparar las dos tablas.</p>
+<pre><code>node -e "const {traducir}=require('./paginacion.js'); console.log(traducir('A',22))"</code></pre>
 </details></section>
 <section class="area" id="datos"><h2>Datos e inteligencia artificial</h2><p>Prácticas de bases de datos y tratamiento de información.</p><ul><li><a href="bases-datos-prestamos.html">Préstamos en SQLite</a> · Claves, restricciones y transacciones.</li>
 <li><a href="reservas-material.html">Reservas de material</a> · Existencias y operaciones simultáneas.</li>
@@ -548,6 +568,35 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="paginacion.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+const bytesPorPagina = 16;
+const tablasPaginacion = new Map([
+    ['A', [2, 0, 'ausente', 'invalida']],
+    ['B', [3, 1, 'invalida', 'ausente']]
+]);
+
+function traducir(proceso, virtual) {
+    const tabla = tablasPaginacion.get(proceso);
+    if (!tabla || !Number.isInteger(virtual) || virtual < 0 || virtual >= tabla.length * bytesPorPagina) {
+        throw new RangeError('Indica el proceso A o B y una dirección entera de 0 a 63.');
+    }
+
+    // El cociente selecciona la página. El resto indica el byte dentro de ella.
+    const pagina = Math.floor(virtual / bytesPorPagina);
+    const desplazamiento = virtual % bytesPorPagina;
+    const marco = tabla[pagina];
+    if (typeof marco !== 'number') return {estado: marco, pagina, desplazamiento};
+
+    // Cambia la base del bloque, pero se conserva el desplazamiento.
+    const fisica = marco * bytesPorPagina + desplazamiento;
+    return {estado: 'presente', pagina, desplazamiento, marco, fisica};
+}
+
+if (typeof module !== 'undefined') module.exports = {traducir};
+</script>
 <script id="planificacion-cpu.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -683,6 +732,14 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('traductor-memoria', () => {
+    const resultado = traducir(byId('proceso-memoria').value, byId('direccion-memoria').valueAsNumber);
+    const origen = 'Página virtual ' + resultado.pagina + ' · Desplazamiento ' + resultado.desplazamiento + '.';
+    if (resultado.estado === 'ausente') return origen + '\nFallo de página: existe, pero no está en RAM.';
+    if (resultado.estado === 'invalida') return origen + '\nAcceso inválido: la página está sin asignar.';
+    return origen + '\nMarco ' + resultado.marco + ' · Dirección física ' + resultado.fisica + '.';
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
