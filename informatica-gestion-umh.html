@@ -142,6 +142,22 @@ java Ajedrez.java --probar</code></pre>
 <nav aria-label="Fuentes y código de grafos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=340">Mathematics for Computer Science · libro abierto del MIT</a><button type="button" data-source="grafos-tareas.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>Desde la carpeta del archivo descargado, prueba el mismo motor con una cadena corta. Añade <code>['C','A']</code> a la lista de flechas para cerrar el ciclo.</p>
 <pre><code>node -e "const {ordenarTareas}=require('./grafos-tareas.js'); console.log(ordenarTareas(['A','B','C'],[['A','B'],['B','C']]))"</code></pre>
+</details><details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
+<p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
+<form id="reloj-registro">
+<label for="entrada-registro">Entrada binaria de cuatro bits</label>
+<input id="entrada-registro" value="1010" pattern="[01]{4}" maxlength="4" inputmode="numeric" required aria-describedby="ayuda-registro">
+<p id="ayuda-registro">Escribe cuatro ceros o unos. Solo se toma la entrada al pulsar «Aplicar flanco» con la carga activada.</p>
+<label><input id="carga-registro" type="checkbox" style="display:inline" checked> Activar la carga</label>
+<button>Aplicar flanco</button> <button type="button" id="reiniciar-registro">Reiniciar simulación</button>
+<output id="estado-registro" aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Carga <code>1010</code>. Después escribe <code>0111</code> y desactiva la carga antes del siguiente flanco. La salida sigue en <code>1010</code>. Al activar la carga y aplicar otro flanco, pasa a <code>0111</code>.</p>
+<p><strong>Cómo funciona.</strong> Los cuatro bits comparten la señal de carga y el reloj. Cada bit elige entre el dato de entrada y el valor que ya tenía. Esta es la diferencia con el sumador del cuaderno, cuya salida depende de las entradas actuales.</p>
+<p><strong>Límite.</strong> El navegador representa los cambios de estado. El ejemplo omite retardos de las puertas y condiciones eléctricas. El reinicio solo devuelve la simulación a su estado inicial.</p>
+<nav aria-label="Fuentes y código del registro"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://www.nand2tetris.org/project03">Nand2Tetris · Proyecto de memoria</a><a href="https://www.nand2tetris.org/software">Software de simulación de circuitos</a><button type="button" data-source="registro-digital.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Para reproducir el ejemplo con el mismo código en una terminal, guarda el archivo en la carpeta actual y ejecuta:</p>
+<pre><code>node -e "const {aplicarFlanco}=require('./registro-digital.js'); console.log(aplicarFlanco('1010','0111',false))"</code></pre>
 </details></section>
 <footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
@@ -316,6 +332,22 @@ error = trabajo-$(Cluster)-$(Process).err
 log = lote-$(Cluster).log
 queue 4
 </script>
+<script id="registro-digital.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function aplicarFlanco(estadoAnterior, entrada, cargar) {
+    const esPalabra = valor => typeof valor === 'string' && valor.length === 4 && /^[01]{4}$/.test(valor);
+    if (!esPalabra(estadoAnterior) || !esPalabra(entrada) || typeof cargar !== 'boolean') {
+        throw new TypeError('Usa dos palabras de cuatro bits y una señal de carga booleana.');
+    }
+
+    // Con la carga desactivada, cada bit vuelve a recibir el dato que ya guardaba.
+    return cargar ? entrada : estadoAnterior;
+}
+
+if (typeof module !== 'undefined') module.exports = {aplicarFlanco};
+</script>
 <script id="grafos-tareas.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -430,6 +462,30 @@ conectar('orden-tareas', () => {
     return 'Hay un ciclo. Se puede completar: ' + orden.join(', ') +
         '.\nPendientes: ' + pendientes.join(', ') + '.';
 });
+
+const relojRegistro = byId('reloj-registro');
+let valorRegistro = '0000';
+let flancosRegistro = 0;
+
+function mostrarRegistro(detalle) {
+    byId('estado-registro').textContent =
+        'Flancos aplicados: ' + flancosRegistro + ' · Salida: ' + valorRegistro + '. ' + detalle;
+}
+
+relojRegistro.addEventListener('submit', evento => {
+    evento.preventDefault();
+    const cargar = byId('carga-registro').checked;
+    valorRegistro = aplicarFlanco(valorRegistro, byId('entrada-registro').value, cargar);
+    flancosRegistro++;
+    mostrarRegistro(cargar ? 'Entrada guardada.' : 'Se conserva el valor anterior.');
+});
+byId('reiniciar-registro').addEventListener('click', () => {
+    relojRegistro.reset();
+    valorRegistro = '0000';
+    flancosRegistro = 0;
+    mostrarRegistro('Registro listo.');
+});
+mostrarRegistro('Registro listo.');
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
 conectar('cola', () => {
