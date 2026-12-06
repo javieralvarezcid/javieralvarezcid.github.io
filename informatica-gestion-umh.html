@@ -158,6 +158,21 @@ java Ajedrez.java --probar</code></pre>
 <nav aria-label="Fuentes y código del registro"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://www.nand2tetris.org/project03">Nand2Tetris · Proyecto de memoria</a><a href="https://www.nand2tetris.org/software">Software de simulación de circuitos</a><button type="button" data-source="registro-digital.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>Para reproducir el ejemplo con el mismo código en una terminal, guarda el archivo en la carpeta actual y ejecuta:</p>
 <pre><code>node -e "const {aplicarFlanco}=require('./registro-digital.js'); console.log(aplicarFlanco('1010','0111',false))"</code></pre>
+</details><details id="circuito-rc"><summary>Fundamentos físicos de la informática · Circuitos RC</summary>
+<p>Un condensador no cambia de tensión de golpe cuando se carga a través de una resistencia. En esta reconstrucción calculo cuánto tarda en reaccionar un circuito RC sencillo. Así se entiende por qué una señal puede tardar en alcanzar el nivel que espera la etapa siguiente.</p>
+<form id="simulador-rc">
+<label for="resistencia-rc">Resistencia (kΩ)</label><input id="resistencia-rc" type="number" min="1" max="1000" value="10" required>
+<label for="capacidad-rc">Capacidad (µF)</label><input id="capacidad-rc" type="number" min="1" max="1000" value="10" required>
+<label for="tiempo-rc">Tiempo transcurrido (ms)</label><input id="tiempo-rc" type="number" min="0" max="10000000" value="100" required>
+<label for="modo-rc">Comportamiento</label><select id="modo-rc"><option value="carga">Carga desde 0 V hacia 5 V</option><option value="descarga">Descarga desde 5 V hacia 0 V</option></select>
+<button>Calcular tensión</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Con 10 kΩ y 10 µF, la constante de tiempo es 100 ms. A los 100 ms el condensador llega a unos 3,16 V al cargar y conserva unos 1,84 V al descargar. Duplica la resistencia y deja el mismo tiempo para ver cómo se ralentizan ambos cambios.</p>
+<p><strong>Cómo se calcula.</strong> La constante de tiempo es <code>τ = R × C</code>. En kΩ y µF, el producto se obtiene en milisegundos. Pasada una constante de tiempo, la carga ha recorrido el 63,2 % del cambio y la descarga conserva el 36,8 % de la tensión inicial.</p>
+<p><strong>Límite.</strong> Es un modelo ideal de una resistencia y un condensador, sin tolerancias, fugas ni carga conectada a la salida. El resultado depende del tiempo que introduzcas.</p>
+<nav aria-label="Fuentes y código del circuito RC"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">Manual abierto de OpenStax · Circuitos RC</a><a href="https://falstad.com/circuit/">Simulador de circuitos Falstad</a><button type="button" data-source="circuito-rc.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Guarda el archivo y ejecuta el cálculo en una terminal. El resultado incluye la constante de tiempo en milisegundos y la tensión en voltios.</p>
+<pre><code>node -e "const {calcularRC}=require('./circuito-rc.js'); console.log(calcularRC(10,10,100,'carga'))"</code></pre>
 </details></section>
 <footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
@@ -332,6 +347,27 @@ error = trabajo-$(Cluster)-$(Process).err
 log = lote-$(Cluster).log
 queue 4
 </script>
+<script id="circuito-rc.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function calcularRC(resistenciaKOhm, capacidadMicroF, tiempoMs, modo) {
+    const enteroEntre = (valor, min, max) => Number.isInteger(valor) && valor >= min && valor <= max;
+    if (!enteroEntre(resistenciaKOhm, 1, 1000) || !enteroEntre(capacidadMicroF, 1, 1000) ||
+        !enteroEntre(tiempoMs, 0, 10000000) || !['carga', 'descarga'].includes(modo)) {
+        throw new RangeError('Indica valores enteros dentro de los límites y elige carga o descarga.');
+    }
+
+    // Los factores de kΩ y µF dejan el producto R × C en milisegundos.
+    const tauMs = resistenciaKOhm * capacidadMicroF;
+    const exponente = -tiempoMs / tauMs;
+    // En descarga queda una fracción de la tensión inicial. En carga se alcanza la fracción complementaria.
+    const fraccion = modo === 'carga' ? -Math.expm1(exponente) : Math.exp(exponente);
+    return {tauMs, tensionV: 5 * fraccion};
+}
+
+if (typeof module !== 'undefined') module.exports = {calcularRC};
+</script>
 <script id="registro-digital.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -486,6 +522,16 @@ byId('reiniciar-registro').addEventListener('click', () => {
     mostrarRegistro('Registro listo.');
 });
 mostrarRegistro('Registro listo.');
+
+const rcDecimal = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+conectar('simulador-rc', () => {
+    const {tauMs, tensionV} = calcularRC(
+        byId('resistencia-rc').valueAsNumber, byId('capacidad-rc').valueAsNumber,
+        byId('tiempo-rc').valueAsNumber, byId('modo-rc').value
+    );
+    return 'Constante de tiempo: ' + tauMs.toLocaleString('es-ES') + ' ms.\nTensión: ' +
+        rcDecimal.format(tensionV) + ' V.';
+});
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
 conectar('cola', () => {
