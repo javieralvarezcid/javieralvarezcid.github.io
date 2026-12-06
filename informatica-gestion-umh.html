@@ -16,70 +16,94 @@ button{color:white;background:#165645;cursor:pointer}label{display:block}input,s
 pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}summary{cursor:pointer}code{overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #a3492b;outline-offset:3px}
 .indice{margin-bottom:1rem}.area ul{margin:.45rem 0;padding-inline-start:1.2rem}.area li+li{margin-top:.25rem}details{scroll-margin-top:.75rem;border-top:1px solid #c9d0c4;padding:.45rem 0}summary{font-weight:650}summary:focus-visible{outline-offset:3px}
+.ramas-nav{margin:.65rem 0 1rem}.tema+ .tema{border-top:1px solid #c9d0c4;margin-top:.7rem}.tema h3{margin:.65rem 0 .3rem;font-size:1.05rem}.recursos{display:flex;flex-wrap:wrap;gap:.2rem 1rem;list-style:none;margin:.25rem 0;padding:0}.area .recursos{padding:0}.area .recursos li+li{margin:0}
 </style>
 </head>
 <body><main id="asignaturas">
-<nav aria-label="Portfolio"><a href="index.html#aprendizaje">Volver al cuaderno</a><a href="manuales-y-herramientas.html">Manuales y herramientas</a></nav>
+<nav aria-label="Portfolio"><a href="index.html#aprendizaje">Volver al mapa del cuaderno</a><a href="manuales-y-herramientas.html">Manuales y herramientas</a></nav>
 <header><h1>Prácticas de informática</h1><p>Un recorrido por lo que fui aprendiendo en Bachillerato, en la UMH y la UA y en el máster. Las prácticas son reconstrucciones actuales con ejemplos reproducibles y datos ficticios cuando corresponde.</p></header>
-<nav class="indice" aria-label="Áreas de informática"><a href="#desarrollo">Desarrollo de software y programación</a>
-<a href="#sistemas">Sistemas, redes y cloud</a>
-<a href="#datos">Datos e inteligencia artificial</a>
-<a href="#seguridad">Ciberseguridad</a>
-<a href="#computacion">Ciencias de la computación y hardware</a></nav>
-<section class="area" id="desarrollo"><h2>Desarrollo de software y programación</h2><ul><li><a href="primeros-programas.html">Visual Basic y sus primeros ejercicios</a> · De los controles y eventos a un juego sencillo.</li>
-<li><a href="manuales-y-herramientas.html#c-cpp">Del código en C y C++ al ejecutable</a> · Compilar, ensamblar y enlazar.</li>
-<li><a href="estructura-computadores.html#diseno">Diseño de software</a> · Estados y comprobaciones de un préstamo.</li>
-<li><a href="https://www.saborlevante.es/javier-alvarez-cid.html">Sabor Levante</a> · Proyecto profesional de desarrollo y gestión web.</li></ul><details id="programacion"><summary>Programación en C y Java</summary>
-<p><a href="manuales-y-herramientas.html#c-cpp">C y C++: etapas de compilación, ensamblado y enlazado</a> · <a href="https://adoptium.net/temurin/releases/">Descargar un JDK gratuito para Java</a>.</p>
-<p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
-<form id="valor"><label for="unidades">Unidades de cable</label><input id="unidades" type="number" value="8" min="0" max="1000" required><button>Calcular valor del inventario</button><output aria-live="polite"></output></form>
-<p>Prueba 8 cables a 3,50 € y 4 adaptadores a 6 €. Debes obtener 52 €. Descarga los programas y cambia las unidades dentro del código para repetir la operación.</p>
-<pre><code>cc -std=c99 -Wall -Wextra -o inventario inventario.c
-./inventario
-java Inventario.java</code></pre>
-<nav aria-label="Herramientas de programación"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><a href="https://dev.java/learn/">JDK y guía de Java</a><button type="button" data-source="inventario.c">Descargar C</button><button type="button" data-source="Inventario.java">Descargar Java</button></nav>
-<p><strong>Límite.</strong> El HTML reproduce el cálculo en JavaScript. Los dos archivos descargables son los programas originales de esta reconstrucción. La orden de Java requiere JDK 11 o posterior.</p>
-</details><details id="ajedrez"><summary>Ajedrez para dos jugadores en Java</summary>
-<p>Una práctica de vectores, clases, condiciones y eventos con una ventana Swing. El tablero guarda 64 posiciones. Para saber si una jugada es válida, el programa la ensaya en una copia y comprueba si el rey queda en jaque.</p>
-<nav aria-label="Ajedrez en Java"><a href="Ajedrez.java" download="Ajedrez.java">Descargar Ajedrez.java</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/Ajedrez.java">Leer código y pruebas</a><a href="https://dev.java/learn/">Java y JDK</a><a href="https://handbook.fide.com/chapter/e012023">Reglas de referencia de la FIDE</a></nav>
-<p>Guarda el archivo y abre una terminal en la misma carpeta. Con un JDK 11 o posterior y un entorno gráfico puedes abrir la partida. El segundo comando prueba el motor desde la terminal.</p>
-<pre><code>java Ajedrez.java
-java Ajedrez.java --probar</code></pre>
-<p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
-<p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
-<p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
-</details><details id="cliente-servidor"><summary>Programación cliente-servidor · Un catálogo por TCP en Java</summary>
-<p>En esta reconstrucción separo la consulta del catálogo del programa que guarda los datos. El cliente envía un código y el servidor devuelve las existencias, un aviso si el código no existe o un error si el formato no es válido.</p>
-<form id="consulta-tcp">
-<label for="codigo-tcp">Código de material</label><input id="codigo-tcp" value="CAB" maxlength="24" autocomplete="off">
-<button>Simular consulta</button><output aria-live="polite"></output>
+<section class="area" id="raices"><h2>Raíces · Matemáticas, lógica y electrónica</h2><ul class="recursos"><li><a href="logica-proposicional.html">Lógica proposicional</a></li><li><a href="#grafos-tareas">Matemática discreta</a></li></ul><details id="circuito-rc"><summary>Fundamentos físicos de la informática · Circuitos RC</summary>
+<p>Un condensador no cambia de tensión de golpe cuando se carga a través de una resistencia. En esta reconstrucción calculo cuánto tarda en reaccionar un circuito RC sencillo. Así se entiende por qué una señal puede tardar en alcanzar el nivel que espera la etapa siguiente.</p>
+<form id="simulador-rc">
+<label for="resistencia-rc">Resistencia (kΩ)</label><input id="resistencia-rc" type="number" min="1" max="1000" value="10" required>
+<label for="capacidad-rc">Capacidad (µF)</label><input id="capacidad-rc" type="number" min="1" max="1000" value="10" required>
+<label for="tiempo-rc">Tiempo transcurrido (ms)</label><input id="tiempo-rc" type="number" min="0" max="10000000" value="100" required>
+<label for="modo-rc">Comportamiento</label><select id="modo-rc"><option value="carga">Carga desde 0 V hacia 5 V</option><option value="descarga">Descarga desde 5 V hacia 0 V</option></select>
+<button>Calcular tensión</button><output aria-live="polite"></output>
 </form>
-<p><strong>Qué mirar.</strong> Prueba <code>CAB</code>, <code>XYZ</code> y <code>12</code>. En la versión Java, los sockets transportan un mensaje en cada sentido. La pareja <code>writeUTF</code> y <code>readUTF</code> añade y lee una longitud para saber dónde termina cada mensaje del flujo TCP.</p>
-<p><strong>Límite.</strong> La demo representa el intercambio en el navegador. El archivo Java realiza la comunicación real en <code>127.0.0.1</code>. El servidor atiende una consulta por conexión, de forma secuencial, con un catálogo fijo.</p>
-<nav aria-label="Fuentes y herramientas de sockets Java"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://docs.oracle.com/javase/tutorial/networking/sockets/readingWriting.html">Tutorial público de sockets de Oracle</a><a href="https://adoptium.net/temurin/releases/">Descargar el JDK Temurin</a><button type="button" data-source="CatalogoTcp.java">Descargar CatalogoTcp.java</button></nav>
-<p>Guarda el archivo y usa Java 11 o posterior. Ejecuta la primera orden en una terminal para dejar el servidor escuchando. Lanza las consultas desde una segunda terminal abierta en la misma carpeta. Pulsa Ctrl+C en la primera al terminar.</p>
-<pre><code>java CatalogoTcp.java servidor
-
-java CatalogoTcp.java cliente CAB
-java CatalogoTcp.java cliente XYZ
-java CatalogoTcp.java cliente 12</code></pre>
+<p><strong>Qué mirar.</strong> Con 10 kΩ y 10 µF, la constante de tiempo es 100 ms. A los 100 ms el condensador llega a unos 3,16 V al cargar y conserva unos 1,84 V al descargar. Duplica la resistencia y deja el mismo tiempo para ver cómo se ralentizan ambos cambios.</p>
+<p><strong>Cómo se calcula.</strong> La constante de tiempo es <code>τ = R × C</code>. En kΩ y µF, el producto se obtiene en milisegundos. Pasada una constante de tiempo, la carga ha recorrido el 63,2 % del cambio y la descarga conserva el 36,8 % de la tensión inicial.</p>
+<p><strong>Límite.</strong> Es un modelo ideal de una resistencia y un condensador, sin tolerancias, fugas ni carga conectada a la salida. El resultado depende del tiempo que introduzcas.</p>
+<nav aria-label="Fuentes y código del circuito RC"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">Manual abierto de OpenStax · Circuitos RC</a><a href="https://falstad.com/circuit/">Simulador de circuitos Falstad</a><button type="button" data-source="circuito-rc.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Guarda el archivo y ejecuta el cálculo en una terminal. El resultado incluye la constante de tiempo en milisegundos y la tensión en voltios.</p>
+<pre><code>node -e "const {calcularRC}=require('./circuito-rc.js'); console.log(calcularRC(10,10,100,'carga'))"</code></pre>
 </details></section>
-<section class="area" id="sistemas"><h2>Sistemas, redes y cloud</h2><ul><li><a href="servidores-web.html">Registros HTTP y caché</a> · Lectura de accesos y validación con ETag.</li>
-<li><a href="apache-mysql.html">Apache y MySQL</a> · Sitios virtuales y consulta de un catálogo.</li>
-<li><a href="encaminamiento-ipv4.html">Encaminamiento IPv4</a> y <a href="vlsm.html">planificador VLSM</a> · Rutas y reparto de direcciones.</li>
-<li><a href="cuaderno-ciberseguridad.html#cloud">Controles de almacenamiento en la nube</a> y <a href="cuaderno-ciberseguridad.html#sqlite">ensayo de restauración en SQLite</a>.</li></ul><details id="redes"><summary>Redes de Computadores · ARP, IPv4, TCP y UDP</summary>
-<p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
-<label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
-<p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
-<p>Continúa con el <a href="encaminamiento-ipv4.html">laboratorio de encaminamiento IPv4</a> para ver cómo la puerta de enlace elige el siguiente salto.</p>
-<nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
-</details><details id="condor"><summary>Computación distribuida · Condor</summary>
-<p>De aquella etapa recuerdo haber visto una red Condor en el contexto de una colaboración con un profesor de la UMH en Elche. Aquí reconstruyo la idea de poner trabajos en cola y repartirlos entre equipos libres. El número de nodos y los tiempos son ficticios.</p>
-<form id="cola"><label for="nodos">Nodos disponibles</label><input id="nodos" type="number" value="2" min="1" max="4" required><button>Simular cola</button><output aria-live="polite"></output></form>
-<p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
-<p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
-<nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
-</details><details id="planificacion-cpu"><summary>Sistemas Operativos · Planificación de CPU</summary>
+<nav class="ramas-nav" aria-label="Ramas de informática"><a href="#computacion">Teoría y cómputo</a><a href="#sistemas">Hardware y sistemas</a><a href="#desarrollo">Software y aplicaciones</a><a href="#datos">Datos e inteligencia artificial</a><a href="#redes-seguridad">Redes y seguridad</a></nav>
+<section class="area" id="computacion"><h2>Teoría y cómputo</h2>
+<div class="tema"><h3>Algoritmos y estructuras de datos</h3><ul class="recursos"><li><a href="busqueda-vectores.html">Búsqueda en vectores</a></li></ul><details id="tabla-hash"><summary>Estructuras de datos · Tabla hash y colisiones</summary>
+<p>Para consultar un catálogo por código, una tabla hash calcula primero qué casilla mirar. Si dos códigos llegan a la misma casilla, hay una <strong>colisión</strong>. En esta reconstrucción cada casilla guarda una lista y la búsqueda compara los códigos de esa lista hasta encontrar el exacto.</p>
+<form id="simulador-hash">
+<label for="codigo-hash">Código de tres letras</label><input id="codigo-hash" value="ADA" pattern="[A-Za-z]{3}" maxlength="3" required aria-describedby="ayuda-hash">
+<p id="ayuda-hash">Códigos del catálogo: CAB, ADA, CON, SSD y RAM.</p>
+<label for="capacidad-hash">Número de casillas</label><select id="capacidad-hash"><option>3</option><option selected>5</option><option>7</option></select>
+<button>Buscar en el catálogo</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Con cinco casillas, CAB y ADA dan la misma suma, 198, y el mismo resto, 3. Busca <code>ADA</code> y luego <code>ABC</code>. El segundo acaba en la misma casilla, pero no existe. Prueba <code>RAM</code> con cinco y siete casillas para ver cómo cambia el número de comparaciones.</p>
+<p><strong>Límite.</strong> La suma de letras es una función sencilla que provoca colisiones entre anagramas. El contador mide comparaciones de claves tras construir la tabla. El ejemplo usa cinco registros fijos y reconstruye la tabla al cambiar su tamaño.</p>
+<nav aria-label="Fuentes y código de tablas hash"><a href="busqueda-vectores.html">Práctica de búsqueda en vectores</a><a href="https://opendatastructures.org/ods-java/5_1_ChainedHashTable_Hashin.html">Open Data Structures · Encadenamiento</a><button type="button" data-source="tabla-hash.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Desde la carpeta del archivo descargado puedes ver el resultado y la distribución de las claves por casilla en la terminal.</p>
+<pre><code>node -e "const {buscarEnTabla}=require('./tabla-hash.js'); console.log(buscarEnTabla('RAM',5))"</code></pre>
+</details>
+<details id="grafos-tareas"><summary>Matemática discreta · Grafos y dependencias entre tareas</summary>
+<p>Compilar y preparar los datos son tareas independientes. Las pruebas necesitan que ambas hayan terminado y el empaquetado espera a las pruebas. Un grafo dirigido representa esas condiciones con flechas que van del requisito a la tarea que depende de él.</p>
+<ul>
+<li>Preparar datos → Ejecutar pruebas</li>
+<li>Compilar → Ejecutar pruebas</li>
+<li>Ejecutar pruebas → Empaquetar</li>
+</ul>
+<form id="orden-tareas">
+<label><input id="ciclo-tareas" type="checkbox" style="display:inline"> Añadir Empaquetar → Compilar</label>
+<button>Calcular el orden</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Al añadir la flecha, compilar espera al paquete, el paquete espera a las pruebas y las pruebas esperan a la compilación. Preparar los datos sigue siendo posible, pero ya no existe un orden completo. Sin el ciclo, también sería válido compilar antes de preparar los datos.</p>
+<p><strong>Límite.</strong> El ejemplo comprueba qué debe ir antes de qué, sin estimar duraciones ni repartir tareas entre equipos. El listado «Pendientes» incluye tanto las tareas del ciclo como las que dependen de él.</p>
+<h3>Grafos y Educación Social</h3>
+<p>Volví a encontrarme con esta idea cuando estudié Educación Social. En una red de conocidos, cada persona es un nodo y cada relación es un enlace. Si Ana conoce a Luis y Luis conoce a Marta, Ana y Marta están a dos pasos, con Luis como intermediario. En Educación Social, esta forma de mirar las relaciones ayuda a pensar quién hace de puente entre grupos y qué apoyos podrían quedar fuera del alcance de una persona.</p>
+<p>Los <strong>seis grados de separación</strong> son la idea de que, en redes sociales grandes, muchas personas pueden estar conectadas por pocos pasos. En el estudio de Travers y Milgram de 1969, las 64 cadenas que llegaron a su destino tuvieron una media de 5,2 intermediarios, algo más de seis enlaces. Esa media corresponde a las cadenas completadas. La distancia depende de la red y algunos pares pueden quedar desconectados. <a href="https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf#page=2">Estudio original de Travers y Milgram</a>.</p>
+<nav aria-label="Fuentes y código de grafos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=340">Mathematics for Computer Science · libro abierto del MIT</a><button type="button" data-source="grafos-tareas.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Desde la carpeta del archivo descargado, prueba el mismo motor con una cadena corta. Añade <code>['C','A']</code> a la lista de flechas para cerrar el ciclo.</p>
+<pre><code>node -e "const {ordenarTareas}=require('./grafos-tareas.js'); console.log(ordenarTareas(['A','B','C'],[['A','B'],['B','C']]))"</code></pre>
+</details></div>
+<div class="tema"><h3>Teoría de la computación</h3><details id="automata"><summary>Computabilidad y Lógica · Un autómata en C</summary>
+<p>El programa lee una cadena binaria de izquierda a derecha y mantiene solo tres estados, los restos 0, 1 y 2 al dividir entre 3. Con cada bit calcula el siguiente resto. El resultado depende del último estado, así que no hace falta guardar ni convertir la cadena completa.</p>
+<p>Traza <code>110</code> a mano. Los estados que recorre son 0, 1, 0 y 0. Después prueba <code>101</code>, que deja resto 2. La entrada admite ceros y unos y exige al menos un bit.</p>
+<pre><code>cc -std=c99 -Wall -Wextra -o automata automata.c
+./automata 110
+./automata 101</code></pre>
+<nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
+<p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
+</details></div>
+<div class="tema"><h3>Criptografía</h3><ul class="recursos"><li><a href="cuaderno-ciberseguridad.html#fundamentos">Fundamentos de criptografía</a></li><li><a href="cuaderno-ciberseguridad.html#integridad">Integridad con SHA-256</a></li></ul></div>
+</section>
+<section class="area" id="sistemas"><h2>Hardware y sistemas</h2>
+<div class="tema"><h3>Arquitectura de computadores</h3><ul class="recursos"><li><a href="estructura-computadores.html">CPU y sumador</a></li><li><a href="bytes-y-texto.html">Bytes y texto</a></li><li><a href="montaje.html">Compatibilidad de componentes</a></li></ul><details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
+<p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
+<form id="reloj-registro">
+<label for="entrada-registro">Entrada binaria de cuatro bits</label>
+<input id="entrada-registro" value="1010" pattern="[01]{4}" maxlength="4" inputmode="numeric" required aria-describedby="ayuda-registro">
+<p id="ayuda-registro">Escribe cuatro ceros o unos. Solo se toma la entrada al pulsar «Aplicar flanco» con la carga activada.</p>
+<label><input id="carga-registro" type="checkbox" style="display:inline" checked> Activar la carga</label>
+<button>Aplicar flanco</button> <button type="button" id="reiniciar-registro">Reiniciar simulación</button>
+<output id="estado-registro" aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Carga <code>1010</code>. Después escribe <code>0111</code> y desactiva la carga antes del siguiente flanco. La salida sigue en <code>1010</code>. Al activar la carga y aplicar otro flanco, pasa a <code>0111</code>.</p>
+<p><strong>Cómo funciona.</strong> Los cuatro bits comparten la señal de carga y el reloj. Cada bit elige entre el dato de entrada y el valor que ya tenía. Esta es la diferencia con el sumador del cuaderno, cuya salida depende de las entradas actuales.</p>
+<p><strong>Límite.</strong> El navegador representa los cambios de estado. El ejemplo omite retardos de las puertas y condiciones eléctricas. El reinicio solo devuelve la simulación a su estado inicial.</p>
+<nav aria-label="Fuentes y código del registro"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://www.nand2tetris.org/project03">Nand2Tetris · Proyecto de memoria</a><a href="https://www.nand2tetris.org/software">Software de simulación de circuitos</a><button type="button" data-source="registro-digital.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Para reproducir el ejemplo con el mismo código en una terminal, guarda el archivo en la carpeta actual y ejecuta:</p>
+<pre><code>node -e "const {aplicarFlanco}=require('./registro-digital.js'); console.log(aplicarFlanco('1010','0111',false))"</code></pre>
+</details></div>
+<div class="tema"><h3>Sistemas operativos</h3><details id="planificacion-cpu"><summary>Sistemas Operativos · Planificación de CPU</summary>
 <p>Cuando varios procesos están listos y solo hay una CPU, el sistema decide cuál ejecuta primero y cuándo le toca al siguiente. En esta reconstrucción comparo <strong>FCFS</strong>, que atiende por orden de llegada hasta que cada proceso termina, con <strong>Round Robin</strong>, que concede un turno de duración limitada y devuelve a la cola al proceso si aún le queda trabajo.</p>
 <form id="cpu">
 <label for="rafagas-cpu">Tiempo de CPU de A, B y C, separado por comas</label>
@@ -94,7 +118,8 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código de planificación"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan de estudios público de la UMH</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Manual abierto OSTEP · Planificación</a><button type="button" data-source="planificacion-cpu.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>El navegador ejecuta el mismo motor que se descarga. Para usarlo en una terminal con Node.js, guarda el archivo en la carpeta actual y ejecuta:</p>
 <pre><code>node -e "const {compararCPU}=require('./planificacion-cpu.js'); console.dir(compararCPU([8,2,1],2),{depth:null})"</code></pre>
-</details><details id="memoria-virtual"><summary>Sistemas Operativos · Memoria virtual y paginación</summary>
+</details>
+<details id="memoria-virtual"><summary>Sistemas Operativos · Memoria virtual y paginación</summary>
 <p>Dos procesos pueden usar la misma dirección virtual y acceder a lugares distintos de la memoria física. En esta reconstrucción cada proceso tiene su propia tabla de páginas. Una página es un bloque del espacio virtual. Un marco es un bloque del mismo tamaño en la memoria física.</p>
 <table>
 <caption>Tablas del ejemplo · 16 bytes por página o marco</caption>
@@ -114,7 +139,8 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código de paginación"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">OSTEP · Introducción a la paginación</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">OSTEP · Páginas fuera de RAM</a><button type="button" data-source="paginacion.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>Ejecuta el mismo motor desde la carpeta donde guardes el archivo. Cambia <code>'A'</code> por <code>'B'</code> para comparar las dos tablas.</p>
 <pre><code>node -e "const {traducir}=require('./paginacion.js'); console.log(traducir('A',22))"</code></pre>
-</details><details id="enlaces-archivos"><summary>Sistemas Operativos · Archivos, inodos y enlaces</summary>
+</details>
+<details id="enlaces-archivos"><summary>Sistemas Operativos · Archivos, inodos y enlaces</summary>
 <p>Un directorio asocia nombres con archivos. Un <strong>inodo</strong> identifica un archivo dentro de su sistema de archivos y guarda sus metadatos. Un enlace duro añade otro nombre para el mismo inodo. Un enlace simbólico guarda una ruta que se resuelve al abrirlo.</p>
 <form id="simulador-enlaces">
 <label for="paso-enlaces">Paso del ejemplo</label><select id="paso-enlaces">
@@ -128,10 +154,50 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código de enlaces"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf">OSTEP · Archivos y directorios</a><a href="https://man7.org/linux/man-pages/man1/ln.1.html">Manual de ln</a><a href="https://learn.microsoft.com/es-es/windows/wsl/install">WSL para Windows</a><button type="button" data-source="enlaces.sh">Descargar script comentado</button></nav>
 <p>Guarda el script y ejecútalo en la terminal de Linux o macOS. El primer número de cada línea de <code>ls -li</code> es el inodo.</p>
 <pre><code>sh enlaces.sh</code></pre>
-</details></section>
-<section class="area" id="datos"><h2>Datos e inteligencia artificial</h2><p>Prácticas de bases de datos y tratamiento de información.</p><ul><li><a href="bases-datos-prestamos.html">Préstamos en SQLite</a> · Claves, restricciones y transacciones.</li>
-<li><a href="reservas-material.html">Reservas de material</a> · Existencias y operaciones simultáneas.</li>
-<li><a href="privacidad-microdatos.html">Publicación de microdatos</a> · Reidentificación y pérdida de información.</li></ul><details id="sql"><summary>Fundamentos de Base de Datos · SQL</summary>
+</details></div>
+</section>
+<section class="area" id="desarrollo"><h2>Software y aplicaciones</h2>
+<div class="tema"><h3>Programación e ingeniería del software</h3><ul class="recursos"><li><a href="primeros-programas.html">Visual Basic</a></li><li><a href="manuales-y-herramientas.html#c-cpp">Compilación en C y C++</a></li><li><a href="estructura-computadores.html#diseno">Diseño de un préstamo</a></li></ul><details id="programacion"><summary>Programación en C y Java</summary>
+<p><a href="manuales-y-herramientas.html#c-cpp">C y C++: etapas de compilación, ensamblado y enlazado</a> · <a href="https://adoptium.net/temurin/releases/">Descargar un JDK gratuito para Java</a>.</p>
+<p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
+<form id="valor"><label for="unidades">Unidades de cable</label><input id="unidades" type="number" value="8" min="0" max="1000" required><button>Calcular valor del inventario</button><output aria-live="polite"></output></form>
+<p>Prueba 8 cables a 3,50 € y 4 adaptadores a 6 €. Debes obtener 52 €. Descarga los programas y cambia las unidades dentro del código para repetir la operación.</p>
+<pre><code>cc -std=c99 -Wall -Wextra -o inventario inventario.c
+./inventario
+java Inventario.java</code></pre>
+<nav aria-label="Herramientas de programación"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><a href="https://dev.java/learn/">JDK y guía de Java</a><button type="button" data-source="inventario.c">Descargar C</button><button type="button" data-source="Inventario.java">Descargar Java</button></nav>
+<p><strong>Límite.</strong> El HTML reproduce el cálculo en JavaScript. Los dos archivos descargables son los programas originales de esta reconstrucción. La orden de Java requiere JDK 11 o posterior.</p>
+</details>
+<details id="cliente-servidor"><summary>Programación cliente-servidor · Un catálogo por TCP en Java</summary>
+<p>En esta reconstrucción separo la consulta del catálogo del programa que guarda los datos. El cliente envía un código y el servidor devuelve las existencias, un aviso si el código no existe o un error si el formato no es válido.</p>
+<form id="consulta-tcp">
+<label for="codigo-tcp">Código de material</label><input id="codigo-tcp" value="CAB" maxlength="24" autocomplete="off">
+<button>Simular consulta</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Prueba <code>CAB</code>, <code>XYZ</code> y <code>12</code>. En la versión Java, los sockets transportan un mensaje en cada sentido. La pareja <code>writeUTF</code> y <code>readUTF</code> añade y lee una longitud para saber dónde termina cada mensaje del flujo TCP.</p>
+<p><strong>Límite.</strong> La demo representa el intercambio en el navegador. El archivo Java realiza la comunicación real en <code>127.0.0.1</code>. El servidor atiende una consulta por conexión, de forma secuencial, con un catálogo fijo.</p>
+<nav aria-label="Fuentes y herramientas de sockets Java"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://docs.oracle.com/javase/tutorial/networking/sockets/readingWriting.html">Tutorial público de sockets de Oracle</a><a href="https://adoptium.net/temurin/releases/">Descargar el JDK Temurin</a><button type="button" data-source="CatalogoTcp.java">Descargar CatalogoTcp.java</button></nav>
+<p>Guarda el archivo y usa Java 11 o posterior. Ejecuta la primera orden en una terminal para dejar el servidor escuchando. Lanza las consultas desde una segunda terminal abierta en la misma carpeta. Pulsa Ctrl+C en la primera al terminar.</p>
+<pre><code>java CatalogoTcp.java servidor
+
+java CatalogoTcp.java cliente CAB
+java CatalogoTcp.java cliente XYZ
+java CatalogoTcp.java cliente 12</code></pre>
+</details></div>
+<div class="tema"><h3>Desarrollo web</h3><ul class="recursos"><li><a href="apache-mysql.html">Apache y MySQL</a></li><li><a href="servidores-web.html">HTTP, registros y caché</a></li><li><a href="reservas-material.html">Aplicación de reservas</a></li><li><a href="https://www.saborlevante.es/javier-alvarez-cid.html">Sabor Levante · proyecto profesional</a></li></ul></div>
+<div class="tema"><h3>Videojuegos y gráficos</h3><details id="ajedrez"><summary>Ajedrez para dos jugadores en Java</summary>
+<p>Una práctica de vectores, clases, condiciones y eventos con una ventana Swing. El tablero guarda 64 posiciones. Para saber si una jugada es válida, el programa la ensaya en una copia y comprueba si el rey queda en jaque.</p>
+<nav aria-label="Ajedrez en Java"><a href="Ajedrez.java" download="Ajedrez.java">Descargar Ajedrez.java</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/Ajedrez.java">Leer código y pruebas</a><a href="https://dev.java/learn/">Java y JDK</a><a href="https://handbook.fide.com/chapter/e012023">Reglas de referencia de la FIDE</a></nav>
+<p>Guarda el archivo y abre una terminal en la misma carpeta. Con un JDK 11 o posterior y un entorno gráfico puedes abrir la partida. El segundo comando prueba el motor desde la terminal.</p>
+<pre><code>java Ajedrez.java
+java Ajedrez.java --probar</code></pre>
+<p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
+<p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
+<p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
+</details></div>
+</section>
+<section class="area" id="datos"><h2>Datos e inteligencia artificial</h2>
+<div class="tema"><h3>Bases de datos</h3><ul class="recursos"><li><a href="bases-datos-prestamos.html">Préstamos y transacciones en SQLite</a></li></ul><details id="sql"><summary>Fundamentos de Base de Datos · SQL</summary>
 <p>Separo los productos de sus movimientos. Una clave foránea vincula cada movimiento con su producto y una consulta con <code>LEFT JOIN</code> y <code>GROUP BY</code> reconstruye las existencias, incluso si un artículo carece de movimientos.</p>
 <label for="producto">Producto</label><select id="producto"><option value="0">Cable</option><option value="1">Adaptador</option><option value="2">Conector sin movimientos</option></select><output id="saldo" aria-live="polite"></output>
 <p>Descarga y ejecuta el SQL sobre una base temporal nueva. La consulta debe devolver 8 cables, 4 adaptadores y 0 conectores.</p>
@@ -139,7 +205,8 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Herramientas de datos"><a href="https://sqlite.org/cli.html">Consola de SQLite</a><button type="button" data-source="almacen.sql">Descargar SQL</button></nav>
 <p>Para avanzar desde el inventario, prueba el <a href="bases-datos-prestamos.html">laboratorio de préstamos con transacciones en SQLite</a>.</p>
 <p><strong>Límite.</strong> La vista web reproduce el ejemplo con datos fijos. El archivo SQL sí crea tablas, aplica restricciones y lanza la consulta en SQLite.</p>
-</details><details id="normalizacion"><summary>Diseño de bases de datos · Normalización hasta 3FN</summary>
+</details>
+<details id="normalizacion"><summary>Diseño de bases de datos · Normalización hasta 3FN</summary>
 <p>Si un proveedor aparece en cada fila del catálogo, un cambio de nombre puede quedar a medias. En esta reconstrucción separo productos, proveedores, municipios y ofertas para que cada dato se actualice donde se guarda.</p>
 <ol>
 <li><strong>1FN.</strong> Cada celda contiene un solo valor. Una fila por pareja de producto y proveedor sustituye a una lista de proveedores en una celda.</li>
@@ -154,7 +221,8 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y herramientas de normalización"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/">Normalización · libro abierto Database Design</a><a href="https://www.sqlite.org/foreignkeys.html">Manual de claves foráneas</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="normalizacion.sql">Descargar código SQL</button></nav>
 <pre><code>sqlite3 -header -column :memory: ".read normalizacion.sql"</code></pre>
 <p>La primera consulta muestra dos nombres para el proveedor 1. La segunda devuelve «Delta Técnica» en ambas ofertas. Prueba a cambiar <code>WHERE producto_id = 1 AND proveedor_id = 1</code> por <code>WHERE proveedor_id = 1</code> y repite el ejercicio.</p>
-</details><details id="almacen-datos"><summary>Sistemas de decisión · Un almacén de datos para soporte técnico</summary>
+</details></div>
+<div class="tema"><h3>Ciencia de datos e inteligencia de negocio</h3><ul class="recursos"><li><a href="privacidad-microdatos.html">Publicación de microdatos</a></li></ul><details id="almacen-datos"><summary>Sistemas de decisión · Un almacén de datos para soporte técnico</summary>
 <p>Un listado de incidencias ayuda a seguir cada caso. Para comparar semanas necesito otra vista que agrupe los casos por área. En esta reconstrucción uso un <strong>esquema en estrella</strong>. Cada fila de hechos representa una incidencia ficticia y se enlaza con dos tablas de contexto, semana y área técnica.</p>
 <form id="informe-soporte">
 <label for="semana-soporte">Semana de registro</label><select id="semana-soporte"><option value="1">Semana 1</option><option value="2">Semana 2</option></select>
@@ -165,88 +233,27 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código del almacén de datos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Manual público de esquema en estrella</a><a href="https://sqlite.org/lang_aggfunc.html">Manual de COUNT en SQLite</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="almacen-soporte.sql">Descargar SQL comentado</button></nav>
 <p>Guarda el archivo y ejecuta la consulta en una base temporal. Verás las dos semanas completas.</p>
 <pre><code>sqlite3 -header -column :memory: ".read almacen-soporte.sql"</code></pre>
-</details></section>
-<section class="area" id="seguridad"><h2>Ciberseguridad</h2><ul><li><a href="cuaderno-ciberseguridad.html">Cuaderno de ciberseguridad</a> · Prácticas y código del máster.</li>
-<li><a href="tfm-auditoria.html">Auditoría del TFM</a> y <a href="cuaderno-ciberseguridad.html#controles">registro de controles</a> · Evidencias y verificación de medidas.</li>
-<li><a href="auditoria-segmentacion.html">Segmentación</a>, <a href="fortificacion-sistemas.html">fortificación</a> y <a href="cuaderno-ciberseguridad.html#software">pruebas de autorización</a>.</li>
-<li><a href="cuaderno-ciberseguridad.html#forense">Cronología forense</a>, <a href="cuaderno-ciberseguridad.html#integridad">integridad de archivos</a> y <a href="blockchain-merkle.html">pruebas de Merkle</a>.</li>
-<li><a href="legislacion-proteccion-datos.html">Legislación y protección de datos</a>.</li></ul></section>
-<section class="area" id="computacion"><h2>Ciencias de la computación y hardware</h2><ul><li><a href="busqueda-vectores.html">Estructuras de datos</a> · Búsqueda lineal y binaria.</li>
-<li><a href="logica-proposicional.html">Lógica computacional</a> · Tablas de verdad e inferencias.</li>
-<li><a href="estructura-computadores.html">CPU y sumador</a> · Registros, instrucciones y acarreo.</li>
-<li><a href="bytes-y-texto.html">Representación de datos</a> · Unicode y UTF-8.</li>
-<li><a href="montaje.html">Compatibilidad de componentes</a> · Diagnóstico y montaje de un PC.</li></ul><details id="automata"><summary>Computabilidad y Lógica · Un autómata en C</summary>
-<p>El programa lee una cadena binaria de izquierda a derecha y mantiene solo tres estados, los restos 0, 1 y 2 al dividir entre 3. Con cada bit calcula el siguiente resto. El resultado depende del último estado, así que no hace falta guardar ni convertir la cadena completa.</p>
-<p>Traza <code>110</code> a mano. Los estados que recorre son 0, 1, 0 y 0. Después prueba <code>101</code>, que deja resto 2. La entrada admite ceros y unos y exige al menos un bit.</p>
-<pre><code>cc -std=c99 -Wall -Wextra -o automata automata.c
-./automata 110
-./automata 101</code></pre>
-<nav aria-label="Autómata en C"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><button type="button" data-source="automata.c">Descargar automata.c</button></nav>
-<p><strong>Reto.</strong> Dibuja las seis flechas del autómata y añade al programa una salida que muestre el estado después de cada bit.</p>
-</details><details id="grafos-tareas"><summary>Matemática discreta · Grafos y dependencias entre tareas</summary>
-<p>Compilar y preparar los datos son tareas independientes. Las pruebas necesitan que ambas hayan terminado y el empaquetado espera a las pruebas. Un grafo dirigido representa esas condiciones con flechas que van del requisito a la tarea que depende de él.</p>
-<ul>
-<li>Preparar datos → Ejecutar pruebas</li>
-<li>Compilar → Ejecutar pruebas</li>
-<li>Ejecutar pruebas → Empaquetar</li>
-</ul>
-<form id="orden-tareas">
-<label><input id="ciclo-tareas" type="checkbox" style="display:inline"> Añadir Empaquetar → Compilar</label>
-<button>Calcular el orden</button><output aria-live="polite"></output>
-</form>
-<p><strong>Qué mirar.</strong> Al añadir la flecha, compilar espera al paquete, el paquete espera a las pruebas y las pruebas esperan a la compilación. Preparar los datos sigue siendo posible, pero ya no existe un orden completo. Sin el ciclo, también sería válido compilar antes de preparar los datos.</p>
-<p><strong>Límite.</strong> El ejemplo comprueba qué debe ir antes de qué, sin estimar duraciones ni repartir tareas entre equipos. El listado «Pendientes» incluye tanto las tareas del ciclo como las que dependen de él.</p>
-<h3>Grafos y Educación Social</h3>
-<p>Volví a encontrarme con esta idea cuando estudié Educación Social. En una red de conocidos, cada persona es un nodo y cada relación es un enlace. Si Ana conoce a Luis y Luis conoce a Marta, Ana y Marta están a dos pasos, con Luis como intermediario. En Educación Social, esta forma de mirar las relaciones ayuda a pensar quién hace de puente entre grupos y qué apoyos podrían quedar fuera del alcance de una persona.</p>
-<p>Los <strong>seis grados de separación</strong> son la idea de que, en redes sociales grandes, muchas personas pueden estar conectadas por pocos pasos. En el estudio de Travers y Milgram de 1969, las 64 cadenas que llegaron a su destino tuvieron una media de 5,2 intermediarios, algo más de seis enlaces. Esa media corresponde a las cadenas completadas. La distancia depende de la red y algunos pares pueden quedar desconectados. <a href="https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf#page=2">Estudio original de Travers y Milgram</a>.</p>
-<nav aria-label="Fuentes y código de grafos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=340">Mathematics for Computer Science · libro abierto del MIT</a><button type="button" data-source="grafos-tareas.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
-<p>Desde la carpeta del archivo descargado, prueba el mismo motor con una cadena corta. Añade <code>['C','A']</code> a la lista de flechas para cerrar el ciclo.</p>
-<pre><code>node -e "const {ordenarTareas}=require('./grafos-tareas.js'); console.log(ordenarTareas(['A','B','C'],[['A','B'],['B','C']]))"</code></pre>
-</details><details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
-<p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
-<form id="reloj-registro">
-<label for="entrada-registro">Entrada binaria de cuatro bits</label>
-<input id="entrada-registro" value="1010" pattern="[01]{4}" maxlength="4" inputmode="numeric" required aria-describedby="ayuda-registro">
-<p id="ayuda-registro">Escribe cuatro ceros o unos. Solo se toma la entrada al pulsar «Aplicar flanco» con la carga activada.</p>
-<label><input id="carga-registro" type="checkbox" style="display:inline" checked> Activar la carga</label>
-<button>Aplicar flanco</button> <button type="button" id="reiniciar-registro">Reiniciar simulación</button>
-<output id="estado-registro" aria-live="polite"></output>
-</form>
-<p><strong>Qué mirar.</strong> Carga <code>1010</code>. Después escribe <code>0111</code> y desactiva la carga antes del siguiente flanco. La salida sigue en <code>1010</code>. Al activar la carga y aplicar otro flanco, pasa a <code>0111</code>.</p>
-<p><strong>Cómo funciona.</strong> Los cuatro bits comparten la señal de carga y el reloj. Cada bit elige entre el dato de entrada y el valor que ya tenía. Esta es la diferencia con el sumador del cuaderno, cuya salida depende de las entradas actuales.</p>
-<p><strong>Límite.</strong> El navegador representa los cambios de estado. El ejemplo omite retardos de las puertas y condiciones eléctricas. El reinicio solo devuelve la simulación a su estado inicial.</p>
-<nav aria-label="Fuentes y código del registro"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://www.nand2tetris.org/project03">Nand2Tetris · Proyecto de memoria</a><a href="https://www.nand2tetris.org/software">Software de simulación de circuitos</a><button type="button" data-source="registro-digital.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
-<p>Para reproducir el ejemplo con el mismo código en una terminal, guarda el archivo en la carpeta actual y ejecuta:</p>
-<pre><code>node -e "const {aplicarFlanco}=require('./registro-digital.js'); console.log(aplicarFlanco('1010','0111',false))"</code></pre>
-</details><details id="circuito-rc"><summary>Fundamentos físicos de la informática · Circuitos RC</summary>
-<p>Un condensador no cambia de tensión de golpe cuando se carga a través de una resistencia. En esta reconstrucción calculo cuánto tarda en reaccionar un circuito RC sencillo. Así se entiende por qué una señal puede tardar en alcanzar el nivel que espera la etapa siguiente.</p>
-<form id="simulador-rc">
-<label for="resistencia-rc">Resistencia (kΩ)</label><input id="resistencia-rc" type="number" min="1" max="1000" value="10" required>
-<label for="capacidad-rc">Capacidad (µF)</label><input id="capacidad-rc" type="number" min="1" max="1000" value="10" required>
-<label for="tiempo-rc">Tiempo transcurrido (ms)</label><input id="tiempo-rc" type="number" min="0" max="10000000" value="100" required>
-<label for="modo-rc">Comportamiento</label><select id="modo-rc"><option value="carga">Carga desde 0 V hacia 5 V</option><option value="descarga">Descarga desde 5 V hacia 0 V</option></select>
-<button>Calcular tensión</button><output aria-live="polite"></output>
-</form>
-<p><strong>Qué mirar.</strong> Con 10 kΩ y 10 µF, la constante de tiempo es 100 ms. A los 100 ms el condensador llega a unos 3,16 V al cargar y conserva unos 1,84 V al descargar. Duplica la resistencia y deja el mismo tiempo para ver cómo se ralentizan ambos cambios.</p>
-<p><strong>Cómo se calcula.</strong> La constante de tiempo es <code>τ = R × C</code>. En kΩ y µF, el producto se obtiene en milisegundos. Pasada una constante de tiempo, la carga ha recorrido el 63,2 % del cambio y la descarga conserva el 36,8 % de la tensión inicial.</p>
-<p><strong>Límite.</strong> Es un modelo ideal de una resistencia y un condensador, sin tolerancias, fugas ni carga conectada a la salida. El resultado depende del tiempo que introduzcas.</p>
-<nav aria-label="Fuentes y código del circuito RC"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">Manual abierto de OpenStax · Circuitos RC</a><a href="https://falstad.com/circuit/">Simulador de circuitos Falstad</a><button type="button" data-source="circuito-rc.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
-<p>Guarda el archivo y ejecuta el cálculo en una terminal. El resultado incluye la constante de tiempo en milisegundos y la tensión en voltios.</p>
-<pre><code>node -e "const {calcularRC}=require('./circuito-rc.js'); console.log(calcularRC(10,10,100,'carga'))"</code></pre>
-</details><details id="tabla-hash"><summary>Estructuras de datos · Tabla hash y colisiones</summary>
-<p>Para consultar un catálogo por código, una tabla hash calcula primero qué casilla mirar. Si dos códigos llegan a la misma casilla, hay una <strong>colisión</strong>. En esta reconstrucción cada casilla guarda una lista y la búsqueda compara los códigos de esa lista hasta encontrar el exacto.</p>
-<form id="simulador-hash">
-<label for="codigo-hash">Código de tres letras</label><input id="codigo-hash" value="ADA" pattern="[A-Za-z]{3}" maxlength="3" required aria-describedby="ayuda-hash">
-<p id="ayuda-hash">Códigos del catálogo: CAB, ADA, CON, SSD y RAM.</p>
-<label for="capacidad-hash">Número de casillas</label><select id="capacidad-hash"><option>3</option><option selected>5</option><option>7</option></select>
-<button>Buscar en el catálogo</button><output aria-live="polite"></output>
-</form>
-<p><strong>Qué mirar.</strong> Con cinco casillas, CAB y ADA dan la misma suma, 198, y el mismo resto, 3. Busca <code>ADA</code> y luego <code>ABC</code>. El segundo acaba en la misma casilla, pero no existe. Prueba <code>RAM</code> con cinco y siete casillas para ver cómo cambia el número de comparaciones.</p>
-<p><strong>Límite.</strong> La suma de letras es una función sencilla que provoca colisiones entre anagramas. El contador mide comparaciones de claves tras construir la tabla. El ejemplo usa cinco registros fijos y reconstruye la tabla al cambiar su tamaño.</p>
-<nav aria-label="Fuentes y código de tablas hash"><a href="busqueda-vectores.html">Práctica de búsqueda en vectores</a><a href="https://opendatastructures.org/ods-java/5_1_ChainedHashTable_Hashin.html">Open Data Structures · Encadenamiento</a><button type="button" data-source="tabla-hash.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
-<p>Desde la carpeta del archivo descargado puedes ver el resultado y la distribución de las claves por casilla en la terminal.</p>
-<pre><code>node -e "const {buscarEnTabla}=require('./tabla-hash.js'); console.log(buscarEnTabla('RAM',5))"</code></pre>
-</details></section>
+</details></div>
+</section>
+<section class="area" id="redes-seguridad"><h2>Redes y seguridad</h2>
+<div class="tema"><h3>Redes de computadores</h3><ul class="recursos"><li><a href="encaminamiento-ipv4.html">Encaminamiento IPv4</a></li><li><a href="vlsm.html">Planificador VLSM</a></li></ul><details id="redes"><summary>Redes de Computadores · ARP, IPv4, TCP y UDP</summary>
+<p>Un equipo decide con su máscara si el destino es local. Fuera de su subred envía la trama a la puerta de enlace. ARP resuelve la dirección MAC del siguiente salto en la LAN. TCP ofrece un flujo ordenado y fiable, mientras UDP transporta datagramas sin garantizar su entrega ni su orden. DNS traduce nombres antes de este ejemplo con direcciones.</p>
+<label for="destino">Destino IPv4</label><select id="destino"><option value="local">192.168.10.20 · misma red</option><option value="remoto">192.168.11.20 · otra red</option></select><label for="protocolo">Transporte</label><select id="protocolo"><option>TCP</option><option>UDP</option></select><output id="ruta" aria-live="polite"></output>
+<p>El origen es 192.168.10.10/24 y su puerta de enlace 192.168.10.1. Cambia el destino y observa a qué IP corresponde resolver la MAC. El ejercicio dibuja decisiones y no envía paquetes.</p>
+<p>Continúa con el <a href="encaminamiento-ipv4.html">laboratorio de encaminamiento IPv4</a> para ver cómo la puerta de enlace elige el siguiente salto.</p>
+<nav aria-label="Estándares de redes"><a href="https://www.rfc-editor.org/rfc/rfc826">ARP</a><a href="https://www.rfc-editor.org/info/rfc791/">IPv4</a><a href="https://www.rfc-editor.org/info/rfc9293/">TCP</a><a href="https://www.rfc-editor.org/info/rfc768">UDP</a><a href="https://www.rfc-editor.org/info/rfc1034">DNS</a></nav>
+</details></div>
+<div class="tema"><h3>Nube y sistemas distribuidos</h3><ul class="recursos"><li><a href="cuaderno-ciberseguridad.html#cloud">Controles de seguridad en la nube</a></li></ul><details id="condor"><summary>Computación distribuida · Condor</summary>
+<p>De aquella etapa recuerdo haber visto una red Condor en el contexto de una colaboración con un profesor de la UMH en Elche. Aquí reconstruyo la idea de poner trabajos en cola y repartirlos entre equipos libres. El número de nodos y los tiempos son ficticios.</p>
+<form id="cola"><label for="nodos">Nodos disponibles</label><input id="nodos" type="number" value="2" min="1" max="4" required><button>Simular cola</button><output aria-live="polite"></output></form>
+<p>Los cuatro trabajos de 4, 2, 5 y 3 minutos empiezan por orden de llegada en el primer nodo que queda libre. Con dos nodos acaban en 7 minutos. La simulación omite transferencias, fallos y prioridades.</p>
+<p>Para probar el envío real en un entorno HTCondor propio ya configurado, descarga los dos archivos, guárdalos juntos y ejecuta <code>chmod +x tarea.sh</code>, <code>condor_submit lote.sub</code> y <code>condor_q</code>. Cada trabajo escribe un resultado distinto en esa carpeta.</p>
+<nav aria-label="Herramientas de cómputo"><a href="https://htcondor.org/">HTCondor</a><a href="https://htcondor.readthedocs.io/en/26.x/users-manual/running-a-job-steps.html">Guía de envío</a><button type="button" data-source="tarea.sh">Descargar tarea</button><button type="button" data-source="lote.sub">Descargar lote Condor</button></nav>
+</details></div>
+<div class="tema"><h3 id="seguridad">Ciberseguridad</h3><ul class="recursos"><li><a href="cuaderno-ciberseguridad.html">Cuaderno del máster</a></li><li><a href="tfm-auditoria.html">TFM de auditoría</a></li><li><a href="cuaderno-ciberseguridad.html#controles">Registro de controles</a></li><li><a href="auditoria-segmentacion.html">Auditoría de segmentación</a></li><li><a href="fortificacion-sistemas.html">Fortificación de sistemas</a></li><li><a href="cuaderno-ciberseguridad.html#software">Seguridad del software</a></li><li><a href="cuaderno-ciberseguridad.html#forense">Análisis forense</a></li><li><a href="legislacion-proteccion-datos.html">Legislación y protección de datos</a></li></ul></div>
+<div class="tema"><h3>DevOps, SRE y administración de sistemas</h3><ul class="recursos"><li><a href="cuaderno-ciberseguridad.html#sqlite">Restauración de SQLite y CI</a></li><li><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Código de restauración en GitLab</a></li></ul></div>
+<div class="tema"><h3>Web3 y blockchain</h3><ul class="recursos"><li><a href="blockchain-merkle.html">Pruebas de inclusión con Merkle</a></li><li><a href="cuaderno-ciberseguridad.html#blockchain">Prácticas de blockchain</a></li></ul></div>
+</section>
 <footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
 <script type="text/plain" id="automata.c">
