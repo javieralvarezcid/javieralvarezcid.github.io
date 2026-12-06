@@ -233,6 +233,19 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código del circuito RC"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">Manual abierto de OpenStax · Circuitos RC</a><a href="https://falstad.com/circuit/">Simulador de circuitos Falstad</a><button type="button" data-source="circuito-rc.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>Guarda el archivo y ejecuta el cálculo en una terminal. El resultado incluye la constante de tiempo en milisegundos y la tensión en voltios.</p>
 <pre><code>node -e "const {calcularRC}=require('./circuito-rc.js'); console.log(calcularRC(10,10,100,'carga'))"</code></pre>
+</details><details id="tabla-hash"><summary>Estructuras de datos · Tabla hash y colisiones</summary>
+<p>Para consultar un catálogo por código, una tabla hash calcula primero qué casilla mirar. Si dos códigos llegan a la misma casilla, hay una <strong>colisión</strong>. En esta reconstrucción cada casilla guarda una lista y la búsqueda compara los códigos de esa lista hasta encontrar el exacto.</p>
+<form id="simulador-hash">
+<label for="codigo-hash">Código de tres letras</label><input id="codigo-hash" value="ADA" pattern="[A-Za-z]{3}" maxlength="3" required aria-describedby="ayuda-hash">
+<p id="ayuda-hash">Códigos del catálogo: CAB, ADA, CON, SSD y RAM.</p>
+<label for="capacidad-hash">Número de casillas</label><select id="capacidad-hash"><option>3</option><option selected>5</option><option>7</option></select>
+<button>Buscar en el catálogo</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Con cinco casillas, CAB y ADA dan la misma suma, 198, y el mismo resto, 3. Busca <code>ADA</code> y luego <code>ABC</code>. El segundo acaba en la misma casilla, pero no existe. Prueba <code>RAM</code> con cinco y siete casillas para ver cómo cambia el número de comparaciones.</p>
+<p><strong>Límite.</strong> La suma de letras es una función sencilla que provoca colisiones entre anagramas. El contador mide comparaciones de claves tras construir la tabla. El ejemplo usa cinco registros fijos y reconstruye la tabla al cambiar su tamaño.</p>
+<nav aria-label="Fuentes y código de tablas hash"><a href="busqueda-vectores.html">Práctica de búsqueda en vectores</a><a href="https://opendatastructures.org/ods-java/5_1_ChainedHashTable_Hashin.html">Open Data Structures · Encadenamiento</a><button type="button" data-source="tabla-hash.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Desde la carpeta del archivo descargado puedes ver el resultado y la distribución de las claves por casilla en la terminal.</p>
+<pre><code>node -e "const {buscarEnTabla}=require('./tabla-hash.js'); console.log(buscarEnTabla('RAM',5))"</code></pre>
 </details></section>
 <footer><p><a href="manuales-y-herramientas.html">Manuales, libros y software</a> · <a href="informatica-gestion-umh.html" download>Descargar página y ejercicios integrados</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/informatica-gestion-umh.html">Código en GitHub</a></p></footer>
 </main>
@@ -570,6 +583,38 @@ function calcularRC(resistenciaKOhm, capacidadMicroF, tiempoMs, modo) {
 
 if (typeof module !== 'undefined') module.exports = {calcularRC};
 </script>
+<script id="tabla-hash.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+const codigosHash = ['CAB', 'ADA', 'CON', 'SSD', 'RAM'];
+
+function sumaLetras(codigo) {
+    return Array.from(codigo).reduce((suma, letra) => suma + letra.charCodeAt(0), 0);
+}
+
+function buscarEnTabla(entrada, capacidad) {
+    if (typeof entrada !== 'string' || entrada.length !== 3 || !/^[a-z]{3}$/i.test(entrada) ||
+        ![3, 5, 7].includes(capacidad)) {
+        throw new RangeError('Indica tres letras A-Z y 3, 5 o 7 casillas.');
+    }
+    const codigo = entrada.toUpperCase();
+    const casillas = Array.from({length: capacidad}, () => []);
+    // Cada casilla tiene su propia lista y puede recibir varios códigos.
+    for (const clave of codigosHash) casillas[sumaLetras(clave) % capacidad].push(clave);
+    const suma = sumaLetras(codigo);
+    const indice = suma % capacidad;
+    const posicion = casillas[indice].indexOf(codigo);
+    const encontrado = posicion !== -1;
+    return {
+        codigo, suma, indice, casillas, encontrado,
+        comparacionesHash: encontrado ? posicion + 1 : casillas[indice].length,
+        comparacionesLineal: encontrado ? codigosHash.indexOf(codigo) + 1 : codigosHash.length
+    };
+}
+
+if (typeof module !== 'undefined') module.exports = {buscarEnTabla};
+</script>
 <script id="registro-digital.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -800,6 +845,15 @@ conectar('simulador-enlaces', () => {
     const duro = paso === 0 ? 'aún no creado' : 'primera versión';
     const simbolico = paso === 0 ? 'aún no creado' : paso === 2 ? 'enlace roto' : original;
     return 'original.txt → ' + original + '\nduro.txt → ' + duro + '\nsimbolico.txt → ' + simbolico;
+});
+
+conectar('simulador-hash', () => {
+    const {codigo, suma, indice, casillas, encontrado, comparacionesHash, comparacionesLineal} =
+        buscarEnTabla(byId('codigo-hash').value, Number(byId('capacidad-hash').value));
+    const lista = casillas[indice].join(', ') || 'vacía';
+    return codigo + ' · ' + suma + ' módulo ' + casillas.length + ' = ' + indice + '\n' +
+        'Casilla ' + indice + ': ' + lista + '\n' + (encontrado ? 'Encontrado.' : 'No encontrado.') +
+        ' Comparaciones: tabla hash ' + comparacionesHash + ', búsqueda lineal ' + comparacionesLineal + '.';
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
