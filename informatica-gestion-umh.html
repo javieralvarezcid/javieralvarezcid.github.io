@@ -105,6 +105,17 @@ java Ajedrez.java --probar</code></pre>
 <nav aria-label="Fuentes y herramientas de normalización"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/">Normalización · libro abierto Database Design</a><a href="https://www.sqlite.org/foreignkeys.html">Manual de claves foráneas</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="normalizacion.sql">Descargar código SQL</button></nav>
 <pre><code>sqlite3 -header -column :memory: ".read normalizacion.sql"</code></pre>
 <p>La primera consulta muestra dos nombres para el proveedor 1. La segunda devuelve «Delta Técnica» en ambas ofertas. Prueba a cambiar <code>WHERE producto_id = 1 AND proveedor_id = 1</code> por <code>WHERE proveedor_id = 1</code> y repite el ejercicio.</p>
+</details><details id="almacen-datos"><summary>Sistemas de decisión · Un almacén de datos para soporte técnico</summary>
+<p>Un listado de incidencias ayuda a seguir cada caso. Para comparar semanas necesito otra vista que agrupe los casos por área. En esta reconstrucción uso un <strong>esquema en estrella</strong>. Cada fila de hechos representa una incidencia ficticia y se enlaza con dos tablas de contexto, semana y área técnica.</p>
+<form id="informe-soporte">
+<label for="semana-soporte">Semana de registro</label><select id="semana-soporte"><option value="1">Semana 1</option><option value="2">Semana 2</option></select>
+<button>Ver incidencias por área</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> En la semana 1 hay dos incidencias de Red, una de Sistemas y ninguna de Almacenamiento. El informe muestra ese cero porque empieza por el catálogo completo de áreas y usa <code>LEFT JOIN</code> y <code>COUNT(incidencia.id)</code>. Así, el área sin coincidencias sigue apareciendo y su fila vacía no se cuenta como una incidencia.</p>
+<p><strong>Límite.</strong> La demo agrupa cinco casos ficticios. El SQL reproduce el cálculo y conserva los ceros. El número de incidencias solo cuenta casos registrados. Para valorar la carga real de soporte también harían falta datos como duración o gravedad.</p>
+<nav aria-label="Fuentes y código del almacén de datos"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Manual público de esquema en estrella</a><a href="https://sqlite.org/lang_aggfunc.html">Manual de COUNT en SQLite</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="almacen-soporte.sql">Descargar SQL comentado</button></nav>
+<p>Guarda el archivo y ejecuta la consulta en una base temporal. Verás las dos semanas completas.</p>
+<pre><code>sqlite3 -header -column :memory: ".read almacen-soporte.sql"</code></pre>
 </details></section>
 <section class="area" id="seguridad"><h2>Ciberseguridad</h2><ul><li><a href="cuaderno-ciberseguridad.html">Cuaderno de ciberseguridad</a> · Prácticas y código del máster.</li>
 <li><a href="tfm-auditoria.html">Auditoría del TFM</a> y <a href="cuaderno-ciberseguridad.html#controles">registro de controles</a> · Evidencias y verificación de medidas.</li>
@@ -308,6 +319,34 @@ SELECT producto, proveedor, precio_centimos FROM catalogo_plano ORDER BY product
 -- El catálogo normalizado lee las dos ofertas desde la misma fila de proveedor.
 UPDATE proveedor SET nombre = 'Delta Técnica' WHERE id = 1;
 SELECT producto, proveedor, precio_centimos FROM catalogo_normalizado ORDER BY producto_id;
+</script>
+<script type="text/plain" id="almacen-soporte.sql">
+-- SPDX-License-Identifier: Apache-2.0
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE semana (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);
+CREATE TABLE area (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);
+
+-- Cada fila representa exactamente una incidencia.
+CREATE TABLE incidencia (
+    id INTEGER PRIMARY KEY,
+    semana_id INTEGER NOT NULL REFERENCES semana(id),
+    area_id INTEGER NOT NULL REFERENCES area(id)
+);
+INSERT INTO semana VALUES (1, 'Semana 1'), (2, 'Semana 2');
+INSERT INTO area VALUES (1, 'Red'), (2, 'Sistemas'), (3, 'Almacenamiento');
+INSERT INTO incidencia VALUES (1, 1, 1), (2, 1, 1), (3, 1, 2), (4, 2, 2), (5, 2, 3);
+
+CREATE VIEW informe_soporte AS
+SELECT s.id AS semana_id, a.id AS area_id, s.nombre AS semana, a.nombre AS area,
+       COUNT(i.id) AS incidencias
+FROM semana AS s
+-- Primero reúno todas las parejas posibles. Así también salen las que no tienen casos.
+CROSS JOIN area AS a
+LEFT JOIN incidencia AS i ON i.semana_id = s.id AND i.area_id = a.id
+GROUP BY s.id, a.id, s.nombre, a.nombre;
+
+SELECT semana, area, incidencias FROM informe_soporte ORDER BY semana_id, area_id;
 </script>
 <script type="text/plain" id="almacen.sql">
 -- SPDX-License-Identifier: Apache-2.0
@@ -531,6 +570,17 @@ conectar('simulador-rc', () => {
     );
     return 'Constante de tiempo: ' + tauMs.toLocaleString('es-ES') + ' ms.\nTensión: ' +
         rcDecimal.format(tensionV) + ' V.';
+});
+
+const casosSoporte = [[1, 'Red'], [1, 'Red'], [1, 'Sistemas'], [2, 'Sistemas'], [2, 'Almacenamiento']];
+conectar('informe-soporte', () => {
+    const semana = Number(byId('semana-soporte').value);
+    const totales = new Map([['Red', 0], ['Sistemas', 0], ['Almacenamiento', 0]]);
+    // Arranco en cero para listar también las áreas sin incidencias.
+    for (const [periodo, area] of casosSoporte) {
+        if (periodo === semana) totales.set(area, totales.get(area) + 1);
+    }
+    return Array.from(totales, ([area, total]) => area + ': ' + total).join('\n');
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
