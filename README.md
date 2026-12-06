@@ -1,8 +1,12 @@
 # Cuaderno de informática de Javier Álvarez Cid
 
-[Portada](https://javieralvarezcid.github.io/) · [Prácticas por áreas](https://javieralvarezcid.github.io/informatica-gestion-umh.html) · [Manuales y herramientas](https://javieralvarezcid.github.io/manuales-y-herramientas.html)
+[Mapa de informática](https://javieralvarezcid.github.io/#aprendizaje) · [Prácticas por áreas](https://javieralvarezcid.github.io/informatica-gestion-umh.html) · [Manuales y herramientas](https://javieralvarezcid.github.io/manuales-y-herramientas.html)
 
-Prácticas reconstruidas, documentación y código de consulta. La navegación reúne desarrollo de software, sistemas y redes, datos, ciberseguridad y fundamentos de computación y hardware.
+Prácticas reconstruidas, documentación y código de consulta. El mapa de la portada reúne teoría y cómputo, hardware y sistemas, software y aplicaciones, datos e inteligencia artificial, y redes y seguridad.
+
+## Añadir una práctica al mapa
+
+Ubica la ficha en la rama y el tema correspondientes de `index.html`. Enlaza la ficha o su ancla y añade las referencias y descargas en la propia práctica. Si es una demostración integrada, colócala también en el área correspondiente de `informatica-gestion-umh.html`. Conserva los enlaces existentes al mover una ficha.
 
 ## Publicación
 
