@@ -114,6 +114,20 @@ java CatalogoTcp.java cliente 12</code></pre>
 <nav aria-label="Fuentes y código de paginación"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">OSTEP · Introducción a la paginación</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">OSTEP · Páginas fuera de RAM</a><button type="button" data-source="paginacion.js">Descargar motor JavaScript</button><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
 <p>Ejecuta el mismo motor desde la carpeta donde guardes el archivo. Cambia <code>'A'</code> por <code>'B'</code> para comparar las dos tablas.</p>
 <pre><code>node -e "const {traducir}=require('./paginacion.js'); console.log(traducir('A',22))"</code></pre>
+</details><details id="enlaces-archivos"><summary>Sistemas Operativos · Archivos, inodos y enlaces</summary>
+<p>Un directorio asocia nombres con archivos. Un <strong>inodo</strong> identifica un archivo dentro de su sistema de archivos y guarda sus metadatos. Un enlace duro añade otro nombre para el mismo inodo. Un enlace simbólico guarda una ruta que se resuelve al abrirlo.</p>
+<form id="simulador-enlaces">
+<label for="paso-enlaces">Paso del ejemplo</label><select id="paso-enlaces">
+<option value="0">Crear original.txt</option><option value="1">Crear los dos enlaces</option>
+<option value="2">Borrar el nombre original.txt</option><option value="3">Crear otro original.txt con contenido nuevo</option>
+</select>
+<button>Ver qué se puede leer</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Tras borrar <code>original.txt</code>, el enlace duro sigue leyendo «primera versión». El simbólico queda roto porque la ruta ya no existe. Al crear un archivo nuevo con el mismo nombre, el simbólico lee «segunda versión» y el duro sigue leyendo la primera.</p>
+<p><strong>Límite.</strong> La demo representa los cuatro pasos con archivos ficticios. El script los ejecuta en una carpeta temporal propia. El ejemplo usa archivos del mismo sistema de archivos y omite permisos y procesos con archivos abiertos.</p>
+<nav aria-label="Fuentes y código de enlaces"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf">OSTEP · Archivos y directorios</a><a href="https://man7.org/linux/man-pages/man1/ln.1.html">Manual de ln</a><a href="https://learn.microsoft.com/es-es/windows/wsl/install">WSL para Windows</a><button type="button" data-source="enlaces.sh">Descargar script comentado</button></nav>
+<p>Guarda el script y ejecútalo en la terminal de Linux o macOS. El primer número de cada línea de <code>ls -li</code> es el inodo.</p>
+<pre><code>sh enlaces.sh</code></pre>
 </details></section>
 <section class="area" id="datos"><h2>Datos e inteligencia artificial</h2><p>Prácticas de bases de datos y tratamiento de información.</p><ul><li><a href="bases-datos-prestamos.html">Préstamos en SQLite</a> · Claves, restricciones y transacciones.</li>
 <li><a href="reservas-material.html">Reservas de material</a> · Existencias y operaciones simultáneas.</li>
@@ -476,6 +490,44 @@ FROM producto p LEFT JOIN movimiento m ON p.id = m.producto_id
 GROUP BY p.id, p.nombre
 ORDER BY p.id;
 </script>
+<script type="text/plain" id="enlaces.sh">
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+
+carpeta=$(mktemp -d)
+original="$carpeta/original.txt"
+duro="$carpeta/duro.txt"
+simbolico="$carpeta/simbolico.txt"
+# Limpio solo los tres nombres creados por la práctica.
+trap 'rm -f "$original" "$duro" "$simbolico"; rmdir "$carpeta"' EXIT
+
+printf 'primera versión\n' > "$original"
+printf '\n1. Archivo inicial\n'
+ls -li "$original"
+
+# El duro comparte inodo. El simbólico se resuelve por nombre dentro de la carpeta.
+ln "$original" "$duro"
+ln -s original.txt "$simbolico"
+printf '\n2. Dos nombres para el mismo inodo y un enlace por ruta\n'
+ls -li "$original" "$duro" "$simbolico"
+
+rm "$original"
+printf '\n3. Tras retirar el nombre original.txt\n'
+printf 'Duro: '
+cat "$duro"
+if [ -L "$simbolico" ] && [ ! -e "$simbolico" ]; then
+    printf 'Simbólico: enlace roto\n'
+fi
+
+printf 'segunda versión\n' > "$original"
+printf '\n4. Tras crear un nuevo original.txt\n'
+ls -li "$original" "$duro" "$simbolico"
+printf 'Duro: '
+cat "$duro"
+printf 'Simbólico: '
+cat "$simbolico"
+</script>
 <script type="text/plain" id="tarea.sh">
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
@@ -740,6 +792,14 @@ conectar('traductor-memoria', () => {
     if (resultado.estado === 'ausente') return origen + '\nFallo de página: existe, pero no está en RAM.';
     if (resultado.estado === 'invalida') return origen + '\nAcceso inválido: la página está sin asignar.';
     return origen + '\nMarco ' + resultado.marco + ' · Dirección física ' + resultado.fisica + '.';
+});
+
+conectar('simulador-enlaces', () => {
+    const paso = Number(byId('paso-enlaces').value);
+    const original = ['primera versión', 'primera versión', 'nombre ausente', 'segunda versión'][paso];
+    const duro = paso === 0 ? 'aún no creado' : 'primera versión';
+    const simbolico = paso === 0 ? 'aún no creado' : paso === 2 ? 'enlace roto' : original;
+    return 'original.txt → ' + original + '\nduro.txt → ' + duro + '\nsimbolico.txt → ' + simbolico;
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
