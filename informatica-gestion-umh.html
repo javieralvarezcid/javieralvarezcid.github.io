@@ -48,6 +48,21 @@ java Ajedrez.java --probar</code></pre>
 <p>Haz clic en una pieza y en su destino. Las mayúsculas son blancas y las minúsculas son negras. En el tablero, <code>K</code> es rey, <code>Q</code> dama, <code>R</code> torre, <code>B</code> alfil, <code>N</code> caballo y <code>P</code> peón.</p>
 <p>Incluye enroque, captura al paso, promoción, jaque mate y ahogado. Es para dos personas en el mismo ordenador. Las tablas por repetición, por número de jugadas o por posición muerta quedan fuera de esta versión.</p>
 <p><strong>Reto.</strong> Desde el tablero inicial juega f2–f3, e7–e5, g2–g4 y d8–h4. Comprueba el mate y explica por qué la dama puede llegar a h4.</p>
+</details><details id="cliente-servidor"><summary>Programación cliente-servidor · Un catálogo por TCP en Java</summary>
+<p>En esta reconstrucción separo la consulta del catálogo del programa que guarda los datos. El cliente envía un código y el servidor devuelve las existencias, un aviso si el código no existe o un error si el formato no es válido.</p>
+<form id="consulta-tcp">
+<label for="codigo-tcp">Código de material</label><input id="codigo-tcp" value="CAB" maxlength="24" autocomplete="off">
+<button>Simular consulta</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Prueba <code>CAB</code>, <code>XYZ</code> y <code>12</code>. En la versión Java, los sockets transportan un mensaje en cada sentido. La pareja <code>writeUTF</code> y <code>readUTF</code> añade y lee una longitud para saber dónde termina cada mensaje del flujo TCP.</p>
+<p><strong>Límite.</strong> La demo representa el intercambio en el navegador. El archivo Java realiza la comunicación real en <code>127.0.0.1</code>. El servidor atiende una consulta por conexión, de forma secuencial, con un catálogo fijo.</p>
+<nav aria-label="Fuentes y herramientas de sockets Java"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://docs.oracle.com/javase/tutorial/networking/sockets/readingWriting.html">Tutorial público de sockets de Oracle</a><a href="https://adoptium.net/temurin/releases/">Descargar el JDK Temurin</a><button type="button" data-source="CatalogoTcp.java">Descargar CatalogoTcp.java</button></nav>
+<p>Guarda el archivo y usa Java 11 o posterior. Ejecuta la primera orden en una terminal para dejar el servidor escuchando. Lanza las consultas desde una segunda terminal abierta en la misma carpeta. Pulsa Ctrl+C en la primera al terminar.</p>
+<pre><code>java CatalogoTcp.java servidor
+
+java CatalogoTcp.java cliente CAB
+java CatalogoTcp.java cliente XYZ
+java CatalogoTcp.java cliente 12</code></pre>
 </details></section>
 <section class="area" id="sistemas"><h2>Sistemas, redes y cloud</h2><ul><li><a href="servidores-web.html">Registros HTTP y caché</a> · Lectura de accesos y validación con ETag.</li>
 <li><a href="apache-mysql.html">Apache y MySQL</a> · Sitios virtuales y consulta de un catálogo.</li>
@@ -235,6 +250,82 @@ int main(void) {
     }
     printf("Valor: %d,%02d euros\n", total / 100, total % 100);
     return 0;
+}
+</script>
+<script type="text/plain" id="CatalogoTcp.java">
+// SPDX-License-Identifier: Apache-2.0
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Locale;
+
+public class CatalogoTcp {
+    private static final String LOCAL = "127.0.0.1";
+    private static final int PUERTO = 8765;
+    private static final int ESPERA_MS = 3000;
+
+    static String responder(String codigo) {
+        String clave = codigo.trim().toUpperCase(Locale.ROOT);
+        if (!clave.matches("[A-Z]{3}")) return "ERROR Formato: tres letras A-Z";
+        switch (clave) {
+            case "CAB": return "OK 8 cables";
+            case "ADA": return "OK 4 adaptadores";
+            case "CON": return "OK 0 conectores";
+            default: return "NO_ENCONTRADO " + clave;
+        }
+    }
+
+    private static void servir() throws IOException {
+        try (ServerSocket servidor = new ServerSocket()) {
+            servidor.bind(new InetSocketAddress(LOCAL, PUERTO));
+            System.out.println("Escuchando en " + LOCAL + ":" + PUERTO);
+            while (true) {
+                Socket cliente = servidor.accept();
+                try (Socket conexion = cliente) {
+                    conexion.setSoTimeout(ESPERA_MS);
+                    DataInputStream entrada = new DataInputStream(conexion.getInputStream());
+                    DataOutputStream salida = new DataOutputStream(conexion.getOutputStream());
+                    // readUTF lee justo un mensaje. Se cierra la conexión tras responder.
+                    salida.writeUTF(responder(entrada.readUTF()));
+                    salida.flush();
+                } catch (IOException error) {
+                    System.err.println("Consulta interrumpida: " + error.getMessage());
+                }
+            }
+        }
+    }
+
+    private static String consultar(String codigo) throws IOException {
+        try (Socket conexion = new Socket()) {
+            conexion.connect(new InetSocketAddress(LOCAL, PUERTO), ESPERA_MS);
+            conexion.setSoTimeout(ESPERA_MS);
+            DataOutputStream salida = new DataOutputStream(conexion.getOutputStream());
+            DataInputStream entrada = new DataInputStream(conexion.getInputStream());
+            // writeUTF envía primero el tamaño y después el texto.
+            salida.writeUTF(codigo);
+            salida.flush();
+            return entrada.readUTF();
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            if (args.length == 1 && args[0].equals("servidor")) {
+                servir();
+            } else if (args.length == 2 && args[0].equals("cliente")) {
+                System.out.println(consultar(args[1]));
+            } else {
+                System.err.println("Uso: java CatalogoTcp.java servidor | java CatalogoTcp.java cliente CAB");
+                System.exit(2);
+            }
+        } catch (IOException error) {
+            System.err.println("No se pudo completar la conexión: " + error.getMessage());
+            System.exit(1);
+        }
+    }
 }
 </script>
 <script type="text/plain" id="Inventario.java">
@@ -581,6 +672,17 @@ conectar('informe-soporte', () => {
         if (periodo === semana) totales.set(area, totales.get(area) + 1);
     }
     return Array.from(totales, ([area, total]) => area + ': ' + total).join('\n');
+});
+
+const materialTcp = new Map([['CAB', '8 cables'], ['ADA', '4 adaptadores'], ['CON', '0 conectores']]);
+conectar('consulta-tcp', () => {
+    const entrada = byId('codigo-tcp').value;
+    const codigo = entrada.trim().toUpperCase();
+    let respuesta = 'ERROR Formato: tres letras A-Z';
+    if (/^[A-Z]{3}$/.test(codigo)) {
+        respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
+    }
+    return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
