@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraste de texto · Jardín digital</title>
+<meta name="description" content="Comprueba el contraste de dos colores y compara el resultado con los umbrales de texto de WCAG 2.2.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3e9;color:#172e28;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,44rem);margin:2rem auto 4rem}
+h1,h2{line-height:1.15;font-family:Georgia,serif}
+h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+a{color:#165645;text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+form{padding:1rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.5rem}
+label,input{display:block}
+input,button{font:inherit;padding:.35rem .55rem;border:1px solid #607c71;border-radius:.3rem}
+input{width:9rem;max-width:100%;margin-bottom:.75rem}
+button{color:white;background:#165645;cursor:pointer}
+output{display:block;margin-top:.7rem;white-space:pre-line;font-weight:650}
+:focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+#muestra{padding:.75rem 1rem;border:1px solid #607c71;border-radius:.4rem}
+pre{overflow:auto;background:#eceee4;padding:.75rem}
+</style>
+</head>
+<body><main>
+<nav aria-label="Navegación del jardín"><a href="index.html#software">Volver a Software y aplicaciones</a><a href="informatica-gestion-umh.html#desarrollo">Índice de prácticas</a></nav>
+<h1>Accesibilidad web · Contraste de texto</h1>
+<p>Una combinación puede gustarme y seguir siendo difícil de leer. Esta práctica mide el contraste entre el texto y su fondo, una comprobación concreta para diseñar páginas más fáciles de usar.</p>
+<form id="contraste">
+<p id="ayuda">Introduce dos colores de seis cifras hexadecimales con <code>#</code>.</p>
+<label for="texto">Color del texto</label><input id="texto" value="#165645" pattern="#[0-9A-Fa-f]{6}" maxlength="7" required aria-describedby="ayuda" spellcheck="false">
+<label for="fondo">Color del fondo</label><input id="fondo" value="#FFFDF7" pattern="#[0-9A-Fa-f]{6}" maxlength="7" required aria-describedby="ayuda" spellcheck="false">
+<button>Medir contraste</button><output id="resultado" aria-live="polite"></output>
+</form>
+<p id="muestra" style="color:#165645;background:#fffdf7">Muestra de texto con los colores elegidos.</p>
+<h2>Qué mirar</h2>
+<p>Prueba <code>#777777</code> sobre <code>#FFFFFF</code>. El resultado es aproximadamente <strong>4,48 a 1</strong>. Supera el mínimo AA de <strong>3 a 1</strong> para texto grande, pero queda por debajo de <strong>4,5 a 1</strong> para texto normal.</p>
+<p><strong>Límite.</strong> El cálculo supone dos colores sólidos, sin transparencias ni imágenes de fondo. La relación se muestra redondeada y se compara con el umbral usando su valor completo. La práctica deja fuera el resto de criterios de accesibilidad.</p>
+<nav aria-label="Fuente y código"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C · Contraste mínimo (WCAG 2.2)</a><a id="descarga" download="contraste.js" hidden>Descargar JavaScript comentado</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a></nav>
+<p>Desde la carpeta del archivo descargado puedes repetir la medición en la terminal.</p>
+<pre><code>node -e "const {medirContraste}=require('./contraste.js'); console.log(medirContraste('#777777','#FFFFFF'))"</code></pre>
+</main>
+<script id="motor">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function luminancia(hex) {
+    if (typeof hex !== 'string' || hex.length !== 7 || !/^#[0-9a-f]{6}$/i.test(hex)) {
+        throw new TypeError('Usa un color hexadecimal como #165645.');
+    }
+    const canales = [1, 3, 5].map(inicio => parseInt(hex.slice(inicio, inicio + 2), 16) / 255);
+    // Convertimos los valores sRGB a luz lineal antes de ponderarlos.
+    const [r, g, b] = canales.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function medirContraste(texto, fondo) {
+    const a = luminancia(texto);
+    const b = luminancia(fondo);
+    const relacion = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    // El redondeo se usa solo para presentar el resultado.
+    return {relacion, textoNormal: relacion >= 4.5, textoGrande: relacion >= 3};
+}
+
+if (typeof module !== 'undefined') module.exports = {medirContraste};
+</script>
+<script>
+const formulario = document.getElementById('contraste');
+const resultado = document.getElementById('resultado');
+const muestra = document.getElementById('muestra');
+const decimal = new Intl.NumberFormat('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
+function actualizar() {
+    const texto = document.getElementById('texto').value;
+    const fondo = document.getElementById('fondo').value;
+    const {relacion, textoNormal, textoGrande} = medirContraste(texto, fondo);
+    muestra.style.color = texto;
+    muestra.style.backgroundColor = fondo;
+    resultado.textContent = 'Relación: ' + decimal.format(relacion) + ' a 1.\n' +
+        'Texto normal: ' + (textoNormal ? 'cumple' : 'no cumple') + ' el mínimo AA.\n' +
+        'Texto grande: ' + (textoGrande ? 'cumple' : 'no cumple') + ' el mínimo AA.';
+}
+formulario.addEventListener('submit', evento => {
+    evento.preventDefault();
+    actualizar();
+});
+actualizar();
+const descarga = document.getElementById('descarga');
+descarga.href = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(document.getElementById('motor').textContent.trimStart());
+descarga.hidden = false;
+</script>
+</body>
+</html>
