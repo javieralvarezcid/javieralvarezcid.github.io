@@ -222,7 +222,20 @@ java Ajedrez.java --probar</code></pre>
 <nav aria-label="Fuentes y herramientas de normalización"><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-22760">Plan público de la UMH</a><a href="https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/">Normalización · libro abierto Database Design</a><a href="https://www.sqlite.org/foreignkeys.html">Manual de claves foráneas</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="normalizacion.sql">Descargar código SQL</button></nav>
 <pre><code>sqlite3 -header -column :memory: ".read normalizacion.sql"</code></pre>
 <p>La primera consulta muestra dos nombres para el proveedor 1. La segunda devuelve «Delta Técnica» en ambas ofertas. Prueba a cambiar <code>WHERE producto_id = 1 AND proveedor_id = 1</code> por <code>WHERE proveedor_id = 1</code> y repite el ejercicio.</p>
-</details></div>
+</details>
+<details id="indices-sqlite"><summary>Bases de datos · Índices y planes de consulta en SQLite</summary>
+<p>Un índice ayuda a localizar registros, como el índice de un libro. En esta reconstrucción cuento cuántos equipos de red hay en un inventario ficticio de 1.200 equipos. La consulta y el resultado son iguales antes y después de crear el índice. Cambia la forma de encontrar las filas.</p>
+<form id="comparar-indice">
+<label for="modo-indice">Plan de la consulta</label><select id="modo-indice"><option value="sin">Sin índice sobre el tipo</option><option value="con">Con índice sobre el tipo</option></select>
+<button>Ver plan</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> En este ejemplo, <code>SCAN equipo</code> indica que SQLite recorre la tabla. Con el índice aparece <code>SEARCH</code> y el nombre del índice. Aquí <code>COVERING</code> indica que SQLite puede resolver el recuento desde el índice sin consultar la tabla.</p>
+<p><strong>Límite.</strong> La vista web reproduce los planes del ejemplo. El script los obtiene ejecutando SQLite. El plan puede variar con la versión, los datos y la consulta. Este ejercicio no mide tiempos y un índice ocupa espacio y añade trabajo a las escrituras.</p>
+<nav aria-label="Fuentes y código de índices"><a href="https://sqlite.org/eqp.html">Manual de EXPLAIN QUERY PLAN</a><a href="https://sqlite.org/queryplanner.html">Cómo elige SQLite un plan</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><button type="button" data-source="indices-sqlite.sql">Descargar SQL comentado</button></nav>
+<p>Ejecuta el script sobre una base temporal para ver los dos planes y comprobar que el recuento es 200 en ambos casos.</p>
+<pre><code>sqlite3 -header -column :memory: ".read indices-sqlite.sql"</code></pre>
+</details>
+</div>
 <div class="tema"><h3>Ciencia de datos e inteligencia de negocio</h3><ul class="recursos"><li><a href="privacidad-microdatos.html">Publicación de microdatos</a></li></ul><details id="almacen-datos"><summary>Sistemas de decisión · Un almacén de datos para soporte técnico</summary>
 <p>Un listado de incidencias ayuda a seguir cada caso. Para comparar semanas necesito otra vista que agrupe los casos por área. En esta reconstrucción uso un <strong>esquema en estrella</strong>. Cada fila de hechos representa una incidencia ficticia y se enlaza con dos tablas de contexto, semana y área técnica.</p>
 <form id="informe-soporte">
@@ -493,6 +506,31 @@ LEFT JOIN incidencia AS i ON i.semana_id = s.id AND i.area_id = a.id
 GROUP BY s.id, a.id, s.nombre, a.nombre;
 
 SELECT semana, area, incidencias FROM informe_soporte ORDER BY semana_id, area_id;
+</script>
+<script type="text/plain" id="indices-sqlite.sql">
+-- SPDX-License-Identifier: Apache-2.0
+CREATE TABLE equipo (
+    id INTEGER PRIMARY KEY,
+    tipo TEXT NOT NULL
+);
+
+-- Genero un inventario ficticio y reproducible. Uno de cada seis equipos es de red.
+WITH RECURSIVE numeros(id) AS (
+    VALUES (1)
+    UNION ALL
+    SELECT id + 1 FROM numeros WHERE id < 1200
+)
+INSERT INTO equipo
+SELECT id, CASE id % 6 WHEN 0 THEN 'red' WHEN 1 THEN 'almacenamiento' ELSE 'puesto' END
+FROM numeros;
+
+-- Comparo el plan de una misma consulta antes y después de crear el índice.
+EXPLAIN QUERY PLAN SELECT COUNT(*) FROM equipo WHERE tipo = 'red';
+SELECT COUNT(*) AS equipos_sin_indice FROM equipo WHERE tipo = 'red';
+
+CREATE INDEX equipos_por_tipo ON equipo(tipo);
+EXPLAIN QUERY PLAN SELECT COUNT(*) FROM equipo WHERE tipo = 'red';
+SELECT COUNT(*) AS equipos_con_indice FROM equipo WHERE tipo = 'red';
 </script>
 <script type="text/plain" id="almacen.sql">
 -- SPDX-License-Identifier: Apache-2.0
@@ -862,6 +900,12 @@ conectar('simulador-hash', () => {
     return codigo + ' · ' + suma + ' módulo ' + casillas.length + ' = ' + indice + '\n' +
         'Casilla ' + indice + ': ' + lista + '\n' + (encontrado ? 'Encontrado.' : 'No encontrado.') +
         ' Comparaciones: tabla hash ' + comparacionesHash + ', búsqueda lineal ' + comparacionesLineal + '.';
+});
+
+conectar('comparar-indice', () => {
+    const conIndice = byId('modo-indice').value === 'con';
+    const plan = conIndice ? 'SEARCH equipo USING COVERING INDEX equipos_por_tipo (tipo=?)' : 'SCAN equipo';
+    return plan + '\nResultado de la consulta: 200 equipos de red.';
 });
 
 conectar('valor', () => euros.format((byId('unidades').valueAsNumber * 350 + 2400) / 100));
