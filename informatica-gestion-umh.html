@@ -141,6 +141,21 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <p>Ejecuta el mismo motor desde la carpeta donde guardes el archivo. Cambia <code>'A'</code> por <code>'B'</code> para comparar las dos tablas.</p>
 <pre><code>node -e "const {traducir}=require('./paginacion.js'); console.log(traducir('A',22))"</code></pre>
 </details>
+<details id="cache-tlb"><summary>Sistemas Operativos · Caché de traducciones TLB</summary>
+<p>La TLB guarda traducciones recientes de página virtual a marco físico. Así, dos direcciones distintas de la misma página pueden reutilizar una traducción y evitar otra consulta a la tabla de páginas.</p>
+<form id="simular-tlb">
+<label for="proceso-tlb">Proceso de la práctica de paginación</label><select id="proceso-tlb"><option>A</option><option>B</option></select>
+<label for="capacidad-tlb">Entradas de la TLB</label><select id="capacidad-tlb"><option value="1">1 entrada</option><option value="2">2 entradas</option></select>
+<label for="direcciones-tlb">Direcciones de 0 a 63, separadas por comas (hasta 12)</label>
+<input id="direcciones-tlb" type="text" value="0, 4, 16, 20, 0" maxlength="60" required>
+<button>Simular accesos</button><output aria-live="polite"></output>
+</form>
+<p><strong>Prueba.</strong> Con la secuencia inicial, una entrada da 2 aciertos y 3 consultas a la tabla. Dos entradas dan 3 aciertos y 2 consultas. Prueba también la dirección 34. En A la página está fuera de RAM y en B está sin asignar.</p>
+<p><strong>Alcance.</strong> Cada ejecución parte de una caché vacía y sigue un único proceso. La simulación expulsa la traducción que entró primero cuando se llena. Cuenta consultas a la tabla, sin medir tiempo ni simular permisos, cambios de proceso o carga de páginas.</p>
+<nav aria-label="Fuentes y código de la TLB"><a href="#memoria-virtual">Tablas de páginas del ejemplo</a><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">OSTEP · Capítulo abierto sobre la TLB</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="paginacion.js">Descargar JavaScript comentado</button></nav>
+<p>Node.js permite ejecutar el mismo motor desde la terminal. Cambia el último argumento de 2 a 1 para comparar las capacidades.</p>
+<pre><code>node -e "const {simularTLB}=require('./paginacion.js'); console.table(simularTLB('A',[0,4,16,20,0],2))"</code></pre>
+</details>
 <details id="enlaces-archivos"><summary>Sistemas Operativos · Archivos, inodos y enlaces</summary>
 <p>Un directorio asocia nombres con archivos. Un <strong>inodo</strong> identifica un archivo dentro de su sistema de archivos y guarda sus metadatos. Un enlace duro añade otro nombre para el mismo inodo. Un enlace simbólico guarda una ruta que se resuelve al abrirlo.</p>
 <form id="simulador-enlaces">
@@ -781,7 +796,35 @@ function traducir(proceso, virtual) {
     return {estado: 'presente', pagina, desplazamiento, marco, fisica};
 }
 
-if (typeof module !== 'undefined') module.exports = {traducir};
+function simularTLB(proceso, direcciones, capacidad) {
+    const tabla = tablasPaginacion.get(proceso);
+    if (!tabla || ![1, 2].includes(capacidad) || !Array.isArray(direcciones) ||
+        direcciones.length < 1 || direcciones.length > 12 ||
+        !Array.from(direcciones).every(direccion => Number.isInteger(direccion) &&
+            direccion >= 0 && direccion < tabla.length * bytesPorPagina)) {
+        throw new RangeError('Indica hasta 12 direcciones enteras de 0 a 63.');
+    }
+
+    // Map conserva el orden de inserción. La primera entrada es la más antigua.
+    const cache = new Map();
+    return direcciones.map(direccion => {
+        const pagina = Math.floor(direccion / bytesPorPagina);
+        if (cache.has(pagina)) {
+            const fisica = cache.get(pagina) * bytesPorPagina + direccion % bytesPorPagina;
+            return {direccion, pagina, acierto: true, estado: 'presente', fisica};
+        }
+
+        // Solo una traducción válida puede entrar en la caché.
+        const {estado, marco, fisica} = traducir(proceso, direccion);
+        if (estado === 'presente') {
+            if (cache.size === capacidad) cache.delete(cache.keys().next().value);
+            cache.set(pagina, marco);
+        }
+        return {direccion, pagina, acierto: false, estado, fisica};
+    });
+}
+
+if (typeof module !== 'undefined') module.exports = {traducir, simularTLB};
 </script>
 <script id="planificacion-cpu.js">
 // SPDX-License-Identifier: Apache-2.0
@@ -918,6 +961,29 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('simular-tlb', () => {
+    const entrada = byId('direcciones-tlb').value.split(',').map(dato => dato.trim());
+    if (entrada.some(dato => !/^\d{1,2}$/.test(dato))) {
+        return 'Separa las direcciones con comas y escribe un entero de 0 a 63 en cada posición.';
+    }
+
+    try {
+        const resultado = simularTLB(byId('proceso-tlb').value, entrada.map(Number),
+            Number(byId('capacidad-tlb').value));
+        const aciertos = resultado.filter(paso => paso.acierto).length;
+        const pasos = resultado.map(({direccion, pagina, acierto, estado, fisica}) => {
+            const consulta = acierto ? 'acierto TLB' : 'consulta a la tabla';
+            const destino = {ausente: 'fuera de RAM', invalida: 'sin asignar'}[estado] ?? 'dirección física ' + fisica;
+            return direccion + ' → página ' + pagina + ' · ' + consulta + ' · ' + destino;
+        });
+        pasos.push('Aciertos TLB: ' + aciertos + ' · Consultas a la tabla: ' + (resultado.length - aciertos));
+        return pasos.join('\n');
+    } catch (error) {
+        if (error instanceof RangeError) return error.message;
+        throw error;
+    }
 });
 
 conectar('traductor-memoria', () => {
