@@ -17,6 +17,7 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 :focus-visible{outline:3px solid #a3492b;outline-offset:3px}
 .indice{margin-bottom:1rem}.area ul{margin:.45rem 0;padding-inline-start:1.2rem}.area li+li{margin-top:.25rem}details{scroll-margin-top:.75rem;border-top:1px solid #c9d0c4;padding:.45rem 0}summary{font-weight:650}summary:focus-visible{outline-offset:3px}
 .ramas-nav{margin:.65rem 0 1rem}.tema+ .tema{border-top:1px solid #c9d0c4;margin-top:.7rem}.tema h3{margin:.65rem 0 .3rem;font-size:1.05rem}.recursos{display:flex;flex-wrap:wrap;gap:.2rem 1rem;list-style:none;margin:.25rem 0;padding:0}.area .recursos{padding:0}.area .recursos li+li{margin:0}
+.diagrama-memoria{margin:1rem 0}.diagrama-memoria svg{display:block;width:min(100%,27rem);height:auto}.diagrama-memoria figcaption{margin-top:.4rem;font-size:.95rem}
 </style>
 </head>
 <body><main id="asignaturas">
@@ -143,6 +144,43 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 </details>
 <details id="cache-tlb"><summary>Sistemas Operativos · Caché de traducciones TLB</summary>
 <p>La TLB guarda traducciones recientes de página virtual a marco físico. Así, dos direcciones distintas de la misma página pueden reutilizar una traducción y evitar otra consulta a la tabla de páginas.</p>
+<p><strong>Del equipo físico a la memoria virtual.</strong> La RAM guarda los datos y las instrucciones que se están usando, las cachés L1/L2/L3 conservan copias de datos o instrucciones cerca del procesador y el SSD mantiene archivos sin alimentación. La TLB cumple otra función dentro de la unidad de gestión de memoria (MMU). Guarda la correspondencia entre páginas virtuales y marcos físicos.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 207" width="360" height="207" role="img" aria-labelledby="niveles-memoria-titulo niveles-memoria-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="niveles-memoria-titulo">Qué guarda cada componente</title>
+<desc id="niveles-memoria-desc">En el procesador, la TLB guarda traducciones y las cachés L1 a L3 guardan datos o instrucciones. La RAM guarda contenido en uso y el SSD conserva archivos.</desc>
+<rect x="1" y="1" width="358" height="205" rx="14" fill="#faf8ef" stroke="#a9b5a9"/>
+<rect x="12" y="12" width="336" height="101" rx="8" fill="#e1ebe4"/>
+<rect x="12" y="124" width="162" height="70" rx="8" fill="#eef0e5"/>
+<rect x="186" y="124" width="162" height="70" rx="8" fill="#f3eadc"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="14">
+<text x="24" y="36" font-weight="700">Procesador</text>
+<text x="24" y="63" font-weight="700">TLB</text><text x="24" y="85">Traducciones</text><text x="24" y="102">de direcciones</text>
+<text x="186" y="63" font-weight="700">Cachés L1, L2 y L3</text><text x="186" y="85">Datos e instrucciones</text>
+<text x="24" y="150" font-weight="700">RAM</text><text x="24" y="173">Contenido en uso</text>
+<text x="198" y="150" font-weight="700">SSD</text><text x="198" y="173">Archivos persistentes</text>
+</g>
+</svg>
+<figcaption>La TLB y las cachés de datos resuelven problemas distintos dentro del procesador.</figcaption>
+</figure>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 222" width="360" height="222" role="img" aria-labelledby="flujo-tlb-titulo flujo-tlb-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flujo-tlb-titulo">Dos caminos al buscar una traducción</title>
+<desc id="flujo-tlb-desc">Se busca la página virtual en la TLB. Si figura, se obtiene el marco. Si falta, se consulta la tabla de páginas y solo se guarda la traducción si la página está presente.</desc>
+<rect x="1" y="1" width="358" height="220" rx="14" fill="#faf8ef" stroke="#a9b5a9"/>
+<rect x="44" y="12" width="272" height="39" rx="8" fill="#dbe9e1"/>
+<path d="M180 51v17H93v23m87-23h87v23m-179-5 5 5 5-5m164 0 5 5 5-5" fill="none" stroke="#365d50" stroke-width="2"/>
+<rect x="12" y="94" width="162" height="108" rx="8" fill="#e1ebe4"/>
+<rect x="186" y="94" width="162" height="108" rx="8" fill="#f3eadc"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+<text x="180" y="37" font-weight="700">Buscar página virtual en la TLB</text>
+<text x="93" y="120" font-weight="700">Acierto</text><text x="93" y="148">Se reutiliza el marco</text><text x="93" y="168">guardado en la TLB</text>
+<text x="267" y="120" font-weight="700">Fallo de TLB</text><text x="267" y="148">Se consulta la tabla</text><text x="267" y="168">y se guarda el marco</text><text x="267" y="188">si está presente</text>
+</g>
+</svg>
+<figcaption>Un fallo de TLB pide consultar la tabla. La página puede estar ya en RAM.</figcaption>
+</figure>
+<p><strong>Ejemplo.</strong> En el proceso A, la dirección 0 provoca la primera consulta. La dirección 4 cae en la misma página virtual y aprovecha la traducción guardada. Si pruebas la dirección 34, la tabla indica si esa página puede traducirse.</p>
 <form id="simular-tlb">
 <label for="proceso-tlb">Proceso de la práctica de paginación</label><select id="proceso-tlb"><option>A</option><option>B</option></select>
 <label for="capacidad-tlb">Entradas de la TLB</label><select id="capacidad-tlb"><option value="1">1 entrada</option><option value="2">2 entradas</option></select>
