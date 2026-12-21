@@ -235,6 +235,17 @@ java Ajedrez.java --probar</code></pre>
 <p>Ejecuta el script sobre una base temporal para ver los dos planes y comprobar que el recuento es 200 en ambos casos.</p>
 <pre><code>sqlite3 -header -column :memory: ".read indices-sqlite.sql"</code></pre>
 </details>
+<details id="ventanas-sqlite"><summary>Bases de datos · Funciones de ventana en SQLite</summary>
+<p>Si reviso un historial de incidencias, me interesa saber cuánto pasó entre un cambio de estado y el siguiente. En este ejemplo ficticio, SQL calcula ese intervalo y conserva cada evento en el resultado.</p>
+<form id="historial-sqlite">
+<label for="ticket-sqlite">Incidencia</label><select id="ticket-sqlite"><option value="A">A · Dos eventos en el mismo minuto</option><option value="B">B · Eventos en minutos distintos</option></select>
+<button>Ver historial</button><output aria-live="polite"></output>
+</form>
+<p><code>PARTITION BY ticket</code> separa los historiales. <code>ROW_NUMBER()</code> numera cada paso y <code>LAG()</code> recupera el minuto del paso anterior. Cuando coinciden dos minutos, el identificador de registro fija el orden. Por eso el último paso de A tiene un intervalo de cero y el primero de cada incidencia devuelve <code>NULL</code>.</p>
+<p><strong>Herramienta.</strong> SQLite es gratuito y permite ejecutar el ejemplo en memoria, sin montar un servidor. La vista web reproduce seis eventos fijos. El archivo SQL permite cambiar los datos y volver a calcular los intervalos.</p>
+<pre><code>sqlite3 -header -column :memory: ".read ventanas-sqlite.sql"</code></pre>
+<nav aria-label="Fuentes y código de funciones de ventana"><a href="https://sqlite.org/windowfunctions.html">Manual de funciones de ventana</a><a href="https://sqlite.org/download.html">Descargar SQLite</a><a href="https://nostarch.com/practical-sql-2nd-edition">Libro Practical SQL (PostgreSQL)</a><button type="button" data-source="ventanas-sqlite.sql">Descargar SQL de funciones de ventana</button></nav>
+</details>
 </div>
 <div class="tema"><h3>Ciencia de datos e inteligencia de negocio</h3><ul class="recursos"><li><a href="privacidad-microdatos.html">Publicación de microdatos</a></li></ul><details id="almacen-datos"><summary>Sistemas de decisión · Un almacén de datos para soporte técnico</summary>
 <p>Un listado de incidencias ayuda a seguir cada caso. Para comparar semanas necesito otra vista que agrupe los casos por área. En esta reconstrucción uso un <strong>esquema en estrella</strong>. Cada fila de hechos representa una incidencia ficticia y se enlaza con dos tablas de contexto, semana y área técnica.</p>
@@ -506,6 +517,38 @@ LEFT JOIN incidencia AS i ON i.semana_id = s.id AND i.area_id = a.id
 GROUP BY s.id, a.id, s.nombre, a.nombre;
 
 SELECT semana, area, incidencias FROM informe_soporte ORDER BY semana_id, area_id;
+</script>
+<script type="text/plain" id="ventanas-sqlite.sql">
+-- SPDX-License-Identifier: Apache-2.0
+CREATE TABLE evento (
+    id INTEGER PRIMARY KEY,
+    ticket TEXT NOT NULL,
+    minuto INTEGER NOT NULL CHECK (minuto >= 0),
+    estado TEXT NOT NULL
+);
+
+-- Los minutos se cuentan desde el inicio de una jornada ficticia.
+INSERT INTO evento VALUES
+    (1, 'A', 0, 'Abierto'),
+    (2, 'B', 5, 'Abierto'),
+    (3, 'A', 10, 'En curso'),
+    (4, 'A', 10, 'Resuelto'),
+    (5, 'B', 20, 'En curso'),
+    (6, 'B', 50, 'Resuelto');
+
+-- Cada ticket tiene su propia secuencia. Si dos eventos coinciden
+-- en el mismo minuto, el identificador indica cuál se registró primero.
+WITH historial AS (
+    SELECT ticket, minuto, estado, id,
+           ROW_NUMBER() OVER secuencia AS paso,
+           LAG(minuto) OVER secuencia AS minuto_anterior
+    FROM evento
+    WINDOW secuencia AS (PARTITION BY ticket ORDER BY minuto, id)
+)
+-- El primer evento de cada ticket no tiene anterior. Su intervalo queda en NULL.
+SELECT ticket, paso, minuto, estado, minuto - minuto_anterior AS intervalo_min
+FROM historial
+ORDER BY ticket, minuto, id;
 </script>
 <script type="text/plain" id="indices-sqlite.sql">
 -- SPDX-License-Identifier: Apache-2.0
@@ -900,6 +943,23 @@ conectar('simulador-hash', () => {
     return codigo + ' · ' + suma + ' módulo ' + casillas.length + ' = ' + indice + '\n' +
         'Casilla ' + indice + ': ' + lista + '\n' + (encontrado ? 'Encontrado.' : 'No encontrado.') +
         ' Comparaciones: tabla hash ' + comparacionesHash + ', búsqueda lineal ' + comparacionesLineal + '.';
+});
+
+conectar('historial-sqlite', () => {
+    const ticket = byId('ticket-sqlite').value;
+    // Estas filas reproducen los datos del script que se puede descargar.
+    const eventos = {
+        A: [[0, 'Abierto'], [10, 'En curso'], [10, 'Resuelto']],
+        B: [[5, 'Abierto'], [20, 'En curso'], [50, 'Resuelto']]
+    }[ticket];
+
+    return eventos.map(([minuto, estado], posicion) => {
+        const intervalo = posicion === 0
+            ? 'primer evento'
+            : (minuto - eventos[posicion - 1][0]) + ' min desde el anterior';
+
+        return (posicion + 1) + '. ' + estado + ' (minuto ' + minuto + ', ' + intervalo + ')';
+    }).join('\n');
 });
 
 conectar('comparar-indice', () => {
