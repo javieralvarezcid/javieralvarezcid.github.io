@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#monitores">Monitores</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#monitores">Monitores</a></li><li><a href="#tarjetas-sonido">Tarjetas de sonido</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, <a href="#monitores">monitores</a>, sonido, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, <a href="#monitores">monitores</a>, <a href="#tarjetas-sonido">sonido</a>, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -285,6 +285,39 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <h3>Precio, consumo y ergonomía</h3>
 <p>El ASUS PB287Q de 28 pulgadas y resolución UHD se anunció en España a 699 € en 2014. Al comparar dos modelos, anota fecha, ajustes del panel, conectividad y si incluyen soporte regulable. Para un brazo, revisa patrón VESA y peso admitido. La etiqueta energética expresa el consumo en kWh por 1000 horas y puede distinguir SDR de HDR. <a href="https://www.xataka.com/perifericos/asus-pb287q-llega-a-territorio-espanol-como-uno-de-los-monitores-uhd-de-bajo-coste">Precio publicado en 2014</a> · <a href="https://energy-efficient-products.ec.europa.eu/faqs-0/power-consumption-display-measured-kwh1000h_en">Comisión Europea · Etiqueta de pantallas</a></p>
 </article>
+<article id="tarjetas-sonido">
+<header><h2>Tarjetas de sonido · Del micrófono al archivo</h2><p>El micrófono convierte las vibraciones del aire en una señal eléctrica. El conversor analógico-digital (ADC) mide esa señal y la representa con números. Al escuchar la grabación por una salida analógica, el conversor digital-analógico (DAC) vuelve a generar una señal eléctrica que llega a los auriculares o altavoces.</p></header>
+<h3>Del pitido del PC a las interfaces USB</h3>
+<p>El altavoz interno del PC servía para avisos y sonidos sencillos. AdLib generaba música mediante síntesis FM. En 1989, Sound Blaster combinó síntesis y audio digital. La Sound Blaster 16 llevó audio digital de 16 bits a equipos con ranuras ISA. Algunos juegos de DOS pedían indicar la dirección de entrada y salida, la interrupción (IRQ) y el canal de acceso directo a memoria (DMA). Después llegaron las tarjetas PCI, el audio integrado en placa y las interfaces USB. <a href="https://es.creative.com/soundblaster/ourstory/">Cronología de Creative</a></p>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Soundblaster_16_%28CT_1740%29_mit_ASP.JPG" width="2001" height="1232" loading="lazy" alt="Tarjeta Sound Blaster 16 CT1740 con conector ISA y componentes visibles"><figcaption><strong>Sound Blaster 16.</strong> Esta tarjeta de expansión se instalaba en una ranura ISA. <a href="https://commons.wikimedia.org/wiki/File:Soundblaster_16_(CT_1740)_mit_ASP.JPG">Piper brunn</a> · dominio público</figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Interface2i4.JPG/960px-Interface2i4.JPG" width="960" height="638" loading="lazy" alt="Interfaz Focusrite Scarlett 2i4 con dos entradas frontales y controles de ganancia"><figcaption><strong>Focusrite Scarlett 2i4.</strong> Sus entradas y controles permiten conectar fuentes externas y ajustar la ganancia. <a href="https://commons.wikimedia.org/wiki/File:Interface2i4.JPG">TanzSchritte</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>Cómo se convierte el sonido en datos</h3>
+<ul>
+<li><strong>Frecuencia de muestreo.</strong> Es el número de mediciones por segundo y por canal. A 48 kHz se toman 48.000 muestras por segundo en cada canal.</li>
+<li><strong>Profundidad de bits.</strong> Indica cuántos bits se usan para representar cada muestra. En PCM entero, más bits permiten representar niveles de amplitud más próximos entre sí. El ajuste de la ganancia sigue siendo necesario para evitar la saturación.</li>
+<li><strong>Canales.</strong> Mono tiene un canal y estéreo dos. En 5.1 hay cinco canales principales y uno para efectos de baja frecuencia. El tamaño de una grabación PCM aumenta con cada canal que se guarda.</li>
+</ul>
+<p>Para obtener el tamaño de los datos PCM sin comprimir, multiplica muestras por segundo × bits por muestra × canales × segundos y divide entre ocho para pasarlo a bytes. Un minuto a 48 kHz, 24 bits y dos canales ocupa 17,28 MB de muestras. El contenedor WAV puede añadir cabecera y metadatos. Los formatos comprimidos tienen otros tamaños. <a href="https://manual.audacityteam.org/man/sample_format_bit_depth.html">Manual abierto de Audacity · Profundidad de bits</a> · <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000002.shtml">Library of Congress · WAV con PCM</a></p>
+<form id="tamano-pcm">
+<label for="frecuencia-pcm">Frecuencia por canal</label><select id="frecuencia-pcm"><option value="44100">44,1 kHz</option><option value="48000" selected>48 kHz</option><option value="96000">96 kHz</option></select>
+<label for="bits-pcm">Bits por muestra</label><select id="bits-pcm"><option value="16">16 bits</option><option value="24" selected>24 bits</option></select>
+<label for="canales-pcm">Canales</label><select id="canales-pcm"><option value="1">Mono (1)</option><option value="2" selected>Estéreo (2)</option><option value="6">5.1 (6)</option></select>
+<label for="duracion-pcm">Duración en segundos</label><input id="duracion-pcm" type="number" min="1" max="86400" step="1" value="60" required>
+<button>Calcular tamaño PCM</button><output aria-live="polite"></output>
+</form>
+<p>Prueba a cambiar de estéreo a mono y comprueba el efecto en el tamaño. Puedes repetirlo con una grabación corta, exportando WAV PCM con los mismos ajustes. <a href="https://www.audacityteam.org/download/">Descargar Audacity</a></p>
+<h3>Qué conexión necesitas</h3>
+<ul>
+<li><strong>Escuchar.</strong> El jack analógico recibe la señal que sale del DAC del PC. HDMI, DisplayPort y S/PDIF pueden enviar audio digital a otro equipo. Si el sonido va al monitor cuando quieres oírlo por el jack, selecciona el dispositivo de salida adecuado en la configuración del sistema y la aplicación. <a href="https://support.microsoft.com/es-es/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows">Microsoft · Diagnóstico de audio</a></li>
+<li><strong>Grabar.</strong> Para voz y guitarra a la vez, verifica dos entradas simultáneas y los niveles que acepta cada una. Un micrófono normalmente pasa por un previo. Una guitarra eléctrica pasiva suele usar una entrada de instrumento. Un conector combinado XLR/jack sigue contando como una sola entrada. <a href="https://support.focusrite.com/hc/en-gb/articles/115004171025-What-are-the-differences-between-mic-line-and-instrument-level">Focusrite · Niveles de micrófono, línea e instrumento</a></li>
+<li><strong>Escuchar mientras grabas.</strong> La monitorización directa permite oír la entrada sin el retardo de ida y vuelta por el programa. Si la señal aparece recortada, reduce la ganancia y vuelve a comprobar el nivel.</li>
+</ul>
+<h3>Comparar por uso y coste</h3>
+<p>Para sustituir una toma averiada, compara conectores y compatibilidad del adaptador. Para grabar, compara cuántas señales admite simultáneamente, el tipo de entrada y la monitorización. Si dos interfaces cuestan lo mismo pero una admite dos entradas útiles para tu montaje y la otra solo una, fíjate en el coste de cubrir toda la grabación.</p>
+<details><summary>Repaso · ¿Por qué una grabación en estéreo suele ocupar el doble que en mono?</summary><p>Con el mismo tiempo, frecuencia y profundidad de bits, estéreo guarda dos series de muestras. Mono guarda una.</p></details>
+</article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
 <p>Una vez identificadas las piezas, toca comprobar cómo encajan y cómo se refrigeran. Aquí se sitúa el capítulo de cajas y chasis.</p>
@@ -487,6 +520,27 @@ function actualizarMonitor() {
 
 formMonitor.addEventListener('submit', evento => { evento.preventDefault(); actualizarMonitor(); });
 actualizarMonitor();
+
+const formPCM = document.getElementById('tamano-pcm');
+const salidaPCM = formPCM.querySelector('output');
+
+function tamanoPCM(frecuencia, bits, canales, segundos) {
+    // Dividimos entre ocho para pasar de bits a bytes y entre un millón para obtener MB.
+    return frecuencia * bits * canales * segundos / 8 / 1000000;
+}
+
+function actualizarPCM() {
+    const frecuencia = Number(document.getElementById('frecuencia-pcm').value);
+    const bits = Number(document.getElementById('bits-pcm').value);
+    const canales = Number(document.getElementById('canales-pcm').value);
+    const segundos = document.getElementById('duracion-pcm').valueAsNumber;
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 4});
+    salidaPCM.textContent = 'Tamaño estimado de las muestras: ' +
+        formato.format(tamanoPCM(frecuencia, bits, canales, segundos)) + ' MB.';
+}
+
+formPCM.addEventListener('submit', evento => { evento.preventDefault(); actualizarPCM(); });
+actualizarPCM();
 </script>
 </body>
 </html>
