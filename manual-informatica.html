@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y <a href="informatica-gestion-umh.html#ssd-enlace">almacenamiento</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con la <a href="informatica-gestion-umh.html#ssd-enlace">práctica sobre SSD</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -118,6 +118,43 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <p>Comprueba generación, formato, capacidad por ranura, velocidad admitida y combinaciones en la lista de memorias probadas por el fabricante de la placa. Los perfiles XMP o EXPO dependen de la plataforma, el kit y la configuración. Para comparar costes, anota la referencia completa, la capacidad total, cuántos módulos trae y la fecha. En octubre de 2021 se publicó un precio de 219 € para un kit Crucial DDR5-4800 de 32 GB, unos 6,84 €/GB en ese ejemplo histórico. <a href="https://www.geeknetic.es/Noticia/23470/Los-modulos-DDR5-4800-de-Crucial-se-ponen-a-la-venta-desde-59-28-euros.html">Precio publicado en 2021</a></p>
 <p>El mercado de DRAM cambió en 2026 con el encarecimiento de contratos y la demanda de centros de datos. Un dato del mercado mayorista y el precio de un kit concreto en tienda miden cosas distintas. <a href="https://www.trendforce.com/presscenter/news/20261201-13333.html">TrendForce · Informe del tercer trimestre de 2026</a></p>
 <details><summary>Repaso · ¿Qué aporta más RAM cuando se agota la memoria física?</summary><p>Permite mantener más páginas disponibles en memoria. Si el sistema las estaba moviendo a almacenamiento, ampliar la capacidad puede reducir esa espera. Para ampliar, consulta los capítulos gratuitos de memoria virtual de <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Operating Systems: Three Easy Pieces</a>.</p></details>
+</article>
+<article id="discos-hdd">
+<header><h2>Discos duros HDD · Cómo se busca un dato en un plato</h2><p>Al guardar un archivo, el sistema lo asigna a bloques del dispositivo. En un HDD la información queda registrada magnéticamente en platos que giran. Se conserva al apagar el equipo y, al volver a abrir el archivo, el disco debe localizar los bloques y leerlos.</p></header>
+<h3>Qué ocurre durante una lectura</h3>
+<ol>
+<li><strong>Búsqueda.</strong> El actuador mueve el cabezal hasta la pista. Una pista es un recorrido circular en el plato.</li>
+<li><strong>Rotación.</strong> El disco espera a que el sector deseado pase bajo el cabezal. Una vuelta tarda 60.000 ÷ rpm milisegundos. Para una posición angular inicial al azar, la espera media es media vuelta.</li>
+<li><strong>Transferencia.</strong> El disco lee y entrega los datos. Pedir bloques consecutivos permite aprovechar mejor la lectura seguida. Si los bloques están dispersos, el disco puede tener que repetir las esperas.</li>
+</ol>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/1/11/IBM_350_RAMAC_disk_mechanism.agr.jpg" width="2448" height="3264" loading="lazy" alt="Mecanismo IBM 350 RAMAC con una gran pila de platos magnéticos"><figcaption><strong>IBM 350 RAMAC.</strong> Su pila de platos muestra el tamaño de los primeros discos comerciales. <a href="https://commons.wikimedia.org/wiki/File:IBM_350_RAMAC_disk_mechanism.agr.jpg">ArnoldReinhold</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Open_hard-drive.jpg/1280px-Open_hard-drive.jpg" width="1280" height="1116" loading="lazy" alt="HDD abierto con el plato circular y el brazo del cabezal visibles"><figcaption><strong>Interior de un HDD.</strong> El brazo mueve el cabezal y el giro del plato coloca el sector bajo él. <a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Zzubnik</a> · dominio público</figcaption></figure>
+</div>
+<h3>Cuánto tarda en colocarse</h3>
+<p>Supón una búsqueda de 8 ms. A 7200 rpm la rotación añade de media 4,17 ms y el total previo a transferir es 12,17 ms. Prueba las mismas condiciones a 5400 rpm. El resultado pasa a 13,56 ms. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf">Capítulo abierto sobre discos de <cite>Operating Systems: Three Easy Pieces</cite></a></p>
+<form id="espera-hdd">
+<label for="rpm-hdd">Velocidad de giro (rpm)</label><select id="rpm-hdd"><option value="5400">5400 rpm</option><option value="7200" selected>7200 rpm</option><option value="10000">10.000 rpm</option></select>
+<label for="busqueda-hdd">Tiempo de búsqueda supuesto (ms)</label><input id="busqueda-hdd" type="number" min="0" max="100" step="0.1" value="8" required>
+<button>Calcular espera mecánica</button><output aria-live="polite"></output>
+</form>
+<p>La calculadora supone que cada petición obliga a posicionar el cabezal y que el sector puede estar en cualquier punto de la vuelta. La caché, la cola de peticiones y el tiempo de transferir los datos quedan fuera del cálculo. La <a href="informatica-gestion-umh.html#ssd-iops">práctica sobre IOPS y MB/s</a> permite distinguir cuántas operaciones se completan y cuántos datos se transfieren.</p>
+<h3>Del RAMAC a los discos de alta capacidad</h3>
+<ul>
+<li><strong>1956–1973 · RAMAC, paquetes y Winchester.</strong> El IBM 350 del RAMAC guardaba cinco millones de caracteres y permitía localizar registros sin recorrer una cinta en orden. El IBM 1311 usó paquetes de platos extraíbles. El IBM 3340, conocido como Winchester, introdujo cabezales que trabajaban más cerca de la superficie. <a href="https://s3.computerhistory.org/groups/ibm-350-ramac.pdf">IBM 350 en el museo</a> · <a href="https://www.computerhistory.org/storageengine/winchester-pioneers-key-hdd-technology/">IBM 3340</a></li>
+<li><strong>1980–2003 · Del disco de 5,25 pulgadas a SATA.</strong> El ST-506 de 5 MB ocupaba el hueco de una disquetera. Los formatos de 3,5 y 2,5 pulgadas facilitaron el montaje en sobremesa y portátil. IDE integró el controlador en la unidad y SATA sustituyó el cable plano de datos de ATA paralelo por un enlace serie. <a href="https://www.computerhistory.org/revolution/artifact/259/1064">Seagate ST-506 en el museo</a> · <a href="https://sata-io.org/">SATA-IO</a></li>
+<li><strong>2007–2026 · Más datos por plato.</strong> La grabación perpendicular aumentó la densidad. El helio redujo la resistencia al giro en unidades selladas. SMR solapa parcialmente pistas para aprovechar espacio y HAMR usa calor localizado durante la escritura. En marzo de 2026 Seagate anunció producción de su plataforma Mozaic 4+ de hasta 44 TB con dos grandes operadores de nube. <a href="https://www.seagate.com/products/cmr-smr-list/">Seagate · CMR y SMR</a> · <a href="https://www.seagate.com/stories/articles/seagate-delivers-industrys-highest-capacity-hard-drives-with-next-generation-mozaic-4/">Anuncio de Mozaic 4+</a></li>
+</ul>
+<h3>Cómo leer una ficha y elegir según el uso</h3>
+<dl>
+<dt><strong>Formato e interfaz</strong></dt><dd>3,5 y 2,5 pulgadas describen el formato físico. SATA describe el enlace. Un HDD SATA interno suele tener un conector de datos hacia la placa y otro de alimentación hacia la fuente.</dd>
+<dt><strong>CMR y SMR</strong></dt><dd>Con CMR las pistas se pueden reescribir de forma más independiente. Con SMR, una escritura puede requerir reorganizar pistas vecinas. Para escrituras sostenidas, datos que cambian a menudo o un NAS, comprueba el modelo exacto y la compatibilidad publicada.</dd>
+<dt><strong>Velocidad y estado</strong></dt><dd>La ficha del BarraCuda ST4000DM004 de 4 TB indica 5400 rpm y hasta 190 MB/s de lectura sostenida en la zona exterior. El enlace SATA de 6 Gb/s expresa un límite distinto. SMART permite consultar señales de estado, y las copias independientes permiten recuperar archivos si se pierde el disco. <a href="https://www.seagate.com/content/dam/seagate/es_es/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-1-2501US-es_ES.pdf">Ficha BarraCuda</a> · <a href="https://www.smartmontools.org/">smartmontools</a> · <a href="cuaderno-ciberseguridad.html#sqlite">Práctica de restauración</a></dd>
+</dl>
+<h3>Qué dice el coste por gigabyte</h3>
+<p>Divide el precio entre la capacidad nominal usando la misma unidad. En un ejemplo ficticio, 4 TB por 120 € son 0,03 €/GB. Un disco de 8 TB por 200 € da 0,025 €/GB, aunque el desembolso inicial es mayor. Compara también garantía, interfaz y patrón de uso. En referencias históricas, anota fecha y disponibilidad. Las inundaciones de Tailandia en 2011 muestran cómo una interrupción de suministro puede cambiar el precio en pocas semanas. <a href="https://www.xataka.com/perifericos/la-produccion-de-discos-duros-amenazada-por-las-inundaciones-en-oriente">Seguimiento publicado en 2011</a></p>
+<details><summary>Repaso · ¿Por qué un archivo grande puede leerse más rápido que muchos archivos pequeños?</summary><p>Si el archivo grande ocupa bloques consecutivos, el disco puede seguir leyendo tras posicionarse. Si los pequeños obligan a saltar entre zonas, cada búsqueda y espera de giro suma tiempo.</p></details>
+<p>El siguiente paso es entender qué cambia cuando se eliminan el cabezal y los platos. <a href="informatica-gestion-umh.html#ssd-enlace">Práctica sobre SSD SATA y NVMe</a></p>
 </article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
@@ -222,6 +259,27 @@ function actualizarRAM() {
 
 formRAM.addEventListener('submit', evento => { evento.preventDefault(); actualizarRAM(); });
 actualizarRAM();
+
+const formHDD = document.getElementById('espera-hdd');
+const salidaHDD = formHDD.querySelector('output');
+
+function esperaMecanica(rpm, busqueda) {
+    // Dividimos una vuelta en milisegundos entre dos para estimar la espera media.
+    const rotacion = 30000 / rpm;
+    return {rotacion, total: busqueda + rotacion};
+}
+
+function actualizarHDD() {
+    const rpm = Number(document.getElementById('rpm-hdd').value);
+    const busqueda = document.getElementById('busqueda-hdd').valueAsNumber;
+    const {rotacion, total} = esperaMecanica(rpm, busqueda);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+    salidaHDD.textContent = 'Espera media de giro: ' + formato.format(rotacion) +
+        ' ms. Búsqueda más giro: ' + formato.format(total) + ' ms.';
+}
+
+formHDD.addEventListener('submit', evento => { evento.preventDefault(); actualizarHDD(); });
+actualizarHDD();
 </script>
 </body>
 </html>
