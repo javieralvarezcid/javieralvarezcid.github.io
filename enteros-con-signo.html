@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enteros con signo y complemento a dos | Jardín digital</title>
+<meta name="description" content="Interpreta números negativos en binario y aprende a distinguir el acarreo del desbordamiento de enteros con signo. Incluye dos ejercicios interactivos.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/enteros-con-signo.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.pesos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem;list-style:none;padding:0;max-width:37rem}.pesos li{background:var(--panel);border:1px solid var(--line);border-radius:.35rem;text-align:center;padding:.5rem .1rem}.pesos li:first-child{background:#d6e8dd;font-weight:650}.pesos small{display:block;color:#36564b}.pesos code{font-size:1.15rem}.salida{background:var(--panel);border-left:4px solid var(--green);padding:.6rem .8rem;margin:.75rem 0;max-width:42rem;overflow-wrap:anywhere}.salida p{margin:.35rem 0}.error{color:#8f2f24}.ejemplo{font-family:ui-monospace,monospace;overflow:auto;line-height:1.5}.ayuda{font-size:.92rem;color:#36564b}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="bits-y-sistemas-de-numeracion.html">Bits y sistemas de numeración</a></li><li><a href="#sumador">Sumador</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Enteros con signo y complemento a dos</h1><p>El patrón <code>11111111</code> puede significar 255 o −1. Para saber cuál, hace falta conocer el tamaño del dato y cómo lo interpreta el programa. En este capítulo aprenderás a leer negativos en binario y a reconocer cuándo el resultado de una suma queda fuera del intervalo disponible.</p></header>
+<section><h2>Un patrón, dos lecturas</h2><p>Con ocho bits sin signo, los pesos van de 128 a 1 y todos se suman. En complemento a dos, el bit izquierdo pesa −128 y los otros siete conservan sus pesos positivos. Por ejemplo, <code>11111011</code> vale 251 sin signo. Al leerlo con signo, suma −128 + 64 + 32 + 16 + 8 + 2 + 1 y obtienes −5. Una forma equivalente es restar 256 al valor sin signo cuando el bit izquierdo está a 1.</p>
+<figure class="esquema"><ol class="pesos" aria-label="Patrón 11111011 y pesos con signo"><li><small>−128</small><code>1</code></li><li><small>64</small><code>1</code></li><li><small>32</small><code>1</code></li><li><small>16</small><code>1</code></li><li><small>8</small><code>1</code></li><li><small>4</small><code>0</code></li><li><small>2</small><code>1</code></li><li><small>1</small><code>1</code></li></ol><figcaption><strong><code>11111011</code> equivale a −5.</strong> Cada uno activa el peso que figura encima. El peso 4 queda fuera de la suma.</figcaption></figure>
+<div class="tabla"><table><caption>Intervalos de enteros en complemento a dos</caption><thead><tr><th scope="col">Ancho</th><th scope="col">Mínimo</th><th scope="col">Máximo</th></tr></thead><tbody><tr><th scope="row">4 bits</th><td>−8</td><td>7</td></tr><tr><th scope="row">8 bits</th><td>−128</td><td>127</td></tr><tr><th scope="row">16 bits</th><td>−32 768</td><td>32 767</td></tr></tbody></table></div><p>Con <var>n</var> bits, el intervalo va de −2<sup>n−1</sup> a 2<sup>n−1</sup> − 1. Cuando el bit izquierdo vale cero, una de las combinaciones representa al cero. Eso deja un valor negativo más que positivos.</p></section>
+<section id="interpretacion"><h2>Interpreta tus propios bits</h2><form id="lector" novalidate><label for="patron">Patrón de 4, 8 o 16 bits</label><input id="patron" type="text" spellcheck="false" autocomplete="off" value="1111 1011" aria-describedby="aviso-lector"><button>Interpretar bits</button><p id="aviso-lector" class="error" role="alert" hidden></p></form><output class="salida" id="lectura" aria-live="polite"></output><p>Prueba <code>1000</code> y <code>10000000</code>. El primero representa −8 en cuatro bits. El segundo representa −128 en ocho bits. La anchura determina el peso del bit de la izquierda.</p></section>
+<section><h2>Cómo escribir un número negativo</h2><p>Para escribir −5 con ocho bits, parte de +5 con todos los ceros iniciales. Invierte los ocho bits y suma uno. Conserva el ancho desde el principio.</p><pre class="ejemplo">+5 en ocho bits    00000101
+Invertir           11111010
+Sumar 1            11111011</pre><p>Puedes comprobarlo sumando +5 y −5 en binario. La operación da <code>1 00000000</code>. El uno que sale del byte es el acarreo y los ocho bits que quedan representan cero.</p><details><summary>Repaso · ¿Cómo se conserva −5 al pasar de 4 a 8 bits?</summary><p>En cuatro bits, −5 se escribe <code>1011</code>. Al ampliar, repite el bit izquierdo hasta llenar el ancho nuevo. Resulta <code>11111011</code>. Para un número no negativo se añaden ceros. Esta operación se llama extensión de signo.</p></details></section>
+<section id="sumador"><h2>Acarreo y desbordamiento</h2><p>A ocho bits, <code>01111111 + 00000001</code> da <code>10000000</code>. No sale un bit a la izquierda, pero 128 excede el máximo con signo. El patrón almacenado se leería como −128. El desbordamiento con signo se produce cuando dos números del mismo signo dan un patrón de signo contrario. Con signos opuestos, la suma cabe en el intervalo.</p><form id="suma" novalidate><label for="ancho">Ancho de la suma</label><select id="ancho"><option value="4">4 bits</option><option value="8" selected>8 bits</option><option value="16">16 bits</option></select><p class="ayuda" id="rango"></p><label for="a">Primer entero decimal</label><input id="a" type="number" step="1" value="127" aria-describedby="rango aviso-suma"><label for="b">Segundo entero decimal</label><input id="b" type="number" step="1" value="1" aria-describedby="rango aviso-suma"><button>Sumar</button><p id="aviso-suma" class="error" role="alert" hidden></p></form><div class="salida" id="resultado-suma" role="status"></div><p>Compara <code>127 + 1</code> con <code>−1 + 1</code> a ocho bits. La primera desborda sin acarreo. La segunda tiene acarreo y su resultado firmado cabe. El simulador enseña el patrón que queda al operar a ancho fijo. El comportamiento de un lenguaje ante un resultado fuera de rango depende de sus tipos y reglas.</p><noscript><p>Los ejemplos están resueltos en el texto. Para probar valores propios, activa JavaScript.</p></noscript></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://diveintosystems.org/book/C4-Binary/signed.html">Dive Into Systems · enteros binarios con signo</a>.</li><li><a href="https://diveintosystems.org/book/C4-Binary/overflow.html">Dive Into Systems · desbordamiento de enteros</a>.</li><li><a href="estructura-computadores.html">CPU y sumador interactivo</a> para seguir los acarreos en el circuito.</li></ul></section>
+</main>
+<script>
+function limites(ancho) {
+  const modulo = 2 ** ancho;
+  return { modulo, minimo: -modulo / 2, maximo: modulo / 2 - 1 };
+}
+function interpretar(bits) {
+  const patron = bits.replace(/\s/g, '');
+  if (!/^(?:[01]{4}|[01]{8}|[01]{16})$/.test(patron)) {
+    throw new Error('Escribe exactamente 4, 8 o 16 cifras binarias. Puedes separarlas con espacios.');
+  }
+  const sinSigno = Number.parseInt(patron, 2);
+  const { modulo, minimo, maximo } = limites(patron.length);
+  // El bit izquierdo indica si hay que interpretar el patrón en el tramo negativo.
+  const conSigno = patron[0] === '1' ? sinSigno - modulo : sinSigno;
+  return { patron, sinSigno, conSigno, modulo, minimo, maximo };
+}
+function sumar(a, b, ancho) {
+  const { modulo, minimo, maximo } = limites(ancho);
+  const patronDe = valor => valor.toString(2).padStart(ancho, '0');
+  // Sumamos los patrones positivos y guardamos solo los bits que caben.
+  const codigoA = (a + modulo) % modulo;
+  const codigoB = (b + modulo) % modulo;
+  const sumaCodigos = codigoA + codigoB;
+  const patron = patronDe(sumaCodigos % modulo);
+  const exacta = a + b;
+  return {
+    izquierda: patronDe(codigoA), derecha: patronDe(codigoB),
+    almacenada: interpretar(patron).conSigno, patron, exacta,
+    acarreo: sumaCodigos >= modulo, desborda: exacta < minimo || exacta > maximo,
+  };
+}
+const el = id => document.getElementById(id);
+function aviso(id, texto) {
+  el(id).textContent = texto;
+  el(id).hidden = !texto;
+}
+function leerPatron() {
+  try {
+    const r = interpretar(el('patron').value);
+    el('lectura').textContent = r.patron + ' · Sin signo: ' + r.sinSigno + ' · Con signo: ' + r.conSigno + ' · Intervalo con signo: de ' + r.minimo + ' a ' + r.maximo + '.';
+    el('patron').removeAttribute('aria-invalid');
+    aviso('aviso-lector', '');
+  } catch (error) {
+    el('lectura').textContent = '';
+    el('patron').setAttribute('aria-invalid', 'true');
+    aviso('aviso-lector', error.message);
+  }
+}
+function actualizarRango() {
+  const { minimo, maximo } = limites(Number(el('ancho').value));
+  el('rango').textContent = 'Cada operando debe estar entre ' + minimo + ' y ' + maximo + '.';
+  el('resultado-suma').replaceChildren();
+  for (const id of ['a','b']) el(id).removeAttribute('aria-invalid');
+  aviso('aviso-suma', '');
+}
+function calcularSuma() {
+  const ancho = Number(el('ancho').value);
+  const { minimo, maximo } = limites(ancho);
+  const operandos = ['a','b'].map(id => {
+    const campo = el(id);
+    const valor = campo.valueAsNumber;
+    const valido = Number.isInteger(valor) && valor >= minimo && valor <= maximo;
+    if (valido) campo.removeAttribute('aria-invalid');
+    else campo.setAttribute('aria-invalid', 'true');
+    return valido ? valor : null;
+  });
+  if (operandos.includes(null)) {
+    el('resultado-suma').replaceChildren();
+    aviso('aviso-suma', 'Introduce dos enteros entre ' + minimo + ' y ' + maximo + '.');
+    return;
+  }
+  aviso('aviso-suma', '');
+  const r = sumar(...operandos, ancho);
+  const lineas = [r.izquierda + ' + ' + r.derecha + ' → ' + r.patron, 'Suma matemática: ' + r.exacta + ' · Lectura con signo del patrón: ' + r.almacenada + '.', 'Acarreo de salida: ' + (r.acarreo ? 'sí' : 'no') + ' · Desbordamiento con signo: ' + (r.desborda ? 'sí' : 'no') + '.'];
+  el('resultado-suma').replaceChildren(...lineas.map(texto => {
+    const linea = document.createElement('p');
+    linea.textContent = texto;
+    return linea;
+  }));
+}
+el('lector').addEventListener('submit', evento => { evento.preventDefault(); leerPatron(); });
+el('suma').addEventListener('submit', evento => { evento.preventDefault(); calcularSuma(); });
+el('ancho').addEventListener('change', actualizarRango);
+actualizarRango();
+leerPatron();
+calcularSuma();
+</script>
+</body>
+</html>
