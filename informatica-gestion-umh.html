@@ -213,6 +213,31 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <nav aria-label="Fuentes y código del control PWM"><a href="https://www.noctua.at/en/support/faqs/how-do-i-optimise-my-fan-settings">Noctua · PWM y curvas de ventilación</a><a href="https://docs.kernel.org/hwmon/f71805f.html">Documentación de Linux · Control por temperatura</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="ventilador-pwm.js">Descargar JavaScript del ventilador</button></nav>
 <pre><code>node -e "const {compararPWM}=require('./ventilador-pwm.js'); console.table(compararPWM([58,60,59,61,58,56,55,59]))"</code></pre>
 </details>
+<details id="fuente-eficiencia"><summary>Fuentes de alimentación · Vatios, eficiencia y kWh</summary>
+<p>Una fuente de 650 W puede entregar hasta su potencia nominal en las condiciones especificadas por el fabricante. Lo que toma del enchufe depende de la carga. Si los componentes piden 225 W y la fuente trabaja al 90 % de eficiencia, desde la red entran 250 W y unos 25 W se disipan principalmente como calor.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 128" width="360" height="128" role="img" aria-labelledby="fuente-potencia-dibujo" xmlns="http://www.w3.org/2000/svg">
+<title id="fuente-potencia-dibujo">De 250 vatios del enchufe, 225 llegan a los componentes y 25 se pierden en la conversión</title>
+<rect x="1" y="1" width="358" height="126" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<rect x="20" y="49" width="288" height="24" rx="3" fill="#165645"/>
+<rect x="308" y="49" width="32" height="24" rx="3" fill="#a3492b"/>
+<path d="M324 73v12h-14" fill="none" stroke="#a3492b" stroke-width="2"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+<text x="20" y="35">250 W del enchufe</text><text x="20" y="106">225 W a los componentes</text><text x="320" y="106" text-anchor="end">25 W de pérdidas</text>
+</g></svg>
+<figcaption>La barra representa la potencia de entrada repartida entre la salida útil y las pérdidas.</figcaption>
+</figure>
+<form id="calcular-fuente">
+<label for="salida-fuente">Potencia que piden los componentes (W)</label><input id="salida-fuente" type="number" value="225" min="0" max="2000" step="1" required>
+<label for="eficiencia-fuente">Eficiencia de la fuente a esa carga (%)</label><input id="eficiencia-fuente" type="number" value="90" min="1" max="100" step="1" required>
+<label for="horas-fuente">Horas a esa carga</label><input id="horas-fuente" type="number" value="4" min="0" max="24" step="0.5" required>
+<button>Estimar consumo</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Divide la potencia de salida por la eficiencia expresada como fracción. Multiplica los vatios de entrada por las horas y divide entre 1000 para obtener kWh. En el ejemplo, 250 W durante cuatro horas equivalen a 1 kWh.</p>
+<p><strong>Alcance.</strong> La calculadora supone carga y eficiencia constantes. 80 PLUS publica resultados en puntos de carga concretos. Para estimar el consumo real de un PC que alterna tareas y reposo, un medidor de energía en el enchufe permite registrar los kWh durante ese periodo.</p>
+<nav aria-label="Fuentes y código del consumo eléctrico"><a href="montaje.html">Práctica de compatibilidad y potencia</a><a href="https://www.clearesult.com/80plus/program-details">Programa 80 PLUS</a><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php">EIA · Vatios y kilovatios hora</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="fuente-eficiencia.js">Descargar JavaScript de consumo</button></nav>
+<pre><code>node -e "const {estimarConsumo}=require('./fuente-eficiencia.js'); console.log(estimarConsumo(225,90,4))"</code></pre>
+</details>
 <details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
@@ -932,6 +957,24 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="fuente-eficiencia.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function estimarConsumo(salidaW, eficiencia, horas) {
+    if (!Number.isInteger(salidaW) || salidaW < 0 || salidaW > 2000 ||
+        !Number.isInteger(eficiencia) || eficiencia < 1 || eficiencia > 100 ||
+        !Number.isInteger(horas * 2) || horas < 0 || horas > 24) {
+        throw new RangeError('Indica de 0 a 2000 W, de 1 a 100 % y de 0 a 24 horas en pasos de media hora.');
+    }
+
+    // Al enchufe llega la demanda útil más lo que se pierde durante la conversión.
+    const entradaW = salidaW / (eficiencia / 100);
+    return {entradaW, perdidasW: entradaW - salidaW, energiaKWh: entradaW * horas / 1000};
+}
+
+if (typeof module !== 'undefined') module.exports = {estimarConsumo};
+</script>
 <script id="ventilador-pwm.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -1232,6 +1275,14 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('calcular-fuente', () => {
+    const {entradaW, perdidasW, energiaKWh} = estimarConsumo(byId('salida-fuente').valueAsNumber,
+        byId('eficiencia-fuente').valueAsNumber, byId('horas-fuente').valueAsNumber);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 4});
+    return 'Enchufe: ' + formato.format(entradaW) + ' W · Pérdidas: ' +
+        formato.format(perdidasW) + ' W · Energía: ' + formato.format(energiaKWh) + ' kWh';
 });
 
 conectar('simular-pwm', () => {
