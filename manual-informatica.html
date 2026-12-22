@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="informatica-gestion-umh.html#ram-ddr">memoria RAM</a> y <a href="informatica-gestion-umh.html#ssd-enlace">almacenamiento</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y <a href="informatica-gestion-umh.html#ssd-enlace">almacenamiento</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -84,6 +84,40 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <p>Comprueba el modelo y la revisión de placa, la lista de CPU admitidas y la versión mínima de BIOS o UEFI. Revisa la RAM, si hay gráfica integrada, el anclaje del disipador y su espacio. Sigue el manual para orientar el procesador y conectar el ventilador a CPU_FAN. En el primer arranque, verifica que la UEFI detecte CPU y RAM y consulta los indicadores de diagnóstico de la placa si falta imagen. <a href="https://www.amd.com/en/products/processors/chipsets/am5.html">Compatibilidad de la plataforma AM5</a> · <a href="montaje.html">Práctica de montaje</a></p>
 <p>Para calcular el coste, suma CPU, placa, RAM y disipador cuando no puedas reutilizarlos. Como referencia histórica, se anunció el Ryzen 7 9800X3D a 534,90 € en España en noviembre de 2024. Equivale al 3,42 % de los 15.620 € de ingreso medio por persona de ese año según el INE. Es una forma de comparar órdenes de magnitud usando el mismo año. <a href="https://www.geeknetic.es/Noticia/33087/El-AMD-Ryzen-7-9800X3D-estara-disponible-manana-por-534-90-euros.html">Precio de lanzamiento publicado</a> · <a href="https://www.ine.es/dyngs/Prensa/ECV2025.htm">INE · ECV 2025</a></p>
 <details><summary>Repaso · ¿Encajar en el zócalo basta para arrancar?</summary><p>Consulta la lista de CPU del fabricante de la placa y la versión mínima de BIOS. Dos placas con el mismo zócalo pueden necesitar versiones distintas de firmware.</p></details>
+</article>
+<article id="memoria-ram">
+<header><h2>Memoria RAM · Dónde trabaja un programa</h2><p>Al abrir una aplicación, el sistema operativo pone en RAM las partes del programa y los datos que necesita en ese momento. La CPU lee y escribe ahí, normalmente a través de sus cachés. Guardar un documento hace que el programa pida escribirlo en almacenamiento persistente. Al apagar el equipo se pierde el contenido de la DRAM.</p></header>
+<h3>Capacidad, velocidad y espera</h3>
+<ul>
+<li><strong>Capacidad.</strong> Indica cuántos datos caben. Si la memoria física escasea, el sistema puede recuperar memoria, trasladar páginas a almacenamiento si está configurado para ello o dejar de admitir nuevas reservas. <a href="informatica-gestion-umh.html#memoria-virtual">Práctica de memoria virtual</a></li>
+<li><strong>Ancho de banda.</strong> Indica cuántos datos se pueden mover por segundo. Depende de la tasa en MT/s y del ancho de los canales activos. <a href="informatica-gestion-umh.html#ram-ddr">Calculadora de ancho de banda DDR</a></li>
+<li><strong>Latencia.</strong> Indica cuánto tarda una operación. CL mide en ciclos el intervalo desde una orden de lectura hasta que empieza a salir el dato en la DRAM. El tiempo que percibe un programa también incluye otros pasos, como esperar turno o activar una fila.</li>
+</ul>
+<h3>De los tubos a los módulos DDR</h3>
+<p>«Acceso aleatorio» significa que se puede seleccionar una dirección concreta. El Manchester Baby utilizó en 1948 un tubo Williams-Kilburn para almacenar 32 palabras de 32 bits, equivalentes a 128 bytes. En 1953, Whirlwind incorporó memoria de anillos magnéticos, capaz de conservar los bits sin corriente. En 1970, el Intel 1103 empaquetó 1024 bits en un chip de DRAM. La DRAM guarda la información como carga eléctrica y debe refrescarla periódicamente. <a href="https://www.computerhistory.org/timeline/memory-storage/">Cronología de memoria y almacenamiento del Computer History Museum</a></p>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Intel_C1103.jpg/1280px-Intel_C1103.jpg" width="1280" height="853" alt="Chip de memoria Intel C1103 con encapsulado cerámico y pines laterales"><figcaption><strong>Intel C1103.</strong> Un chip de DRAM de 1024 bits, equivalente a 128 bytes. <a href="https://commons.wikimedia.org/wiki/File:Intel_C1103.jpg">Thomas Nguyen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ramaxel_16_GB_DDR5-5600_SO-DIMM_memory_module.jpg/500px-Ramaxel_16_GB_DDR5-5600_SO-DIMM_memory_module.jpg" width="500" height="580" alt="Módulo compacto SO-DIMM con chips DDR5 y contactos en el borde"><figcaption><strong>SO-DIMM DDR5.</strong> Un módulo compacto de 16 GB. El formato del módulo y la generación de memoria son dos datos distintos. <a href="https://commons.wikimedia.org/wiki/File:Ramaxel_16_GB_DDR5-5600_SO-DIMM_memory_module.jpg">ITEagle Europe · Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<p>En los PC, FPM y EDO se usaron en módulos SIMM. Después, SDR SDRAM sincronizó las transferencias con el reloj. DDR empezó a transferir en ambos flancos y DDR2 elevó las tasas reduciendo la tensión nominal. SIMM, DIMM y SO-DIMM describen el módulo físico. SDR y DDR describen el tipo de memoria. <a href="https://www.kingston.com/unitedkingdom/es/memory/kingston-glossary">Glosario de generaciones de Kingston</a></p>
+<table><caption>Cómo distinguir DIMM de sobremesa por generación</caption><thead><tr><th scope="col">Generación</th><th scope="col">Contactos</th><th scope="col">Tensión nominal</th><th scope="col">Ejemplo de tasa</th></tr></thead><tbody>
+<tr><th scope="row">DDR3</th><td>240</td><td>1,5 V</td><td>1600 MT/s</td></tr>
+<tr><th scope="row">DDR4</th><td>288</td><td>1,2 V</td><td>3200 MT/s</td></tr>
+<tr><th scope="row">DDR5</th><td>288</td><td>1,1 V</td><td>4800 MT/s</td></tr>
+</tbody></table>
+<p>DDR4 y DDR5 comparten el número de contactos en DIMM de sobremesa. La muesca, la señalización y el circuito son distintos. Un DIMM DDR5 convencional organiza sus 64 bits de datos en dos subcanales de 32 bits. Para montar dos módulos, usa las ranuras y combinaciones que indique el manual de la placa. <a href="https://www.kingston.com/en/blog/pc-performance/ddr5-overview">Características de DDR5</a></p>
+<h3>Comparar la latencia CAS</h3>
+<p>CL16 significa 16 ciclos. Para expresar esos ciclos en nanosegundos, calcula <strong>CL × 2000 ÷ MT/s</strong>. El 2000 combina las dos transferencias por ciclo de DDR con la conversión a nanosegundos. Prueba DDR4-3200 CL16 y DDR5-6000 CL30. Ambos ejemplos dan 10 ns de CAS, aunque la tasa de transferencia es distinta. <a href="https://www.kingston.com/es/blog/gaming/cas-latency-cl-ram-timing-explained">Kingston · Cómo interpretar CL</a></p>
+<form id="latencia-ram">
+<label for="tasa-ram">Tasa DDR (MT/s)</label><input id="tasa-ram" type="number" min="1" max="20000" step="1" value="3200" required>
+<label for="cl-ram">Latencia CAS (CL en ciclos)</label><input id="cl-ram" type="number" min="1" max="200" step="1" value="16" required>
+<button>Calcular latencia CAS</button><output aria-live="polite"></output>
+</form>
+<p>El cálculo estima únicamente el tramo CAS. Las filas, la cola de peticiones, el controlador y el resto del recorrido influyen en el tiempo total de acceso.</p>
+<h3>Compatibilidad y coste</h3>
+<p>Comprueba generación, formato, capacidad por ranura, velocidad admitida y combinaciones en la lista de memorias probadas por el fabricante de la placa. Los perfiles XMP o EXPO dependen de la plataforma, el kit y la configuración. Para comparar costes, anota la referencia completa, la capacidad total, cuántos módulos trae y la fecha. En octubre de 2021 se publicó un precio de 219 € para un kit Crucial DDR5-4800 de 32 GB, unos 6,84 €/GB en ese ejemplo histórico. <a href="https://www.geeknetic.es/Noticia/23470/Los-modulos-DDR5-4800-de-Crucial-se-ponen-a-la-venta-desde-59-28-euros.html">Precio publicado en 2021</a></p>
+<p>El mercado de DRAM cambió en 2026 con el encarecimiento de contratos y la demanda de centros de datos. Un dato del mercado mayorista y el precio de un kit concreto en tienda miden cosas distintas. <a href="https://www.trendforce.com/presscenter/news/20261201-13333.html">TrendForce · Informe del tercer trimestre de 2026</a></p>
+<details><summary>Repaso · ¿Qué aporta más RAM cuando se agota la memoria física?</summary><p>Permite mantener más páginas disponibles en memoria. Si el sistema las estaba moviendo a almacenamiento, ampliar la capacidad puede reducir esa espera. Para ampliar, consulta los capítulos gratuitos de memoria virtual de <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Operating Systems: Three Easy Pieces</a>.</p></details>
 </article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
@@ -170,6 +204,24 @@ function actualizarCPU() {
 
 formCPU.addEventListener('submit', evento => { evento.preventDefault(); actualizarCPU(); });
 actualizarCPU();
+
+const formRAM = document.getElementById('latencia-ram');
+const salidaRAM = formRAM.querySelector('output');
+
+function latenciaCAS(tasaMTs, ciclos) {
+    // DDR hace dos transferencias por ciclo. El resultado representa solo el tiempo CAS.
+    return ciclos * 2000 / tasaMTs;
+}
+
+function actualizarRAM() {
+    const tasa = document.getElementById('tasa-ram').valueAsNumber;
+    const ciclos = document.getElementById('cl-ram').valueAsNumber;
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 3});
+    salidaRAM.textContent = 'Latencia CAS estimada: ' + formato.format(latenciaCAS(tasa, ciclos)) + ' ns.';
+}
+
+formRAM.addEventListener('submit', evento => { evento.preventDefault(); actualizarRAM(); });
+actualizarRAM();
 </script>
 </body>
 </html>
