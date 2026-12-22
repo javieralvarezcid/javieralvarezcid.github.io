@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidades de información y velocidad de transferencia | Jardín digital</title>
+<meta name="description" content="Aprende a convertir bits, bytes, MB y MiB. Compara los GB de un disco con sus GiB y calcula cuánto tarda una transferencia.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/unidades-de-informacion.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.byte-demo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem;max-width:31rem}.byte-demo span{text-align:center;background:#d6e8dd;border:1px solid var(--line);border-radius:.3rem;padding:.45rem 0;font:1rem ui-monospace,monospace}.campos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.65rem}.campos input,.campos select{width:100%;min-width:0}output{overflow-wrap:anywhere;color:var(--text);background:var(--panel);border-left:4px solid var(--green);padding:.5rem .75rem;margin:.75rem 0;max-width:42rem}output span{display:block}.error{color:#8f2f24}.ejemplos{display:flex;flex-wrap:wrap;gap:.45rem}.ejemplos button{margin:0;background:var(--panel);color:var(--green)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="fracciones-y-punto-flotante.html">Fracciones binarias</a></li><li><a href="#capacidad">Conversor</a></li><li><a href="#transferencia">Transferencias</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Unidades de información</h1><p>Un disco anuncia 1 TB y un programa muestra unos 931 GiB. Una conexión de 100 Mbit/s admite hasta 12,5 MB/s antes de descontar la sobrecarga. Aprende a leer esas cifras, convertirlas y estimar cuánto tarda un archivo en llegar.</p></header>
+<section><h2>De bits a bytes</h2><p>Un bit distingue dos estados. Un byte reúne ocho bits. En este capítulo usamos <strong>bit</strong> para el primero y <strong>B</strong> para el segundo. Encontrarás también Mb/s o Mbps para megabits por segundo. Fíjate en la B mayúscula cuando la ficha técnica hable de bytes.</p><figure class="esquema"><div class="byte-demo" aria-hidden="true"><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div><figcaption><strong>Un byte, ocho posiciones.</strong> Para pasar de bytes a bits, multiplica por ocho. Para pasar de bits a bytes, divide entre ocho.</figcaption></figure></section>
+<section id="capacidad"><h2>Capacidad decimal y binaria</h2><p>Los múltiplos decimales saltan de 1000 en 1000. Los binarios saltan de 1024 en 1024. Si el fabricante indica un terabyte decimal, la ficha expresa 1&nbsp;000&nbsp;000&nbsp;000&nbsp;000 bytes. Al dividir esa cifra por 2<sup>30</sup>, obtienes aproximadamente 931,32 GiB. La cifra cambia al cambiar la unidad. Las particiones, el formato y los metadatos pueden afectar aparte al espacio utilizable.</p>
+<div class="tabla"><table><caption>Equivalencias en bytes</caption><thead><tr><th scope="col">Decimal</th><th scope="col">Factor</th><th scope="col">Binario</th><th scope="col">Factor</th></tr></thead><tbody><tr><th scope="row">kB</th><td>10<sup>3</sup></td><td>KiB</td><td>2<sup>10</sup></td></tr><tr><th scope="row">MB</th><td>10<sup>6</sup></td><td>MiB</td><td>2<sup>20</sup></td></tr><tr><th scope="row">GB</th><td>10<sup>9</sup></td><td>GiB</td><td>2<sup>30</sup></td></tr><tr><th scope="row">TB</th><td>10<sup>12</sup></td><td>TiB</td><td>2<sup>40</sup></td></tr></tbody></table></div>
+<h3>Conversor de capacidad</h3><form id="cap" novalidate><div class="campos"><div><label for="cantidad">Cantidad</label><input id="cantidad" type="text" inputmode="decimal" value="1" aria-describedby="aviso-cap"></div><div><label for="unidad-origen">Unidad de origen</label><select id="unidad-origen"><option value="bit">bit</option><option value="B">B</option><option value="kB">kB</option><option value="KiB">KiB</option><option value="MB">MB</option><option value="MiB">MiB</option><option value="GB">GB</option><option value="GiB">GiB</option><option value="TB" selected>TB</option><option value="TiB">TiB</option></select></div></div><label for="unidad-destino">Unidad de destino</label><select id="unidad-destino"><option value="bit">bit</option><option value="B">B</option><option value="kB">kB</option><option value="KiB">KiB</option><option value="MB">MB</option><option value="MiB">MiB</option><option value="GB">GB</option><option value="GiB" selected>GiB</option><option value="TB">TB</option><option value="TiB">TiB</option></select><button>Convertir capacidad</button><div class="ejemplos" aria-label="Ejemplos de capacidad"><button type="button" data-caso="disco">Disco de 1 TB</button><button type="button" data-caso="memoria">1 MiB en bytes</button></div><p id="aviso-cap" role="alert" class="error" hidden></p></form><output id="salida-cap" aria-live="polite"></output><p>Para comprobar un resultado, pasa primero a una unidad común y después divide por el factor de la unidad de destino. Por ejemplo, 2 MiB son 2 × 1&nbsp;048&nbsp;576 B, es decir, 2&nbsp;097&nbsp;152 B.</p></section>
+<section id="transferencia"><h2>Cuánto tarda una transferencia</h2><p>Una capacidad mide un volumen de datos. Una tasa mide volumen por segundo. Antes de dividir, convierte las dos cifras a unidades compatibles. Para 100 MB y 100 Mbit/s, el archivo ocupa 800 Mbit y la división da 8 segundos. Esa es una estimación ideal con velocidad constante. Si el caudal útil es el 80 %, pasan 80 Mbit/s de datos y el cálculo da 10 segundos.</p><p>En una copia real influyen las cabeceras, las retransmisiones, el disco y las variaciones de velocidad. Si tienes una medida de caudal útil, introdúcela directamente y usa 100 % para evitar descontar la sobrecarga dos veces. Si solo tienes la velocidad anunciada, el porcentaje sirve para comparar escenarios.</p>
+<h3>Calculadora de transferencia</h3><form id="red" novalidate><div class="campos"><div><label for="tamano">Tamaño del archivo</label><input id="tamano" type="text" inputmode="decimal" value="100" aria-describedby="aviso-red"></div><div><label for="unidad-tamano">Unidad del archivo</label><select id="unidad-tamano"><option value="bit">bit</option><option value="B">B</option><option value="kB">kB</option><option value="KiB">KiB</option><option value="MB" selected>MB</option><option value="MiB">MiB</option><option value="GB">GB</option><option value="GiB">GiB</option><option value="TB">TB</option><option value="TiB">TiB</option></select></div><div><label for="tasa">Velocidad</label><input id="tasa" type="text" inputmode="decimal" value="100" aria-describedby="aviso-red"></div><div><label for="unidad-tasa">Unidad de velocidad</label><select id="unidad-tasa"><option value="kbit/s">kbit/s</option><option value="Mbit/s" selected>Mbit/s</option><option value="Gbit/s">Gbit/s</option><option value="MB/s">MB/s</option><option value="MiB/s">MiB/s</option></select></div></div><label for="util">Porcentaje aprovechable</label><input id="util" type="text" inputmode="decimal" value="80" aria-describedby="aviso-red"><button>Calcular transferencia</button><p id="aviso-red" role="alert" class="error" hidden></p></form><output id="salida-red" aria-live="polite"></output><noscript><p>Los ejemplos del capítulo se pueden leer sin JavaScript. Actívalo para usar los calculadores.</p></noscript>
+<details><summary>Repaso · ¿Cuánto tarda 1 GB a 1 Gbit/s?</summary><p>Un GB decimal equivale a 8 Gbit. A un gigabit por segundo, el mínimo teórico es 8 segundos. Si la cifra inicial es 1 GiB, son 1&nbsp;073&nbsp;741&nbsp;824 bytes y el tiempo es aproximadamente 8,59 segundos.</p></details></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://physics.nist.gov/cuu/Units/binary.html">NIST · prefijos binarios y equivalencias</a>.</li><li><a href="https://www.nist.gov/pml/special-publication-330/sp-330-section-3">NIST · prefijos decimales del SI</a>.</li><li><a href="hardware-discos-hdd.html">Discos duros y capacidad visible</a>.</li><li><a href="hardware-tarjetas-red.html">Tarjetas de red y velocidad de enlace</a>.</li><li><a href="bytes-y-texto.html">Del texto a los bytes</a>.</li></ul></section>
+</main>
+<script>
+function cantidad(texto) {
+  const partes=/^([0-9]{1,12})(?:[,.]([0-9]{1,8}))?$/.exec(texto.trim());
+  if (!partes) throw new Error('Introduce un número de 0 o más, con hasta 12 cifras enteras y 8 decimales. Usa coma o punto, sin separadores de miles.');
+  const decimales=partes[2]||'';
+  return [BigInt(partes[1]+decimales),10n**BigInt(decimales.length)];
+}
+function mostrar(n,d,precision=8) {
+  if(n===0n) return '0';
+  const escala=10n**BigInt(precision);
+  const desplazado=n*escala;
+  // El cálculo conserva la fracción exacta. Solo se redondea al mostrarla.
+  const redondeado=(desplazado*2n+d)/(2n*d);
+  if(redondeado===0n)return 'menos de '+(precision===0?'1':'0,'+'0'.repeat(precision-1)+'1');
+  const entero=(redondeado/escala).toLocaleString('es-ES');
+  const decimales=(redondeado%escala).toString().padStart(precision,'0').replace(/0+$/,'');
+  return (desplazado%d===0n?'':'≈ ')+entero+(decimales?','+decimales:'');
+}
+function convertir(datos,origen,destino) {
+  // Una misma unidad interna, el bit, permite comparar prefijos binarios y decimales.
+  return [datos[0]*origen,datos[1]*destino];
+}
+function transferencia(tamano,factorTamano,tasa,factorTasa,util) {
+  const [sn,sd]=tamano;
+  const [rn,rd]=tasa;
+  const [pn,pd]=util;
+  if (rn===0n) throw new Error('La velocidad debe ser mayor que cero.');
+  if (pn===0n||pn>100n*pd) throw new Error('El porcentaje aprovechable debe estar entre más de 0 y 100.');
+  const bruta=[sn*factorTamano*rd,sd*rn*factorTasa];
+  return {bruta,real:[bruta[0]*100n*pd,bruta[1]*pn],tasaUtil:[rn*factorTasa*pn,rd*100n*pd*8_000_000n]};
+}
+const factores=Object.fromEntries([["bit","1"],["B","8"],["kB","8000"],["KiB","8192"],["MB","8000000"],["MiB","8388608"],["GB","8000000000"],["GiB","8589934592"],["TB","8000000000000"],["TiB","8796093022208"]].map(([k,v])=>[k,BigInt(v)]));
+const tasas=Object.fromEntries([["kbit/s","1000"],["Mbit/s","1000000"],["Gbit/s","1000000000"],["MB/s","8000000"],["MiB/s","8388608"]].map(([k,v])=>[k,BigInt(v)]));
+const el=id=>document.getElementById(id);
+function valor(id) { return el(id).value; }
+function calcular(tipo,operacion) {
+  const salida=el('salida-'+tipo);
+  const aviso=el('aviso-'+tipo);
+  try {
+    const lineas=operacion();
+    const elementos=lineas.map(texto=>{
+      const linea=document.createElement('span');
+      linea.textContent=texto;
+      return linea;
+    });
+    aviso.hidden=true;
+    aviso.textContent='';
+    salida.hidden=false;
+    salida.replaceChildren(...elementos);
+  } catch(error) {
+    salida.replaceChildren();
+    salida.hidden=true;
+    aviso.hidden=false;
+    aviso.textContent=error.message;
+  }
+}
+function capacidad() {
+  calcular('cap',()=>{
+    const entrada=cantidad(valor('cantidad'));
+    const origen=valor('unidad-origen');
+    const destino=valor('unidad-destino');
+    const resultado=convertir(entrada,factores[origen],factores[destino]);
+    const bits=convertir(entrada,factores[origen],1n);
+    return [mostrar(...resultado)+' '+destino,'Paso intermedio: '+mostrar(...bits)+' bit.'];
+  });
+}
+function tiempo() {
+  calcular('red',()=>{
+    const r=transferencia(cantidad(valor('tamano')),factores[valor('unidad-tamano')],cantidad(valor('tasa')),tasas[valor('unidad-tasa')],cantidad(valor('util')));
+    return ['Tiempo ideal: '+mostrar(...r.bruta,4)+' s.','Tiempo al porcentaje elegido: '+mostrar(...r.real,4)+' s.','Velocidad útil: '+mostrar(...r.tasaUtil,6)+' MB/s.'];
+  });
+}
+el('cap').addEventListener('submit',evento=>{evento.preventDefault();capacidad();});
+el('red').addEventListener('submit',evento=>{evento.preventDefault();tiempo();});
+for(const boton of document.querySelectorAll('[data-caso]')) {
+  boton.addEventListener('click',()=>{
+    const disco=boton.dataset.caso==='disco';
+    el('cantidad').value='1';
+    el('unidad-origen').value=disco?'TB':'MiB';
+    el('unidad-destino').value=disco?'GiB':'B';
+    capacidad();
+  });
+}
+capacidad();
+tiempo();
+</script>
+</body>
+</html>
