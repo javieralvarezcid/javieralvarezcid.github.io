@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador de montaje de PC | Javier Álvarez Cid</title>
-<meta name="description" content="Práctica interactiva de montaje de PC para Formación Profesional. Comprueba socket, RAM, M.2, espacio, conectores y potencia con componentes ficticios.">
+<title>Montaje de un PC desde cero | Jardín digital</title>
+<meta name="description" content="Guía ilustrada y simulador de montaje de un PC. Comprueba compatibilidad, medidas, cableado, refrigeración y primer arranque con un caso completo.">
 <link rel="canonical" href="https://javieralvarezcid.github.io/montaje.html">
 <style>
 :root {font:1rem/1.55 system-ui,sans-serif;background:#f4f3e9;color:#172e28;--green:#165645;--line:#c9d0c4;--panel:#fffdf6}
@@ -15,17 +15,31 @@
 .panel{padding:clamp(1rem,3vw,1.55rem);background:var(--panel);border:1px solid var(--line);border-radius:.55rem;min-width:0}
 label{display:block;font-weight:650} select,button{display:block;font:inherit;border:1px solid #647c70;padding:.55rem .65rem;border-radius:.3rem;min-height:44px} select{width:100%;margin-bottom:.75rem;background:white;color:#172e28} button{cursor:pointer;background:var(--green);color:white;font-weight:700} button:hover{background:#104637}
 #estado{font-weight:750}.resultados{list-style:none;padding:0;margin:0}.resultados li{padding:.75rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.resultados span{display:block}.ko strong{color:#8f2f24}.ok strong{color:var(--green)} .nota{margin-bottom:2rem} .skip{position:absolute;background:white;padding:.5rem}.skip:not(:focus){clip-path:inset(50%)}
+.capitulo{border-top:1px solid var(--line);margin:2rem 0;padding-top:1.5rem}.capitulo p{max-width:76ch}.capitulo details{max-width:78ch;margin:.75rem 0;border:1px solid var(--line);border-radius:.4rem;padding:.65rem .85rem;background:var(--panel)}summary{cursor:pointer;font-weight:700}.galeria-montaje{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem;margin:1.15rem 0}.galeria-montaje figure{margin:0;border:1px solid var(--line);border-radius:.45rem;overflow:hidden;background:var(--panel)}.galeria-montaje img{display:block;width:100%;height:clamp(12rem,26vw,19rem);object-fit:contain;background:#e8ebe2}.galeria-montaje figcaption{padding:.75rem;font-size:.95rem}.tabla-montaje{overflow-x:auto;margin:1rem 0}.tabla-montaje table{border-collapse:collapse;width:100%;min-width:34rem;text-align:left;background:var(--panel)}.tabla-montaje caption{text-align:left;font-weight:700;margin-bottom:.3rem}.tabla-montaje th,.tabla-montaje td{padding:.55rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}.pasos-montaje li{margin-bottom:.65rem;max-width:76ch}.accesos{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.05rem 0}.grid{scroll-margin:1rem}.hero h1{font-size:clamp(2rem,4.7vw,3.45rem)}@media print{footer,header,.accesos,button{display:none}.galeria-montaje figure{break-inside:avoid}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><nav class="wrap" aria-label="Principal"><a href="informatica-gestion-umh.html#computacion">Volver a Ciencias de la computación y hardware</a></nav></header>
+<header><nav class="wrap" aria-label="Navegación principal"><a href="hardware.html">Mapa de hardware</a><a href="manual-informatica.html">Manual desde cero</a><a href="index.html">Jardín digital</a></nav></header>
 <main class="wrap" id="contenido">
-<div class="hero"><h1>Simulador de montaje de PC</h1><p>Elige una configuración, anticipa qué piezas fallarán y comprueba tu hipótesis. Si cargas un reto, intenta resolverlo cambiando el menor número de piezas.</p></div>
+<div class="hero"><h1>Montaje de un PC desde cero</h1><p>Elige las piezas, mide qué cabe y sigue el orden de montaje. Después comprueba el primer arranque y decide qué revisar según el síntoma.</p><nav class="accesos" aria-label="En este capítulo"><a href="#caso-completo">Caso guiado</a><a href="#simulador">Simulador</a><a href="#orden-de-montaje">Orden de montaje</a><a href="#primer-arranque">Primer arranque</a></nav></div>
+<section class="capitulo" id="caso-completo"><h2>Caso guiado · Un PC compacto desde cero</h2><p>El objetivo es montar un equipo pequeño para trabajo general y programación. Las piezas y sus medidas son ficticias. En este caso la caja admite una placa microATX, una gráfica de hasta 260 mm, un disipador de hasta 155 mm y una fuente de hasta 160 mm de fondo. La placa usa AM5 y DDR5 y tiene una ranura M.2 NVMe. Conserva la caja y averigua qué dos piezas del lote inicial cambiarías.</p>
+<div class="galeria-montaje"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Assemble_a_Desktop_PC_-_Jan._2013.jpg/960px-Assemble_a_Desktop_PC_-_Jan._2013.jpg" alt="Componentes de un ordenador de sobremesa preparados en una mesa antes del montaje"><figcaption>Piezas de un montaje real ordenadas por función. <a href="https://commons.wikimedia.org/wiki/File:Assemble_a_Desktop_PC_-_Jan._2013.jpg">Dave Dugdale</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/AMD_AM5_Socket.png/500px-AMD_AM5_Socket.png" alt="Zócalo AMD AM5 con el marco de retención abierto y la matriz de contactos visible"><figcaption>Zócalo AM5. Revisa las marcas de orientación antes de colocar la CPU. <a href="https://commons.wikimedia.org/wiki/File:AMD_AM5_Socket.png">CristoCalis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></div>
+<div class="tabla-montaje" tabindex="0" role="region" aria-label="Tabla de comprobación de piezas"><table><caption>Del inventario a la comprobación</caption><thead><tr><th scope="col">Pieza</th><th scope="col">Dato del caso</th><th scope="col">Qué abrir en el manual</th></tr></thead><tbody>
+<tr><th scope="row">Placa y CPU</th><td>MicroATX y AM5</td><td>Lista de procesadores admitidos y versión mínima de UEFI.</td></tr>
+<tr><th scope="row">RAM y SSD</th><td>DDR5 y M.2 NVMe</td><td>Generación, ranuras para dos módulos, longitud del SSD y recursos que comparte.</td></tr>
+<tr><th scope="row">Gráfica</th><td>295 mm con un máximo de 260 mm</td><td>Longitud, grosor en ranuras y espacio con ventiladores o radiador instalados.</td></tr>
+<tr><th scope="row">Disipador</th><td>162 mm con un máximo de 155 mm</td><td>Anclaje del zócalo, altura del conjunto y hueco sobre la RAM.</td></tr>
+<tr><th scope="row">Fuente</th><td>650 W, fondo de 150 mm y dos PCIe de 8 pines</td><td>Cables requeridos, recorrido, holgura de clavijas y potencia recomendada para el sistema.</td></tr>
+</tbody></table></div>
+<p>En el simulador, selecciona «Montaje completo en caja compacta» y comprueba el lote. Mantén la caja, el procesador y el resto de piezas que ya encajen. Después abre la solución para comparar tu razonamiento.</p>
+<details><summary>Ver la solución y los márgenes</summary><p>La gráfica larga excede el límite por 35 mm. El modelo de 220 mm deja 40 mm de margen nominal. El disipador de 162 mm excede el límite por 7 mm. El de 143 mm, con anclaje AM5, deja 12 mm. La fuente de 150 mm deja 10 mm respecto al límite del cuerpo. En una caja real también debes poder doblar y guiar sus cables sin presionar el panel.</p><p>Antes de resolverlo, el consumo estimado era 405 W y el objetivo didáctico, 507 W. La fuente de 650 W cumplía los checks de potencia y conectores, a pesar de que la gráfica y el disipador no cabían. Con la gráfica corta, el cálculo pasa a 235 W de carga y 294 W con margen. La estimación describe el caso, con potencias ficticias. Para una compra real consulta compatibilidad térmica, potencia recomendada por la gráfica, transitorios y cableado.</p></details></section>
+
+<h2 id="simulador">Simulador de compatibilidad</h2>
 <noscript><p>Activa JavaScript para usar el simulador.</p></noscript>
 <div class="grid">
 <form class="panel" id="montaje"><h2>Componentes</h2>
-<label for="caso">Configuración inicial</label><select id="caso" aria-describedby="consigna"><option value="base">Montaje básico</option><option value="gpu">Actualizar la gráfica</option><option value="caja">Pasar a una caja compacta</option></select>
+<label for="caso">Configuración inicial</label><select id="caso" aria-describedby="consigna"><option value="base">Montaje básico</option><option value="gpu">Actualizar la gráfica</option><option value="caja">Pasar a una caja compacta</option><option value="completo">Montaje completo en caja compacta</option></select>
 <p id="consigna"></p>
 <label for="placa">Placa base</label><select id="placa"></select>
 <label for="cpu">Procesador</label><select id="cpu"></select>
@@ -34,66 +48,212 @@ label{display:block;font-weight:650} select,button{display:block;font:inherit;bo
 <label for="caja">Caja</label><select id="caja"></select>
 <label for="gpu">Tarjeta gráfica</label><select id="gpu"></select>
 <label for="fuente">Fuente de alimentación</label><select id="fuente"></select>
+<label for="disipador">Disipador</label><select id="disipador"></select>
 <button type="submit">Comprobar el montaje</button></form>
 <section class="panel" aria-labelledby="resultado"><h2 id="resultado">Diagnóstico</h2><p id="estado" role="status">Comprueba el montaje para ver los resultados.</p><p id="potencia" hidden></p><ul class="resultados" id="comprobaciones"></ul></section>
 </div>
-<p class="nota">Catálogo ficticio. El objetivo de potencia usa la suma de CPU, gráfica y 45 W para el resto del equipo, con un 25 % de margen. En un montaje real, consulta también la lista de compatibilidad de la placa, la versión de BIOS y las especificaciones del fabricante.</p>
-<p><a href="informatica-gestion-umh.html#computacion">Más prácticas de esta área</a></p>
+<p class="nota">El objetivo de potencia suma CPU, gráfica y 45 W para el resto y añade un 25 % de margen. Las medidas y potencias son didácticas. Los manuales del equipo real determinan holguras, anclajes, alimentación y requisitos térmicos.</p>
+<section class="capitulo" id="orden-de-montaje"><h2>Orden de montaje</h2><p>Trabaja en una mesa firme y despejada, con el equipo apagado y desconectado. Reúne los manuales de caja, placa, disipador y fuente. Usa las medidas antiestáticas que indiquen los fabricantes y manipula placas y módulos por los bordes. Identifica los tornillos y separadores antes de empezar. Mantén cerrada la carcasa de la fuente.</p>
+<ol class="pasos-montaje"><li><strong>Prepara la placa fuera de la caja.</strong> Sobre una superficie estable y no conductora, busca las marcas del zócalo y de la CPU. Alinea la pieza según el manual y baja el mecanismo de retención. Si el procesador requiere presión para entrar en posición, vuelve a comprobar su orientación antes de cerrar.</li>
+<li><strong>Monta RAM y almacenamiento.</strong> Usa las ranuras recomendadas para dos módulos. En muchas placas son A2 y B2. El diagrama de tu modelo indica la pareja exacta. Instala el M.2 en una ranura compatible con su protocolo y verifica el punto de fijación. Retira la protección de la almohadilla térmica donde lo indique el fabricante.</li>
+<li><strong>Fija el disipador.</strong> Comprueba el anclaje para el zócalo. Si hay película en la base, retírala. Usa la pasta preaplicada o la cantidad indicada en el manual y aprieta en la secuencia especificada. Conecta el ventilador a CPU_FAN si así lo indica la placa.</li>
+<li><strong>Prepara la caja.</strong> Coloca separadores solo donde coincidan con los orificios de la placa. Comprueba el escudo de conexiones trasero si es una pieza separada. Fija la placa y monta la fuente con el sentido de ventilación que indique la caja.</li>
+<li><strong>Reparte cables y monta la gráfica.</strong> Conecta ATX principal y CPU/EPS, además de panel frontal, ventiladores y unidades. Usa el diagrama de la placa para el botón de encendido y los LED. Fija la gráfica en la ranura prevista y conecta sus cables PCIe cuando los requiera. Para fuentes modulares usa los cables previstos para el modelo y la revisión.</li>
+<li><strong>Inspecciona antes de cerrar.</strong> Busca tornillos sueltos, cables cerca de las aspas y clavijas mal asentadas. Confirma la orientación de ventiladores y el margen detrás de la tapa. Si el equipo usa únicamente una gráfica dedicada, conecta el monitor a ella.</li></ol><div class="galeria-montaje"><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Anclaje_y_cierre_disipador_cpu.png" alt="Detalle de un mecanismo de cierre y anclaje de disipador de procesador"><figcaption>Ejemplo de mecanismo de anclaje. Cada disipador tiene su propia secuencia de montaje. <a href="https://commons.wikimedia.org/wiki/File:Anclaje_y_cierre_disipador_cpu.png">Toniperis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Ensemble_PC.jpg/500px-Ensemble_PC.jpg" alt="Interior de una torre abierta con placa base, disipador, tarjetas y cableado"><figcaption>Equipo montado con refrigeración por aire. Localiza placa, gráfica, ventiladores y ruta de cables. <a href="https://commons.wikimedia.org/wiki/File:Ensemble_PC.jpg">BloodMotion</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure></div>
+<p>Repasa las medidas en <a href="hardware-cajas.html">cajas y chasis</a>, el cableado en <a href="hardware-fuentes-alimentacion.html">fuentes de alimentación</a> y el recorrido del aire en <a href="hardware-refrigeracion.html">refrigeración</a>.</p></section>
+<section class="capitulo" id="primer-arranque"><h2>Primer arranque y diagnóstico</h2><p>La primera comprobación es el <strong>POST</strong>, las pruebas iniciales que realiza el firmware. Si puedes abrir UEFI, confirma el modelo de CPU, la capacidad total de RAM, la detección del SSD y las revoluciones disponibles. Observa si la temperatura evoluciona con normalidad. El primer arranque de algunas plataformas DDR5 puede tardar varios minutos mientras se entrena la memoria. Consulta el tiempo y los indicadores esperados en el manual del modelo antes de interrumpirlo.</p>
+<details><summary>No se enciende nada</summary><p>Comprueba primero la alimentación externa y el interruptor de la fuente. Apaga y desconecta el equipo antes de tocar conectores. Después verifica la clavija ATX principal, la de CPU/EPS y que el botón de la caja esté conectado a los pines de encendido que marca la placa.</p></details>
+<details><summary>Enciende, pero el monitor indica «sin señal»</summary><p>Comprueba la entrada seleccionada en el monitor, el cable y que se conecta a la salida correcta. Si el procesador carece de gráfica integrada, usa las salidas de la tarjeta dedicada. Si la placa tiene LED de diagnóstico, anota cuál queda fijo después del intervalo de inicio. Un indicador de memoria apunta a esa etapa. Con el equipo desconectado puedes volver a asentar un módulo, usando la ranura que especifique el manual para pruebas con un solo módulo. Cambia una condición por vez.</p></details>
+<details><summary>Abre UEFI, pero no encuentra un sistema para arrancar</summary><p>En un SSD nuevo y vacío, este resultado puede ser normal. Comprueba que UEFI identifica la unidad. Si aparece, confirma el medio de instalación y la prioridad de arranque. Si no aparece, consulta el protocolo, las notas de recursos compartidos de la ranura y el montaje. No inicialices ni formatees una unidad que pueda contener archivos que quieras conservar.</p></details>
+<details><summary>La temperatura sube rápidamente en reposo</summary><p>Apaga el ordenador y desconéctalo. Comprueba el contacto del disipador, si queda alguna película protectora y la conexión del ventilador o bomba. Compara los valores con los límites de la CPU exacta. Los indicadores y las temperaturas dependen del modelo y de la carga.</p></details>
+<h3>Registro de una primera prueba</h3><p>Anota piezas y versión de UEFI, memoria y SSD reconocidos, puerto de vídeo utilizado y temperatura de la sala. Después de instalar el sistema, prueba el audio, los USB, la red y una tarea corta representativa. Registra temperatura y revoluciones durante esa tarea. Si investigas un problema, cambia una sola condición y repite la medición. Ese registro te ayuda a localizar la etapa en que apareció el fallo.</p></section>
+<section class="capitulo" id="referencias"><h2>Guías y documentación pública</h2><ul><li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html">Intel · montaje de un PC paso a paso</a>.</li><li><a href="https://www.asus.com/es/support/faq/1042632/">ASUS · diagnóstico cuando no enciende, no arranca o no da imagen</a>.</li><li><a href="https://www.asus.com/es/support/faq/1042678/">ASUS · interpretación de indicadores Q-LED</a>. Consulta las señales equivalentes de tu placa.</li><li><a href="https://assets.corsair.com/image/upload/v1697839967/documents/psu/49_002690_AA_WW_RMe_Series_Web_QSG_F.pdf#page=37">Corsair · instalación de una fuente de PC</a>.</li></ul></section>
 </main><footer><div class="wrap"><a href="index.html">Cuaderno de informática</a></div></footer>
 <script>
 "use strict";
 const catalogo = {
-  placa: [
-    {nombre:"Placa A · LGA1700 · DDR4 · ATX · M.2 SATA", socket:"LGA1700", ram:"DDR4", formato:"ATX", m2:["SATA"]},
-    {nombre:"Placa B · AM5 · DDR5 · microATX · M.2 NVMe", socket:"AM5", ram:"DDR5", formato:"microATX", m2:["NVMe"]},
+  "placa": [
+    {
+      "nombre": "Placa A · LGA1700 · DDR4 · ATX · M.2 SATA",
+      "socket": "LGA1700",
+      "ram": "DDR4",
+      "formato": "ATX",
+      "m2": [
+        "SATA"
+      ]
+    },
+    {
+      "nombre": "Placa B · AM5 · DDR5 · microATX · M.2 NVMe",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "formato": "microATX",
+      "m2": [
+        "NVMe"
+      ]
+    }
   ],
-  cpu: [
-    {nombre:"CPU A · LGA1700 · 95 W", socket:"LGA1700", vatios:95},
-    {nombre:"CPU B · AM5 · 120 W", socket:"AM5", vatios:120},
+  "cpu": [
+    {
+      "nombre": "CPU A · LGA1700 · 95 W",
+      "socket": "LGA1700",
+      "vatios": 95
+    },
+    {
+      "nombre": "CPU B · AM5 · 120 W",
+      "socket": "AM5",
+      "vatios": 120
+    }
   ],
-  ram: [
-    {nombre:"Kit DDR4", tipo:"DDR4"},
-    {nombre:"Kit DDR5", tipo:"DDR5"},
+  "ram": [
+    {
+      "nombre": "Kit DDR4",
+      "tipo": "DDR4"
+    },
+    {
+      "nombre": "Kit DDR5",
+      "tipo": "DDR5"
+    }
   ],
-  disco: [
-    {nombre:"SSD M.2 SATA", protocolo:"SATA"},
-    {nombre:"SSD M.2 NVMe", protocolo:"NVMe"},
+  "disco": [
+    {
+      "nombre": "SSD M.2 SATA",
+      "protocolo": "SATA"
+    },
+    {
+      "nombre": "SSD M.2 NVMe",
+      "protocolo": "NVMe"
+    }
   ],
-  caja: [
-    {nombre:"Caja torre · ATX y microATX · GPU hasta 330 mm", formatos:["ATX","microATX"], limite:330},
-    {nombre:"Caja compacta · microATX · GPU hasta 260 mm", formatos:["microATX"], limite:260},
+  "caja": [
+    {
+      "nombre": "Caja torre · ATX y microATX · GPU hasta 330 mm",
+      "formatos": [
+        "ATX",
+        "microATX"
+      ],
+      "limite": 330,
+      "altura": 175,
+      "fondoFuente": 180
+    },
+    {
+      "nombre": "Caja compacta · microATX · GPU hasta 260 mm",
+      "formatos": [
+        "microATX"
+      ],
+      "limite": 260,
+      "altura": 155,
+      "fondoFuente": 160
+    }
   ],
-  gpu: [
-    {nombre:"GPU corta · 220 mm · 90 W · sin alimentación auxiliar", longitud:220, vatios:90, conectores:0},
-    {nombre:"GPU larga · 295 mm · 240 W · 2 conectores PCIe de 8 pines", longitud:295, vatios:240, conectores:2},
+  "gpu": [
+    {
+      "nombre": "GPU corta · 220 mm · 70 W · sin alimentación auxiliar",
+      "longitud": 220,
+      "vatios": 70,
+      "conectores": 0
+    },
+    {
+      "nombre": "GPU larga · 295 mm · 240 W · 2 conectores PCIe de 8 pines",
+      "longitud": 295,
+      "vatios": 240,
+      "conectores": 2
+    }
   ],
-  fuente: [
-    {nombre:"Fuente 400 W · 1 conector PCIe de 8 pines", vatios:400, conectores:1},
-    {nombre:"Fuente 650 W · 2 conectores PCIe de 8 pines", vatios:650, conectores:2},
+  "fuente": [
+    {
+      "nombre": "Fuente 400 W · 130 mm · 1 conector PCIe de 8 pines",
+      "vatios": 400,
+      "conectores": 1,
+      "fondo": 130
+    },
+    {
+      "nombre": "Fuente 650 W · 150 mm · 2 conectores PCIe de 8 pines",
+      "vatios": 650,
+      "conectores": 2,
+      "fondo": 150
+    }
   ],
+  "disipador": [
+    {
+      "nombre": "Disipador de 143 mm · LGA1700 y AM5",
+      "altura": 143,
+      "sockets": [
+        "LGA1700",
+        "AM5"
+      ]
+    },
+    {
+      "nombre": "Disipador de 162 mm · AM5",
+      "altura": 162,
+      "sockets": [
+        "AM5"
+      ]
+    },
+    {
+      "nombre": "Disipador de perfil bajo · 67 mm · LGA1700",
+      "altura": 67,
+      "sockets": [
+        "LGA1700"
+      ]
+    }
+  ]
 };
 
-// Comprobamos cada compatibilidad por separado para poder explicar la causa de cada fallo.
-function evaluar({placa,cpu,ram,disco,caja,gpu,fuente}) {
-  const consumo = cpu.vatios + gpu.vatios + 45;
-  const objetivo = Math.ceil(consumo * 1.25);
-  const control = (titulo, pasa, detalle) => ({titulo, pasa, detalle});
-  const comprobaciones = [
-    control("Procesador y placa", cpu.socket === placa.socket, cpu.socket + " en una placa " + placa.socket + ". Deben coincidir."),
-    control("Generación de RAM", ram.tipo === placa.ram, "Módulo " + ram.tipo + ". La placa admite " + placa.ram + "."),
-    control("Almacenamiento M.2", placa.m2.includes(disco.protocolo), "El SSD usa " + disco.protocolo + " y la ranura admite " + placa.m2.join(" o ") + "."),
-    control("Formato de la placa", caja.formatos.includes(placa.formato), "Placa " + placa.formato + ". Formatos admitidos por la caja: " + caja.formatos.join(", ") + "."),
-    control("Longitud de la gráfica", gpu.longitud <= caja.limite, gpu.longitud + " mm de gráfica frente a " + caja.limite + " mm disponibles."),
-    control("Conectores de la gráfica", gpu.conectores <= fuente.conectores, "La GPU requiere " + gpu.conectores + " conectores PCIe de 8 pines. La fuente aporta " + fuente.conectores + "."),
-    control("Margen de la fuente", objetivo <= fuente.vatios, "Objetivo didáctico: " + objetivo + " W. Potencia indicada: " + fuente.vatios + " W."),
+function evaluar({placa,cpu,ram,disco,caja,gpu,fuente,disipador}) {
+  // Sumamos una carga de ejemplo para comparar configuraciones del catálogo.
+  const consumo=cpu.vatios+gpu.vatios+45;
+  const objetivo=Math.ceil(consumo*1.25);
+  const control=(titulo,pasa,detalle)=>({titulo,pasa,detalle});
+  const comprobaciones=[
+    control('Procesador y placa',cpu.socket===placa.socket,`El procesador usa ${cpu.socket} y la placa ${placa.socket}.`),
+    control('Generación de RAM',ram.tipo===placa.ram,`El kit es ${ram.tipo}. La placa admite ${placa.ram}.`),
+    control('Almacenamiento M.2',placa.m2.includes(disco.protocolo),`El SSD usa ${disco.protocolo}. La ranura admite ${placa.m2.join(' o ')}.`),
+    control('Formato de la placa',caja.formatos.includes(placa.formato),`La placa es ${placa.formato}. La caja admite ${caja.formatos.join(' o ')}.`),
+    control('Longitud de la gráfica',gpu.longitud<=caja.limite,`${gpu.longitud} mm de gráfica frente a ${caja.limite} mm disponibles.`),
+    control('Conectores de la gráfica',gpu.conectores<=fuente.conectores,`La gráfica requiere ${gpu.conectores} conectores PCIe de 8 pines. La fuente aporta ${fuente.conectores}.`),
+    control('Margen de la fuente',objetivo<=fuente.vatios,`Objetivo didáctico de ${objetivo} W. Potencia nominal de la fuente: ${fuente.vatios} W.`),
+    control('Anclaje del disipador',disipador.sockets.includes(placa.socket),`Anclaje para ${disipador.sockets.join(' o ')}. La placa usa ${placa.socket}.`),
+    control('Altura del disipador',disipador.altura<=caja.altura,`${disipador.altura} mm de altura frente a ${caja.altura} mm disponibles.`),
+    control('Fondo de la fuente',fuente.fondo<=caja.fondoFuente,`${fuente.fondo} mm de cuerpo frente a ${caja.fondoFuente} mm admitidos. Comprueba también el espacio de los cables.`),
   ];
-  return {consumo, objetivo, comprobaciones};
+  return {consumo,objetivo,comprobaciones};
 }
 
 const retos = {
-  base: {piezas:{}, texto:"Revisa por qué encaja cada pieza del montaje inicial."},
-  gpu: {piezas:{gpu:1}, conservar:"gpu", texto:"Conserva la GPU larga. Revisa qué cambia al instalarla en el equipo de partida."},
-  caja: {piezas:{caja:1,gpu:1,fuente:1}, conservar:"caja", texto:"Conserva la caja compacta. El montaje inicial tiene una placa ATX y una GPU larga."},
+  "base": {
+    "piezas": {},
+    "texto": "Revisa por qué encaja cada pieza del montaje inicial."
+  },
+  "gpu": {
+    "piezas": {
+      "gpu": 1
+    },
+    "conservar": "gpu",
+    "texto": "Conserva la GPU larga. Revisa qué cambia al instalarla en el equipo de partida."
+  },
+  "caja": {
+    "piezas": {
+      "caja": 1,
+      "gpu": 1,
+      "fuente": 1
+    },
+    "conservar": "caja",
+    "texto": "Conserva la caja compacta. El montaje inicial tiene una placa ATX y una GPU larga."
+  },
+  "completo": {
+    "piezas": {
+      "placa": 1,
+      "cpu": 1,
+      "ram": 1,
+      "disco": 1,
+      "caja": 1,
+      "gpu": 1,
+      "fuente": 1,
+      "disipador": 1
+    },
+    "conservar": "caja",
+    "texto": "Conserva la caja compacta e intenta resolver el caso con dos cambios. Contrasta cada diagnóstico con el inventario del capítulo."
+  }
 };
 const field = id => document.getElementById(id);
 for (const [id, opciones] of Object.entries(catalogo)) {
@@ -119,7 +279,7 @@ field("montaje").addEventListener("submit", event => {
   const piezas = Object.fromEntries(Object.entries(catalogo).map(([id,opciones])=>[id,opciones[Number(field(id).value)]]));
   const {consumo,objetivo,comprobaciones} = evaluar(piezas);
   const fallos = comprobaciones.filter(c=>!c.pasa).length;
-  field("estado").textContent = fallos ? "Incompatibilidades: " + fallos + " de " + comprobaciones.length + " comprobaciones." : "Montaje compatible en las siete comprobaciones del simulador.";
+  field("estado").textContent = fallos ? "Incompatibilidades: " + fallos + " de " + comprobaciones.length + " comprobaciones." : "Montaje compatible en las " + comprobaciones.length + " comprobaciones del simulador.";
   const reto = retos[field("caso").value];
   if (reto.conservar && Number(field(reto.conservar).value) !== reto.piezas[reto.conservar]) {
     field("estado").textContent += " Has cambiado la pieza que pide conservar el reto.";
