@@ -136,6 +136,33 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <nav aria-label="Fuentes y código del enlace SSD"><a href="montaje.html">Práctica de compatibilidad</a><a href="https://www.kingston.com/es/ssd/ssd-faq">Kingston · SATA, NVMe y M.2</a><a href="https://pcisig.com/sites/default/files/files/PCI-SIG%20Cabling%20Webinar_FINAL.pdf">PCI-SIG · Tasas y codificación</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="enlace-ssd.js">Descargar JavaScript del enlace SSD</button></nav>
 <pre><code>node -e "const {calcularEnlaceSSD}=require('./enlace-ssd.js'); console.log(calcularEnlaceSSD('4x2'))"</code></pre>
 </details>
+<details id="ssd-iops"><summary>Almacenamiento · IOPS, MB/s y tamaño de bloque</summary>
+<p>Al abrir una aplicación, el SSD puede recibir muchas lecturas pequeñas de zonas distintas. Al leer un archivo grande, puede recibir solicitudes a bloques consecutivos. Los MB/s indican cuántos datos se leen por segundo. Las IOPS indican cuántas operaciones se completan por segundo.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 128" width="360" height="128" role="img" aria-labelledby="iops-dibujo" xmlns="http://www.w3.org/2000/svg">
+<title id="iops-dibujo">Cuatro bloques consecutivos en una lectura secuencial y cuatro bloques dispersos en una lectura aleatoria</title>
+<rect x="1" y="1" width="358" height="126" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+<text x="20" y="28">Lectura secuencial</text><text x="20" y="83">Lectura aleatoria</text>
+</g>
+<rect x="20" y="39" width="320" height="20" rx="4" fill="#dbe9e1"/>
+<rect x="20" y="94" width="320" height="20" rx="4" fill="#dbe9e1"/>
+<g fill="#165645">
+<rect x="22" y="41" width="36" height="16"/><rect x="62" y="41" width="36" height="16"/><rect x="102" y="41" width="36" height="16"/><rect x="142" y="41" width="36" height="16"/>
+<rect x="22" y="96" width="36" height="16"/><rect x="102" y="96" width="36" height="16"/><rect x="182" y="96" width="36" height="16"/><rect x="302" y="96" width="36" height="16"/>
+</g></svg>
+<figcaption>Las dos lecturas cubren cuatro bloques. Cambia su posición en el espacio de direcciones.</figcaption>
+</figure>
+<form id="calcular-iops">
+<label for="tasa-iops">Operaciones completadas por segundo (IOPS)</label><input id="tasa-iops" type="number" value="10000" min="0" max="10000000" step="1" required>
+<label for="bloque-iops">Tamaño fijo por operación</label><select id="bloque-iops"><option value="4">4 KiB</option><option value="64">64 KiB</option><option value="128">128 KiB</option></select>
+<button>Convertir a MB/s</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> Con 10.000 IOPS, un bloque de 4 KiB equivale a 40,96 MB/s. Si mantienes la tasa y cambias a 128 KiB, obtienes 1310,72 MB/s. Operaciones por segundo × bytes por operación da bytes por segundo. Aquí 1 KiB son 1024 bytes y 1 MB son un millón de bytes.</p>
+<p><strong>Alcance.</strong> La calculadora convierte un valor introducido, con bloques de tamaño fijo. En una medición real, las IOPS pueden cambiar con el tamaño, el patrón de acceso y la profundidad de cola. <code>fio</code> permite configurar estas condiciones y consultar IOPS, caudal y latencia.</p>
+<nav aria-label="Fuentes y código del cálculo de IOPS"><a href="#ssd-enlace">Capacidad teórica del enlace SSD</a><a href="https://fio.readthedocs.io/en/latest/fio_doc.html">Manual público de fio</a><a href="https://github.com/axboe/fio/releases">Descargar fio</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="ssd-iops.js">Descargar JavaScript de IOPS</button></nav>
+<pre><code>node -e "const {convertirIOPS}=require('./ssd-iops.js'); console.log(convertirIOPS(10000,4))"</code></pre>
+</details>
 <details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
@@ -855,6 +882,22 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="ssd-iops.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function convertirIOPS(operaciones, bloqueKiB) {
+    if (!Number.isInteger(operaciones) || operaciones < 0 || operaciones > 10000000 ||
+        ![4, 64, 128].includes(bloqueKiB)) {
+        throw new RangeError('Indica de 0 a 10.000.000 IOPS y un bloque de 4, 64 o 128 KiB.');
+    }
+
+    // Paso de KiB a bytes, calculo el caudal y lo expreso en MB/s decimales.
+    return operaciones * bloqueKiB * 1024 / 1000000;
+}
+
+if (typeof module !== 'undefined') module.exports = {convertirIOPS};
+</script>
 <script id="enlace-ssd.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -1082,6 +1125,12 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('calcular-iops', () => {
+    const caudal = convertirIOPS(byId('tasa-iops').valueAsNumber, Number(byId('bloque-iops').value));
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 6});
+    return 'Caudal equivalente: ' + formato.format(caudal) + ' MB/s';
 });
 
 conectar('calcular-ssd', () => {
