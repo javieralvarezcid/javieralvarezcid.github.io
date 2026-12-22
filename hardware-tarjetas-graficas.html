@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas gráficas | Jardín digital</title>
+<meta name="description" content="Cómo se genera la imagen y qué limita a la GPU.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/hardware-tarjetas-graficas.html">
+<link rel="stylesheet" href="hardware-manual.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a><nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html">Manual desde cero</a></li><li><a href="hardware.html">Mapa de hardware</a></li></ul></nav>
+<main id="contenido">
+<article id="tarjetas-graficas">
+<header><h1>Tarjetas gráficas · De la escena a la pantalla</h1><p>La CPU prepara el trabajo y la GPU se encarga de muchos cálculos gráficos en paralelo. Una GPU integrada suele usar parte de la RAM del sistema. Una tarjeta dedicada incorpora su propia GPU, memoria de vídeo (VRAM), refrigeración y salidas para conectar el monitor.</p></header>
+<h3>Cómo se dibuja un fotograma</h3>
+<ol>
+<li><strong>Geometría.</strong> En un juego 3D, los objetos suelen representarse con triángulos. La GPU transforma sus vértices para colocarlos según la cámara.</li>
+<li><strong>Rasterización.</strong> La GPU determina qué posiciones de la cuadrícula de la imagen cubren los triángulos.</li>
+<li><strong>Color y salida.</strong> Un sombreador o <em>shader</em> puede calcular el color usando texturas, materiales y luces. Una vez compuesta la imagen, el sistema de vídeo la envía al monitor.</li>
+</ol>
+<p>El trazado de rayos calcula la trayectoria de rayos dentro de una escena para efectos como reflejos y sombras. Un motor puede combinarlo con rasterización. <a href="https://learn.microsoft.com/en-us/windows/desktop/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage">Microsoft · Etapa de rasterización</a> · <a href="https://scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/rasterization-stage.html">Lección abierta de Scratchapixel</a></p>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/3dfxvoodoo1diamond.jpg" width="1003" height="821" loading="lazy" alt="Tarjeta Diamond Monster 3D junto a su cable de paso de señal de vídeo"><figcaption><strong>Diamond Monster 3D.</strong> La Voodoo aceleraba el 3D y recibía la señal de una tarjeta 2D por un cable externo. <a href="https://commons.wikimedia.org/wiki/File:3dfxvoodoo1diamond.jpg">Bloodshedder</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Intel_Arc_Battlemage_B580_Limited_Edition.jpg/960px-Intel_Arc_Battlemage_B580_Limited_Edition.jpg" width="960" height="720" loading="lazy" alt="Tarjeta gráfica Intel Arc B580 Limited Edition con su sistema de refrigeración"><figcaption><strong>Intel Arc B580.</strong> Una tarjeta dedicada con GPU, VRAM y refrigeración en el mismo conjunto. <a href="https://commons.wikimedia.org/wiki/File:Intel_Arc_Battlemage_B580_Limited_Edition.jpg">Jiahwang</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure>
+</div>
+<h3>Del adaptador de vídeo a la GPU programable</h3>
+<ul>
+<li><strong>Años ochenta · MDA, CGA y VGA.</strong> El PC pasó de adaptadores para texto monocromo a gráficos en color. VGA popularizó modos como 320 × 200 con 256 colores.</li>
+<li><strong>Años noventa · Aceleración 3D.</strong> 3dfx Voodoo aceleró el dibujo y la aplicación de texturas en juegos compatibles. En 1999, la GeForce 256 integró transformación e iluminación por hardware. <a href="https://www.nvidia.com/es-es/about-nvidia/corporate-timeline/">Cronología de NVIDIA</a></li>
+<li><strong>De los sombreadores programables a los rayos.</strong> Los programas de la GPU dieron más control sobre la geometría y los materiales. En 2018, la familia RTX con arquitectura Turing incorporó unidades para acelerar parte del trazado de rayos.</li>
+</ul>
+<h3>Cuánto ocupa una imagen</h3>
+<p>Una imagen de 3840 × 2160 tiene 8.294.400 píxeles. Con 8 bits para cada canal rojo, verde, azul y alfa, cada píxel ocupa 4 bytes. Dos búferes de color de ese tamaño ocupan aproximadamente 63,28 MiB. El simulador cuenta solo imágenes de color. En un juego también ocupan memoria las texturas, la geometría, los búferes de profundidad y otros resultados intermedios.</p>
+<form id="memoria-gpu">
+<label for="resolucion-gpu">Resolución de cada imagen</label><select id="resolucion-gpu"><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3840x2160" selected>3840 × 2160</option></select>
+<label for="imagenes-gpu">Número de búferes de color</label><input id="imagenes-gpu" type="number" min="1" max="4" step="1" value="2" required>
+<button>Calcular memoria de color</button><output aria-live="polite"></output>
+</form>
+<h3>Cómo leer las especificaciones</h3>
+<ul>
+<li><strong>Capacidad y ancho de banda.</strong> Los GB indican cuánto cabe en la VRAM. Los GB/s indican cuántos datos pueden moverse por segundo. En la RX 9070 XT, 20 Gb/s por línea de datos × 256 bits de ancho ÷ 8 dan 640 GB/s de ancho de banda teórico. La GPU, las cachés y el programa influyen en el rendimiento.</li>
+<li><strong>Consumo y montaje.</strong> La Arc B580 declara 12 GB de VRAM y 190 W de potencia de tarjeta. La RX 9070 XT declara 16 GB y 304 W. Para montar una versión concreta, comprueba longitud, grosor, conectores, fuente recomendada y salidas de vídeo. <a href="https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html">Ficha Intel</a> · <a href="https://www.amd.com/es/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html">Ficha AMD</a> · <a href="hardware-cajas.html">Holgura en la caja</a></li>
+<li><strong>Precio y uso.</strong> La RTX 3080 de 10 GB se anunció a 719 € en España en 2020, unos 71,90 €/GB de VRAM. Es una referencia histórica. Para comparar rendimiento, mide la misma tarea, con la misma resolución y los mismos ajustes. <a href="https://www.xataka.com/componentes/nvidia-geforce-rtx-3000-caracteristicas-precio-ficha-tecnica">Publicado en 2020</a></li>
+</ul>
+<details><summary>Repaso · ¿Duplicar la VRAM duplica los fotogramas por segundo?</summary><p>Más VRAM permite mantener más recursos disponibles. Si ya cabían, la tasa de fotogramas puede depender de otros límites como la potencia de cálculo, el ancho de banda o el tiempo que tarda la CPU en preparar la escena.</p></details>
+
+<h3>Integrada, dedicada y externa</h3><figure class="esquema"><svg viewBox="0 0 640 196" role="img" aria-label="Tres formas de colocar una GPU en un sistema" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="30" r="13" fill="#145642"/><text x="39" y="35" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">1</text><text x="64" y="36" fill="#19352b" font-family="system-ui" font-size="18">Integrada → dentro del procesador o del SoC</text><path d="M320 53v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="69" width="612" height="46" rx="8" fill="#edf0e7" stroke="#748f80"/><circle cx="39" cy="92" r="13" fill="#145642"/><text x="39" y="97" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">2</text><text x="64" y="98" fill="#19352b" font-family="system-ui" font-size="18">Dedicada → chip separado con memoria propia</text><path d="M320 115v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="131" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="154" r="13" fill="#145642"/><text x="39" y="159" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">3</text><text x="64" y="160" fill="#19352b" font-family="system-ui" font-size="18">Externa → GPU dedicada conectada por un enlace externo</text></svg><figcaption>La posición y el enlace condicionan consumo, ancho de banda disponible y posibilidad de sustitución. La GPU dedicada de un portátil puede estar soldada a la placa.</figcaption></figure>
+<p>Una GPU integrada suele usar parte de la memoria principal. Comparte energía y ancho de banda con la CPU, y puede ser suficiente para escritorio, vídeo y juegos ligeros. Una gráfica dedicada suele tener VRAM propia y dispone de márgenes distintos de alimentación y refrigeración. En sobremesa se monta normalmente como tarjeta PCIe. En portátil puede ir soldada. Los recintos externos para GPU dependen de que el equipo exponga los recursos adecuados por Thunderbolt o USB4, además del soporte de la caja y del sistema. El enlace externo puede recortar rendimiento frente a una ranura interna para las mismas tareas.</p><p>El puerto de vídeo del monitor debe conectarse a una salida activa. En una torre con gráfica PCIe, sus salidas están en la propia tarjeta, normalmente más abajo que el panel de la placa. Las salidas de la placa requieren que la combinación de CPU y firmware habilite gráficos integrados. En sistemas con gráficos híbridos, una GPU puede dibujar el fotograma y otra gestionar la salida física. Consulta el esquema del portátil si necesitas averiguar qué puerto va a cada dispositivo.</p>
+<h3>Cómo se construye una imagen</h3><p>El programa organiza objetos y manda trabajo a la GPU. La etapa de vértices transforma coordenadas de la escena a la vista de la cámara. La rasterización determina qué zonas de la imagen cubren los triángulos. Los sombreadores calculan valores como color según texturas, materiales e iluminación. La unidad de salida reúne los resultados y los guarda en memoria. Mientras tanto, pantallas y controladores sincronizan la presentación. El trazado de rayos añade cálculos de transporte de luz, usando estructuras y recursos específicos. En muchos juegos se combina con rasterización. Una GPU podría acelerar además vídeo o matrices mediante bloques de hardware especializados, siempre que el software use esos bloques.</p><p>El búfer de imagen es solo una parte de VRAM. A igualdad de escena, aumentar la resolución exige procesar más píxeles. La memoria se reparte entre texturas, geometría, imágenes intermedias, cachés y el programa. Una textura de alta resolución que se mantiene cargada puede pesar más que el búfer final. Si se agota VRAM, el sistema puede mover datos hacia memoria principal a través del enlace PCIe. Esa espera se puede notar como pausas aunque la tasa media de fotogramas parezca aceptable.</p>
+<h3>Leer una prueba de rendimiento</h3><p>60 imágenes por segundo equivalen, si el ritmo es regular, a unos 16,7 ms por imagen. Si los tiempos alternan entre 8 ms y 25 ms, la media puede ocultar tirones. Mide los tiempos por fotograma y mira los percentiles o mínimos junto a la media. Mantén misma resolución, ajustes, versión del controlador y parte del juego. Comprueba qué técnica de reescalado se usa y anótala. La generación de fotogramas y las técnicas de interpolación pueden cambiar el número visible de imágenes sin convertirlo en la misma respuesta del juego a una pulsación. Di qué mide la cifra al presentarla.</p>
+<h3>Elegir una tarjeta para una tarea concreta</h3><ol><li><strong>Trabajo.</strong> Para edición, identifica codecs, profundidad de color y los motores que usa tu aplicación. Para diseño, verifica las API y los controladores certificados que exige el programa. Para juegos, fija resolución y tasa deseadas.</li><li><strong>Espacio.</strong> Comprueba largo, altura, grosor en ranuras y margen del conector de corriente. Ten en cuenta radiador frontal y otras tarjetas. Una gráfica gruesa puede tapar el USB o una ranura de expansión contigua.</li><li><strong>Alimentación.</strong> Consulta la recomendación de potencia del sistema, el tipo de cable y número de conexiones de la gráfica. El dato de potencia de la tarjeta es una parte del presupuesto global.</li><li><strong>Verificación.</strong> Ejecuta la misma escena antes y después y registra temperatura, uso, VRAM y tiempos por imagen. Si al bajar resolución apenas cambia la tasa, examina el trabajo de CPU, un posible límite de fotogramas o la espera del motor.</li></ol><p>Para profundizar en el dibujo de objetos, <a href="https://learnopengl.com/Getting-started/Hello-Triangle">LearnOpenGL muestra una canalización básica con un triángulo</a>. Es una guía pública en inglés con código. Su programa mínimo ayuda a unir los conceptos de vértice, sombreadores y píxel con una salida visible.</p><details><summary>¿Qué cambia al pasar de 1080p a 4K en la misma escena?</summary><p>Aumenta cuatro veces el número de píxeles. El coste real cambia también con texturas, efectos y trabajo que no depende de la resolución.</p></details>
+</article><nav aria-label="Capítulos"><a href="hardware-medios-extraibles.html">← Medios extraíbles</a><a href="hardware.html#mapa-componentes">Ver árbol</a><a href="hardware-monitores.html">Monitores →</a></nav>
+</main>
+<script>
+const formGPU = document.getElementById('memoria-gpu');
+const salidaGPU = formGPU.querySelector('output');
+
+function memoriaColor(ancho, alto, imagenes) {
+    // RGBA de 8 bits por canal ocupa cuatro bytes por píxel.
+    return ancho * alto * imagenes * 4 / (1024 ** 2);
+}
+
+function actualizarGPU() {
+    const [ancho, alto] = document.getElementById('resolucion-gpu').value.split('x').map(Number);
+    const imagenes = document.getElementById('imagenes-gpu').valueAsNumber;
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+    salidaGPU.textContent = 'Memoria de color estimada: ' + formato.format(memoriaColor(ancho, alto, imagenes)) + ' MiB.';
+}
+
+formGPU.addEventListener('submit', evento => { evento.preventDefault(); actualizarGPU(); });
+actualizarGPU();
+</script>
+</body>
+</html>
