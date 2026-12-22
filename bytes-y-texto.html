@@ -15,32 +15,39 @@ label{display:block;font-weight:650}textarea,button{font:inherit;padding:.35rem 
 button{color:white;background:#165645;cursor:pointer}textarea{width:100%;display:block}output{display:block;font-weight:650;margin-top:.5rem}
 pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 :focus-visible{outline:3px solid #a3492b;outline-offset:3px}
+.tabla{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;font-weight:650}th,td{padding:.35rem .5rem;border-bottom:1px solid #c9d0c4}.error{color:#8f2f24}#form-hex button{margin-top:.55rem}#salida-hex{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.acciones{margin:.5rem 0}
 </style>
 </head>
 <body><main>
-<nav aria-label="Portfolio"><a href="informatica-gestion-umh.html#asignaturas">Volver a mis estudios de Informática</a></nav>
+<nav aria-label="Navegación principal"><a href="manual-informatica.html#itinerario">Manual desde cero</a><a href="unidades-de-informacion.html">Unidades de información</a><a href="#inspector">Inspector</a><a href="#decodificar">Decodificador</a></nav>
 <header>
 <h1>Del texto a los bytes</h1>
-<p>Informática Básica, Universidad de Alicante</p>
+<p>Representación de la información · Unicode y UTF-8</p>
 <p>Me sirve para recordar qué guardamos cuando escribimos texto. Distingo lo que vemos en pantalla, los puntos de código de Unicode y los bytes que se escribirían en un archivo UTF-8.</p>
 <nav aria-label="Descargas y documentación"><a href="bytes-y-texto.html" download="bytes-y-texto.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/bytes-y-texto.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc3629.html">UTF-8</a><a href="https://www.unicode.org/reports/tr15/">Normalización Unicode</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder">Manual de TextEncoder</a></nav>
 </header>
-<section>
+<section aria-labelledby="niveles"><h2 id="niveles">Lo que ves y lo que se guarda</h2>
+<p><strong>Unicode</strong> asigna números llamados puntos de código, como U+00E9 para «é». <strong>UTF-8</strong> indica cómo escribir esos números en bytes. Un <strong>grafema</strong> es la unidad que suele percibirse como un carácter. Puede reunir varios puntos de código, como una letra y su tilde o una secuencia emoji.</p>
+<div class="tabla"><table><caption>Cómo se representan cuatro símbolos</caption><thead><tr><th scope="col">Símbolo</th><th scope="col">Punto de código</th><th scope="col">Bytes en hexadecimal</th><th scope="col">Longitud</th></tr></thead><tbody><tr><th scope="row">A</th><td>U+0041</td><td><code>41</code></td><td>1 byte</td></tr><tr><th scope="row">é</th><td>U+00E9</td><td><code>C3 A9</code></td><td>2 bytes</td></tr><tr><th scope="row">€</th><td>U+20AC</td><td><code>E2 82 AC</code></td><td>3 bytes</td></tr><tr><th scope="row">🙂</th><td>U+1F642</td><td><code>F0 9F 99 82</code></td><td>4 bytes</td></tr></tbody></table></div>
+<p>Cada par hexadecimal representa un byte. Los caracteres ASCII conservan en UTF-8 el mismo byte que tenían en ASCII. En una secuencia de varios bytes, los primeros bits del byte inicial indican su longitud. Los bytes de continuación empiezan por <code>10</code> en binario. Puedes comprobarlo con <code>C3 A9</code>, que en binario es <code>11000011 10101001</code>.</p>
+</section>
+<section id="inspector">
 <h2>Inspeccionar un texto</h2>
 <label for="entrada">Texto de ejemplo</label><textarea id="entrada" rows="3" maxlength="120" spellcheck="false">café</textarea>
-<div class="acciones"><button type="button" id="compuesto">Cargar café compuesto</button><button type="button" id="descompuesto">Cargar café descompuesto</button><button type="button" id="emoji">Cargar símbolo</button><button type="button" id="guardar">Descargar texto original</button></div>
+<div class="acciones"><button type="button" id="compuesto">Cargar café compuesto</button><button type="button" id="descompuesto">Cargar café descompuesto</button><button type="button" id="emoji">Cargar símbolo</button><button type="button" id="emoji-unido">Cargar emoji compuesto</button><button type="button" id="guardar">Descargar texto original</button></div>
 <output id="estado" aria-live="polite"></output>
 <h3>Original</h3><pre id="original"></pre>
 <h3>Versión normalizada en NFC</h3><pre id="normalizado"></pre>
 </section>
+<section id="decodificar"><h2>De bytes a texto</h2><p>Pega una secuencia de hasta 512 bytes, con dos cifras hexadecimales por byte. Puedes separar los bytes con espacios o pegarlos juntos. Prueba <code>63 61 66 C3 A9</code> y luego borra <code>A9</code>. El último byte queda incompleto y el decodificador avisa.</p><form id="form-hex" novalidate><label for="entrada-hex">Bytes hexadecimales</label><textarea id="entrada-hex" rows="2" maxlength="4096" spellcheck="false" aria-describedby="aviso-hex">63 61 66 C3 A9</textarea><button type="submit">Decodificar UTF-8</button><p id="aviso-hex" class="error" role="alert" hidden></p></form><output id="salida-hex" aria-live="polite"></output></section>
 <section>
 <h2>Qué conviene recordar</h2>
 <ul>
 <li>Prueba las dos formas de «café». La forma compuesta usa U+00E9 para «é». La otra usa U+0065 y U+0301, una letra y una marca combinante.</li>
 <li>Una secuencia puede verse igual y tener bytes distintos. NFC permite comparar representaciones canónicamente equivalentes. Conserva los bytes originales cuando lo que importa es la integridad del archivo.</li>
-<li>Con el símbolo 🙂 se observa un punto de código y cuatro bytes en UTF-8. Contar puntos de código y contar caracteres tal como se perciben en pantalla son operaciones distintas.</li>
+<li>🙂 ocupa un punto de código y cuatro bytes. En cambio, 👩‍💻 agrupa tres puntos de código en un grafema y ocupa once bytes. En JavaScript, <code>.length</code> cuenta unidades UTF-16. En el caso de 🙂 da dos.</li>
 </ul>
-<p>La práctica analiza texto del navegador. La descarga guarda los bytes UTF-8 mostrados para el texto original. Puedes usar el HTML sin conexión y leer el código comentado.</p>
+<p>Si aparece «cafÃ©», una causa posible es que los bytes de «é» en UTF-8 se hayan leído con otra codificación. Revisa cómo se guardó y cómo se abrió el archivo. Normalizar con NFC ayuda a comparar secuencias canónicamente equivalentes. Para corregir una lectura errónea hay que aplicar la codificación adecuada a los bytes.</p><p><a href="https://www.unicode.org/reports/tr29/">Unicode · límites de grafemas</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/TextDecoder">MDN · decodificación UTF-8</a></p><p>La práctica analiza texto del navegador. La descarga guarda los bytes UTF-8 mostrados para el texto original. Puedes usar el HTML sin conexión y leer el código comentado.</p>
 </section>
 <footer><p>Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
 </main>
@@ -49,13 +56,34 @@ pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 'use strict';
 const id = nombre => document.getElementById(nombre);
 const codificador = new TextEncoder();
+const segmentador = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('es', {granularity:'grapheme'}) : null;
+function contarGrafemas(texto, segmentador) {
+  if (!segmentador) return null;
+  return Array.from(segmentador.segment(texto)).length;
+}
+function decodificarHex(entrada) {
+  const texto = entrada.trim();
+  if (!texto) throw new Error('Introduce al menos un byte hexadecimal.');
+  // Admitimos pares separados por espacios o una secuencia continua de pares.
+  const pares = /\s/.test(texto) ? texto.split(/\s+/) : texto.match(/.{1,2}/g);
+  if (pares.length > 512 || pares.some(par => !/^[0-9a-f]{2}$/i.test(par))) {
+    throw new Error('Usa hasta 512 bytes, con dos cifras hexadecimales por byte.');
+  }
+  const bytes = Uint8Array.from(pares, par => Number.parseInt(par, 16));
+  try {
+    // Conservamos un posible U+FEFF inicial y rechazamos secuencias inválidas.
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    throw new Error('La secuencia de bytes no es UTF-8 válido o está incompleta.');
+  }
+}
 const hex = (n, longitud) => n.toString(16).toUpperCase().padStart(longitud, '0');
 
 function inspeccionar(texto) {
     // for...of recorre los puntos de código, incluidos los que usan dos unidades UTF-16.
     const puntos = [];
     for (const caracter of texto) puntos.push('U+' + hex(caracter.codePointAt(0), 4));
-    return {puntos, bytes:codificador.encode(texto)};
+    return {puntos, bytes:codificador.encode(texto), grafemas:contarGrafemas(texto, segmentador), unidades:texto.length};
 }
 
 function mostrar(idSalida, datos) {
@@ -63,6 +91,7 @@ function mostrar(idSalida, datos) {
     id(idSalida).textContent = [
         (datos.puntos.length === 1 ? '1 punto de código' : datos.puntos.length + ' puntos de código') + ' · ' +
         (datos.bytes.length === 1 ? '1 byte' : datos.bytes.length + ' bytes'),
+        (datos.grafemas === null ? 'Recuento de grafemas no disponible en este navegador' : datos.grafemas + (datos.grafemas === 1 ? ' grafema' : ' grafemas')) + ' · ' + datos.unidades + ' unidades UTF-16',
         '',
         'Unicode: ' + (datos.puntos.join(' ') || '—'),
         'UTF-8:   ' + (bytesHex.join(' ') || '—')
@@ -86,6 +115,24 @@ id('entrada').addEventListener('input', actualizar);
 id('compuesto').addEventListener('click', () => cargar('café'));
 id('descompuesto').addEventListener('click', () => cargar('cafe\u0301'));
 id('emoji').addEventListener('click', () => cargar('🙂'));
+id('emoji-unido').addEventListener('click', () => cargar('👩‍💻'));
+function actualizarHex() {
+    const aviso = id('aviso-hex');
+    const campo = id('entrada-hex');
+    try {
+        id('salida-hex').textContent = 'Texto decodificado: ' + decodificarHex(campo.value);
+        campo.removeAttribute('aria-invalid');
+        aviso.hidden = true;
+        aviso.textContent = '';
+    } catch (error) {
+        id('salida-hex').textContent = '';
+        campo.setAttribute('aria-invalid', 'true');
+        aviso.hidden = false;
+        aviso.textContent = error.message;
+    }
+}
+id('form-hex').addEventListener('submit', evento => { evento.preventDefault(); actualizarHex(); });
+actualizarHex();
 id('guardar').addEventListener('click', () => {
     const bytes = inspeccionar(id('entrada').value).bytes;
     const url = URL.createObjectURL(new Blob([bytes], {type:'text/plain;charset=utf-8'}));
