@@ -163,6 +163,32 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <nav aria-label="Fuentes y código del cálculo de IOPS"><a href="#ssd-enlace">Capacidad teórica del enlace SSD</a><a href="https://fio.readthedocs.io/en/latest/fio_doc.html">Manual público de fio</a><a href="https://github.com/axboe/fio/releases">Descargar fio</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="ssd-iops.js">Descargar JavaScript de IOPS</button></nav>
 <pre><code>node -e "const {convertirIOPS}=require('./ssd-iops.js'); console.log(convertirIOPS(10000,4))"</code></pre>
 </details>
+<details id="raid5"><summary>Almacenamiento · RAID 5 y recuperación con paridad</summary>
+<p>Con tres discos de 4 TB iguales, un RAID 5 ofrece unos 8 TB antes del formateo y tolera el fallo de un disco. Reparte los datos y la paridad entre los tres discos. Si uno falla, la paridad y los datos de los discos restantes permiten reconstruir lo que falta.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 160" width="360" height="160" role="img" aria-labelledby="raid5-dibujo" xmlns="http://www.w3.org/2000/svg">
+<title id="raid5-dibujo">Tres discos y tres franjas. La paridad está en el disco C en la primera, en B en la segunda y en A en la tercera</title>
+<rect x="1" y="1" width="358" height="158" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<rect x="13" y="38" width="334" height="108" rx="8" fill="#e1ebe4"/>
+<path d="M239 38h108v36H239zM125 74h110v36H125zM13 110h108v36H13z" fill="#eed8b9"/>
+<path d="M123 38v108m114-108v108M13 74h334m-334 36h334" stroke="#8ba295"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+<text x="68" y="26" font-weight="700">Disco A</text><text x="180" y="26" font-weight="700">Disco B</text><text x="292" y="26" font-weight="700">Disco C</text>
+<text x="68" y="61">Dato 1</text><text x="180" y="61">Dato 2</text><text x="292" y="61">Paridad</text>
+<text x="68" y="97">Dato 3</text><text x="180" y="97">Paridad</text><text x="292" y="97">Dato 4</text>
+<text x="68" y="133">Paridad</text><text x="180" y="133">Dato 5</text><text x="292" y="133">Dato 6</text>
+</g></svg>
+<figcaption>Cada fila es una franja. El bloque de paridad cambia de disco entre franjas.</figcaption>
+</figure>
+<form id="simular-raid5">
+<label for="fallo-raid5">Discos que fallan</label><select id="fallo-raid5"><option value="">Ninguno</option><option>A</option><option>B</option><option>C</option><option value="AB">A y B</option></select>
+<button>Simular fallo</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> En la primera franja, la paridad se obtiene con <code>0x3C XOR 0xA5 = 0x99</code>. Si falla A, se puede recuperar <code>0x3C</code> calculando <code>0xA5 XOR 0x99</code>. Con dos discos ausentes solo queda un bloque de cada franja, insuficiente para reconstruir ambos.</p>
+<p><strong>Alcance.</strong> El ejemplo usa un byte por bloque y simula discos completos ausentes. Un RAID puede mantener los datos disponibles tras un fallo de disco. Una copia independiente permite volver a una versión anterior después de un borrado o una corrupción.</p>
+<nav aria-label="Fuentes y código de RAID 5"><a href="https://cloud.ibm.com/docs/bare-metal?locale=en&amp;topic=bare-metal-bm-raid-levels">IBM · Niveles RAID</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><a href="cuaderno-ciberseguridad.html#sqlite">Práctica de restauración desde una copia</a><button type="button" data-source="raid5.js">Descargar JavaScript de RAID 5</button></nav>
+<pre><code>node -e "const {simularRAID5}=require('./raid5.js'); console.log(simularRAID5(['A']))"</code></pre>
+</details>
 <details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
@@ -882,6 +908,36 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="raid5.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function simularRAID5(fallos) {
+    const discos = ['A', 'B', 'C'];
+    if (!Array.isArray(fallos) || new Set(fallos).size !== fallos.length ||
+        !Array.from(fallos).every(disco => discos.includes(disco))) {
+        throw new RangeError('Indica discos distintos de entre A, B y C.');
+    }
+
+    const datos = [[0x3c, 0xa5], [0x12, 0x09], [0x03, 0x60]];
+    return datos.map(([primero, segundo], fila) => {
+        // La paridad se desplaza por C, B y A en las tres franjas.
+        const paridad = 2 - fila;
+        const bloques = [primero, segundo];
+        bloques.splice(paridad, 0, primero ^ segundo);
+        const visibles = bloques.map((byte, indice) => fallos.includes(discos[indice]) ? null : byte);
+        const ausente = visibles.indexOf(null);
+
+        // Con una única pérdida, basta aplicar XOR a los dos bytes que quedan.
+        if (fallos.length === 1) {
+            visibles[ausente] = visibles.reduce((total, byte) => total ^ (byte ?? 0), 0);
+        }
+        return {paridad: discos[paridad], bloques: visibles, recuperado: fallos.length === 1 ? discos[ausente] : null};
+    });
+}
+
+if (typeof module !== 'undefined') module.exports = {simularRAID5};
+</script>
 <script id="ssd-iops.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -1125,6 +1181,23 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('simular-raid5', () => {
+    const fallos = [...byId('fallo-raid5').value];
+    const franjas = simularRAID5(fallos);
+    const estado = ['Tres discos disponibles.', 'Conjunto degradado. Se reconstruye el bloque ausente.',
+        'Datos incompletos. Dos discos fallidos superan la tolerancia de RAID 5.'][fallos.length];
+    const filas = franjas.map(({paridad, bloques, recuperado}, fila) => {
+        const celdas = bloques.map((byte, indice) => {
+            const disco = 'ABC'[indice];
+            const valor = byte === null ? 'ausente' : '0x' + byte.toString(16).toUpperCase().padStart(2, '0');
+            return disco + ' ' + valor + (disco === paridad ? ' (paridad)' : '') +
+                (disco === recuperado ? ' (reconstruido)' : '');
+        });
+        return 'Franja ' + (fila + 1) + ' · ' + celdas.join(' · ');
+    });
+    return [estado, ...filas].join('\n');
 });
 
 conectar('calcular-iops', () => {
