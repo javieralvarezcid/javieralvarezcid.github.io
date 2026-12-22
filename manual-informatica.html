@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#monitores">Monitores</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, monitores, sonido, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, <a href="#monitores">monitores</a>, sonido, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -252,6 +252,39 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </ul>
 <details><summary>Repaso · ¿Duplicar la VRAM duplica los fotogramas por segundo?</summary><p>Más VRAM permite mantener más recursos disponibles. Si ya cabían, la tasa de fotogramas puede depender de otros límites como la potencia de cálculo, el ancho de banda o el tiempo que tarda la CPU en preparar la escena.</p></details>
 </article>
+<article id="monitores">
+<header><h2>Monitores · Del fotograma a la imagen visible</h2><p>La tarjeta gráfica envía una señal de vídeo. El monitor la convierte en luz para formar la imagen. La resolución dice cuántos píxeles tiene esa imagen, la diagonal indica el tamaño de la pantalla y los hercios indican cuántas veces por segundo puede actualizarse.</p></header>
+<h3>Cómo produce luz cada pantalla</h3>
+<ul>
+<li><strong>CRT.</strong> En un monitor de tubo, un haz de electrones recorre la pantalla y hace brillar el fósforo. El tubo explica gran parte del fondo de estos monitores.</li>
+<li><strong>LCD.</strong> El cristal líquido regula cuánta luz de fondo atraviesa cada píxel. En un LCD LED, los LED iluminan desde detrás o desde los bordes. Una luz de fondo Mini-LED puede dividirse en zonas con brillo ajustable.</li>
+<li><strong>OLED.</strong> Los píxeles emiten luz y pueden apagarse para representar el negro. El Sony XEL-1 fue un televisor OLED temprano. Para un monitor OLED que muestra elementos fijos durante mucho tiempo, consulta las recomendaciones de cuidado del fabricante.</li>
+</ul>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/IBM_5151%2C_5153%2C_5154_monitors.jpg/1280px-IBM_5151%2C_5153%2C_5154_monitors.jpg" width="1280" height="720" loading="lazy" alt="Tres monitores de tubo IBM, modelos 5151, 5153 y 5154"><figcaption><strong>CRT de IBM.</strong> La profundidad del tubo destaca frente a las pantallas planas. <a href="https://commons.wikimedia.org/wiki/File:IBM_5151,_5153,_5154_monitors.jpg">phreakindee (LGR)</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Sony_oled.jpg" width="1024" height="768" loading="lazy" alt="Televisor OLED Sony XEL-1 visto desde un lado, con el panel delgado visible"><figcaption><strong>Sony XEL-1.</strong> Este televisor de 2007 ilustra la llegada comercial del OLED. <a href="https://commons.wikimedia.org/wiki/File:Sony_oled.jpg">Steve Liao</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure>
+</div>
+<h3>Resolución, densidad y frecuencia</h3>
+<p>En una pantalla de 27 pulgadas, Full HD ofrece unos 82 píxeles por pulgada (ppp), QHD unos 109 y 4K UHD unos 163. Para calcular la densidad, usa Pitágoras para obtener la diagonal en píxeles y divídela por la diagonal en pulgadas. Con más densidad, los elementos pueden verse más pequeños al mismo ajuste de escala. <a href="https://www.eizo.com/library/basics/eizo_4k_monitors/">EIZO · Resolución y densidad</a></p>
+<p>A 144 Hz hay un refresco cada 6,94 ms aproximadamente. Los FPS indican cuántos fotogramas genera el equipo. El tiempo de respuesta describe lo que tarda un píxel en cambiar de estado. La frecuencia variable (VRR) ajusta el refresco a la entrega de fotogramas dentro de un rango compatible. <a href="https://support.microsoft.com/en-gb/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows">Microsoft · Frecuencia de actualización</a> · <a href="https://vesa.org/wp-content/uploads/2023/05/Adaptive-Sync-Display-CTS-r1.1.pdf">VESA · Adaptive-Sync</a></p>
+<form id="medidas-monitor">
+<label for="resolucion-monitor">Resolución nativa</label><select id="resolucion-monitor"><option value="1920x1080">1920 × 1080 (Full HD)</option><option value="2560x1440" selected>2560 × 1440 (QHD)</option><option value="3840x2160">3840 × 2160 (4K UHD)</option></select>
+<label for="diagonal-monitor">Diagonal (pulgadas)</label><input id="diagonal-monitor" type="number" min="5" max="120" step="0.1" value="27" required>
+<label for="refresco-monitor">Frecuencia (Hz)</label><input id="refresco-monitor" type="number" min="1" max="1000" step="1" value="144" required>
+<button>Calcular densidad e intervalo</button><output aria-live="polite"></output>
+</form>
+<p>El intervalo se calcula a frecuencia fija. Para comparar la memoria que ocupa la imagen, usa la <a href="#tarjetas-graficas">calculadora de color del capítulo de gráficas</a>.</p>
+<h3>Panel, color y conexiones</h3>
+<ul>
+<li><strong>Panel y uso.</strong> En LCD, IPS suele ofrecer ángulos amplios y VA suele destacar por su contraste nativo. TN tradicionalmente se ha usado cuando se prioriza la respuesta. Compara mediciones del modelo concreto. Para diseño, la cobertura de sRGB o DCI-P3 y la precisión del color describen aspectos distintos.</li>
+<li><strong>Brillo y HDR.</strong> El brillo se expresa en cd/m². La compatibilidad con HDR10 describe la señal que admite el monitor. DisplayHDR evalúa prestaciones como brillo y contraste según criterios publicados. <a href="https://vesa.org/about-displayhdr/">VESA · DisplayHDR</a></li>
+<li><strong>Conexiones.</strong> VGA lleva vídeo analógico. HDMI y DisplayPort llevan señal digital. Con USB-C, verifica salida de vídeo, capacidad del cable y potencia de carga por separado. <a href="https://www.displayport.org/displayport-over-usb-c/">DisplayPort por USB-C</a></li>
+</ul>
+<h3>Qué comprobar si solo aparecen 60 Hz</h3>
+<p>En Windows, selecciona el monitor y revisa la resolución nativa y la frecuencia en Pantalla avanzada. Consulta qué modo admite esa entrada, la salida de la GPU y el cable o adaptador. Si usas una base intermedia, prueba la conexión directa. Si falta imagen, revisa primero la alimentación, la entrada seleccionada y si el cable está conectado a la tarjeta gráfica que estás usando.</p>
+<h3>Precio, consumo y ergonomía</h3>
+<p>El ASUS PB287Q de 28 pulgadas y resolución UHD se anunció en España a 699 € en 2014. Al comparar dos modelos, anota fecha, ajustes del panel, conectividad y si incluyen soporte regulable. Para un brazo, revisa patrón VESA y peso admitido. La etiqueta energética expresa el consumo en kWh por 1000 horas y puede distinguir SDR de HDR. <a href="https://www.xataka.com/perifericos/asus-pb287q-llega-a-territorio-espanol-como-uno-de-los-monitores-uhd-de-bajo-coste">Precio publicado en 2014</a> · <a href="https://energy-efficient-products.ec.europa.eu/faqs-0/power-consumption-display-measured-kwh1000h_en">Comisión Europea · Etiqueta de pantallas</a></p>
+</article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
 <p>Una vez identificadas las piezas, toca comprobar cómo encajan y cómo se refrigeran. Aquí se sitúa el capítulo de cajas y chasis.</p>
@@ -433,6 +466,27 @@ function actualizarGPU() {
 
 formGPU.addEventListener('submit', evento => { evento.preventDefault(); actualizarGPU(); });
 actualizarGPU();
+
+const formMonitor = document.getElementById('medidas-monitor');
+const salidaMonitor = formMonitor.querySelector('output');
+
+function medidasMonitor(ancho, alto, pulgadas, hz) {
+    // Pitágoras da la diagonal en píxeles. Mil milisegundos equivalen a un segundo.
+    return {ppp: Math.hypot(ancho, alto) / pulgadas, intervalo: 1000 / hz};
+}
+
+function actualizarMonitor() {
+    const [ancho, alto] = document.getElementById('resolucion-monitor').value.split('x').map(Number);
+    const pulgadas = document.getElementById('diagonal-monitor').valueAsNumber;
+    const hz = document.getElementById('refresco-monitor').valueAsNumber;
+    const {ppp, intervalo} = medidasMonitor(ancho, alto, pulgadas, hz);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+    salidaMonitor.textContent = 'Densidad: ' + formato.format(ppp) +
+        ' ppp. Intervalo de refresco: ' + formato.format(intervalo) + ' ms.';
+}
+
+formMonitor.addEventListener('submit', evento => { evento.preventDefault(); actualizarMonitor(); });
+actualizarMonitor();
 </script>
 </body>
 </html>
