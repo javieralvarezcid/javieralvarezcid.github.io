@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas de red | Jardín digital</title>
+<meta name="description" content="Ethernet, Wi-Fi, Bluetooth y velocidad útil.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/hardware-tarjetas-red.html">
+<link rel="stylesheet" href="hardware-manual.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a><nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html">Manual desde cero</a></li><li><a href="hardware.html">Mapa de hardware</a></li></ul></nav>
+<main id="contenido">
+<article id="tarjetas-red">
+<header><h1>Tarjetas de red · Del cable al Wi-Fi</h1><p>El adaptador conecta el equipo a una red local. Recibe datos del sistema operativo y los transmite como tramas a través de un cable Ethernet o por radio mediante Wi-Fi. El router puede comunicar esa red local con Internet. Puedes copiar un archivo a otro equipo de casa aunque la conexión a Internet esté caída.</p></header>
+<h3>Cómo evolucionó la conexión</h3>
+<ul>
+<li><strong>Ethernet.</strong> Las primeras instalaciones de 10 Mb/s usaban coaxial. 10BASE-T llevó Ethernet al par trenzado. Después llegaron 100BASE-TX y 1000BASE-T, y en 2016 se añadieron 2.5GBASE-T y 5GBASE-T. <a href="https://ethernetalliance.org/wp-content/uploads/2013/04/Ethernet-Alliance-Technology-Roadmap-FINAL.pdf#page=9">Ethernet Alliance · Evolución de BASE-T</a> · <a href="https://www.ieee802.org/3/minutes/nov17/1117_state_of_std.pdf">IEEE · Estándares 802.3</a></li>
+<li><strong>Wi-Fi.</strong> 802.11b se difundió en 2,4 GHz. Wi-Fi 4 extendió el uso de varios flujos y Wi-Fi 5 usó la banda de 5 GHz. Wi-Fi 6E amplió Wi-Fi 6 a 6 GHz. Wi-Fi 7 puede usar canales de hasta 320 MHz y operar con varios enlaces (MLO), según el equipo, el punto de acceso y la configuración. <a href="https://www.intel.com/content/www/us/en/products/details/wireless/wi-fi-7-series.html">Intel · Wi-Fi 7</a></li>
+<li><strong>Bluetooth.</strong> En una tarjeta combinada, Wi-Fi puede conectar el PC a la red local y Bluetooth puede conectar un teclado o unos auriculares. Son funciones distintas y su conexión interna puede ser diferente.</li>
+</ul>
+<div class="galeria">
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/3Com_3C509BC_Ethernet_NIC.jpg/960px-3Com_3C509BC_Ethernet_NIC.jpg" width="960" height="595" loading="lazy" alt="Tarjeta 3Com 3C509BC de ranura ISA con conectores BNC, AUI y RJ45"><figcaption><strong>3Com 3C509BC.</strong> Una tarjeta Ethernet con conectores de distintas etapas de la tecnología. <a href="https://commons.wikimedia.org/wiki/File:3Com_3C509BC_Ethernet_NIC.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/8/86/AsusPCE-N15.jpg" width="1753" height="2703" loading="lazy" alt="Tarjeta Wi-Fi ASUS PCE-N15 con conector PCIe y dos antenas externas"><figcaption><strong>ASUS PCE-N15.</strong> Un ejemplo de adaptador inalámbrico PCIe con antenas externas. <a href="https://commons.wikimedia.org/wiki/File:AsusPCE-N15.jpg">Markus Säynevirta</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>Cuánto tardaría una copia</h3>
+<p>Divide los Mb/s del enlace entre ocho para convertirlos en MB/s. Un enlace de 1 Gb/s equivale a 125 MB/s brutos. A ese ritmo, un archivo de 1000 MB tardaría 8 segundos. En una copia real hay cabeceras, esperas, posibles retransmisiones y límites de los discos o los propios equipos. El cálculo usa unidades decimales y supone que el enlace trabaja a su tasa nominal durante toda la copia.</p>
+<form id="transferencia-red">
+<label for="enlace-red">Velocidad del enlace (Mb/s)</label><select id="enlace-red"><option value="100">100 Mb/s</option><option value="1000" selected>1 Gb/s</option><option value="2500">2,5 Gb/s</option><option value="5000">5 Gb/s</option><option value="10000">10 Gb/s</option></select>
+<label for="archivo-red">Tamaño del archivo (MB)</label><input id="archivo-red" type="number" min="1" max="1000000" step="1" value="1000" required>
+<button>Estimar tiempo de transferencia</button><output aria-live="polite"></output>
+</form>
+<p>Para medir el rendimiento entre dos equipos propios en la misma red, <a href="https://software.es.net/iperf/">iperf3</a> genera tráfico de prueba sin copiar un archivo del disco. Para ampliar, consulta el libro abierto <a href="https://mds.marshall.edu/oa-textbooks/296/"><cite>Computer Networking: Principles, Protocols and Practice</cite></a> o la <a href="informatica-gestion-umh.html#redes">práctica sobre ARP, IPv4, TCP y UDP</a>.</p>
+<h3>Compatibilidad y diagnóstico</h3>
+<ul>
+<li><strong>Ethernet.</strong> Comprueba ambos puertos y el cableado. Una tarjeta de 2,5 Gb/s conectada a un switch de 1 Gb/s puede negociar 1 Gb/s si ambos admiten esa tasa. Revisa primero la velocidad negociada en el sistema.</li>
+<li><strong>Instalación.</strong> En PCIe, revisa ranura y altura del soporte. En M.2, comprueba el conector y la interfaz eléctrica, especialmente si el módulo requiere CNVio. En USB, revisa la versión del puerto y los controladores. Algunas tarjetas combinadas usan además una conexión USB interna para Bluetooth.</li>
+<li><strong>Wi-Fi.</strong> Revisa la banda, el ancho de canal, la señal y las funciones de ambos extremos. Por ejemplo, la clase AX3000 de la Archer TX55E agrupa máximos anunciados de 2402 Mb/s en 5 GHz y 574 Mb/s en 2,4 GHz. Para interpretar una conexión concreta, mira la banda y el enlace que negoció el equipo. <a href="https://www.tp-link.com/es/home-networking/adapter/archer-tx55e/v2/">Ficha técnica de TP-Link</a></li>
+</ul>
+<details><summary>Repaso · ¿Ayuda pasar a 2,5 Gb/s si el switch sigue a 1 Gb/s?</summary><p>En ese tramo, el puerto del switch limita el enlace. Para comparar costes, cuenta los puertos, cables y adaptadores que haya que cambiar en todo el recorrido entre los dos equipos.</p></details>
+
+<h3>Qué parte de la conexión estamos midiendo</h3><p>En Ethernet, la tarjeta y el puerto del conmutador negocian una velocidad y unas condiciones de enlace. El cable y los dos extremos tienen que admitir el modo. Una conexión de un gigabit por segundo equivale a 125 MB/s brutos. Cabeceras, control de flujo, almacenamiento, servidor y software reducen el ritmo de transferencia de archivos. Una conexión de fibra a Internet y una tarjeta de red de 2,5 Gb/s describen enlaces distintos. Los archivos que copias a otro equipo de casa pueden no salir por el router hacia Internet.</p><p>En Wi-Fi se comparte el medio radioeléctrico. La velocidad de enlace varía con distancia, paredes, ancho de canal, interferencias y capacidades del punto de acceso y del adaptador. También puedes negociar un estándar más antiguo si un extremo no soporta el superior. Dos equipos nominalmente Wi-Fi 6 pueden usar bandas y capacidades diferentes. Wi-Fi 6E añade posibilidad de 6 GHz en países y equipos compatibles. Comprueba qué bandas y canales están habilitados, y mide en el lugar donde se va a utilizar el equipo. Bluetooth se usa para accesorios de corto alcance. Una misma tarjeta puede incluir Wi-Fi y Bluetooth, con requisitos de conexión interna distintos.</p>
+<figure class="esquema"><svg viewBox="0 0 640 196" role="img" aria-label="Ruta de tres conexiones domésticas" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="30" r="13" fill="#145642"/><text x="39" y="35" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">1</text><text x="64" y="36" fill="#19352b" font-family="system-ui" font-size="18">Ethernet → tarjeta, cable y conmutador</text><path d="M320 53v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="69" width="612" height="46" rx="8" fill="#edf0e7" stroke="#748f80"/><circle cx="39" cy="92" r="13" fill="#145642"/><text x="39" y="97" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">2</text><text x="64" y="98" fill="#19352b" font-family="system-ui" font-size="18">Wi-Fi → adaptador, radio y punto de acceso</text><path d="M320 115v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="131" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="154" r="13" fill="#145642"/><text x="39" y="159" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">3</text><text x="64" y="160" fill="#19352b" font-family="system-ui" font-size="18">Bluetooth → adaptador y accesorio cercano</text></svg><figcaption>Cada enlace tiene su propio límite. Un USB de Wi-Fi o Bluetooth agrupa el adaptador y la antena en un dispositivo externo.</figcaption></figure>
+<h3>Tarjetas internas, adaptadores USB y antenas</h3><p>Una tarjeta Ethernet puede ir integrada en la placa o usar una ranura PCIe. En tarjetas de dos puertos, asegúrate de contar los carriles y la carga simultánea de ambos. Un adaptador USB puede ser práctico para un portátil y depende de la versión del puerto, del adaptador y del soporte del sistema. Algunas tarjetas internas Wi-Fi se montan en una ranura M.2 de clave específica. Una forma física parecida no garantiza que su interfaz eléctrica sea la misma. Los equipos suelen definir una lista de módulos o estándares compatibles en el manual de servicio.</p><p>Una tarjeta PCIe combinada puede llevar Wi-Fi por PCIe y Bluetooth por un cable hacia un encabezado USB interno. En ese caso es posible ver una conexión Wi-Fi activa y que el adaptador Bluetooth no aparezca. Comprueba ese cable antes de concluir que falla la tarjeta. Atornilla o conecta las antenas según la ficha y colócalas donde no queden pegadas al metal de la torre. En un PC situado debajo de una mesa, una base de antenas externa puede mejorar la posición sin cambiar de adaptador.</p>
+<h3>Separar enlace, dirección, ruta y nombres</h3><ol><li><strong>Enlace.</strong> Mira si la conexión se marca como activa y a qué velocidad. Si Ethernet negocia 100 Mb/s cuando ambos extremos admiten 1 Gb/s, prueba otro cable y otro puerto antes de cambiar de tarjeta.</li><li><strong>Dirección.</strong> Comprueba que tienes una dirección de la red esperada. Si el equipo utiliza DHCP, verifica que esté recibiendo datos del router u otro servidor autorizado. Windows los lista con <code>ipconfig</code> y Linux puede mostrarlos con <code>ip address</code>.</li><li><strong>Ruta.</strong> Verifica la puerta de enlace y prueba acceso a un recurso local autorizado. El éxito confirma una parte del recorrido, con independencia del proveedor de Internet.</li><li><strong>Nombres.</strong> Si funciona la conexión por dirección pero fallan los nombres, revisa qué resolvedor utiliza el sistema. Anota el resultado de <code>nslookup</code> o una herramienta equivalente para una dirección conocida.</li></ol>
+<h3>Probar una copia con dos equipos propios</h3><p>Conecta dos equipos de tu red local y usa <a href="https://software.es.net/iperf/">iPerf3</a> para medir transferencia de red sin depender del disco. Haz la prueba en ambos sentidos, mantén anotados el puerto y la distancia y después copia un archivo grande para comparar con el almacenamiento. Si iPerf se acerca al valor útil del enlace y el archivo tarda mucho, revisa el disco, procesador y protocolo de archivos. Si ambos empeoran al alejarte del punto de acceso, prueba primero la cobertura. La prueba se realiza únicamente entre dispositivos propios o con autorización para abrir el puerto local correspondiente.</p><details><summary>¿Comprar una tarjeta a 2,5 Gb/s mejora por sí sola el resto de la red?</summary><p>La velocidad del tramo depende de la tarjeta, el puerto del otro extremo y el cableado. Mide cada tramo antes de decidir qué hay que cambiar.</p></details><p>En un portátil que cambia de red al salir de casa, registra el nombre de la interfaz y la conexión que está activa antes de medir. Si hay Ethernet y Wi-Fi al mismo tiempo, el sistema puede elegir una ruta distinta de la que quieres comprobar.</p>
+</article><nav aria-label="Capítulos"><a href="hardware-tarjetas-sonido.html">← Sonido</a><a href="hardware.html#mapa-componentes">Ver árbol</a><a href="hardware-tarjetas-expansion.html">Tarjetas de expansión →</a></nav>
+</main>
+<script>
+const formRed = document.getElementById('transferencia-red');
+const salidaRed = formRed.querySelector('output');
+
+function transferenciaRed(mbps, archivoMB) {
+    // Dividimos entre ocho porque cada byte contiene ocho bits.
+    const megabytesPorSegundo = mbps / 8;
+    return {megabytesPorSegundo, segundos: archivoMB / megabytesPorSegundo};
+}
+
+function actualizarRed() {
+    const mbps = Number(document.getElementById('enlace-red').value);
+    const archivo = document.getElementById('archivo-red').valueAsNumber;
+    const {megabytesPorSegundo, segundos} = transferenciaRed(mbps, archivo);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 4});
+    salidaRed.textContent = 'Tasa bruta: ' + formato.format(megabytesPorSegundo) +
+        ' MB/s. Tiempo mínimo teórico: ' + formato.format(segundos) + ' s.';
+}
+
+formRed.addEventListener('submit', evento => { evento.preventDefault(); actualizarRed(); });
+actualizarRed();
+</script>
+</body>
+</html>
