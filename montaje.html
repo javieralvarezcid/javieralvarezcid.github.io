@@ -33,7 +33,7 @@ label{display:block;font-weight:650} select,button{display:block;font:inherit;bo
 <tr><th scope="row">Fuente</th><td>650 W, fondo de 150 mm y dos PCIe de 8 pines</td><td>Cables requeridos, recorrido, holgura de clavijas y potencia recomendada para el sistema.</td></tr>
 </tbody></table></div>
 <p>En el simulador, selecciona «Montaje completo en caja compacta» y comprueba el lote. Mantén la caja, el procesador y el resto de piezas que ya encajen. Después abre la solución para comparar tu razonamiento.</p>
-<details><summary>Ver la solución y los márgenes</summary><p>La gráfica larga excede el límite por 35 mm. El modelo de 220 mm deja 40 mm de margen nominal. El disipador de 162 mm excede el límite por 7 mm. El de 143 mm, con anclaje AM5, deja 12 mm. La fuente de 150 mm deja 10 mm respecto al límite del cuerpo. En una caja real también debes poder doblar y guiar sus cables sin presionar el panel.</p><p>Antes de resolverlo, el consumo estimado era 405 W y el objetivo didáctico, 507 W. La fuente de 650 W cumplía los checks de potencia y conectores, a pesar de que la gráfica y el disipador no cabían. Con la gráfica corta, el cálculo pasa a 235 W de carga y 294 W con margen. La estimación describe el caso, con potencias ficticias. Para una compra real consulta compatibilidad térmica, potencia recomendada por la gráfica, transitorios y cableado.</p></details></section>
+<details><summary>Ver la solución y los márgenes</summary><p>La gráfica larga excede el límite por 35 mm. El modelo de 220 mm deja 40 mm de margen nominal. El disipador de 162 mm excede el límite por 7 mm. El de 143 mm, con anclaje AM5, deja 12 mm. La fuente de 150 mm deja 10 mm respecto al límite del cuerpo. En una caja real también debes poder doblar y guiar sus cables sin presionar el panel.</p><p>Antes de resolverlo, el consumo estimado era 405 W y el objetivo didáctico, 507 W. La fuente de 650 W cumplía las comprobaciones de potencia y conectores, a pesar de que la gráfica y el disipador no cabían. Con la gráfica corta, el cálculo pasa a 235 W de carga y 294 W con margen. Prueba también la fuente de 175 mm: ofrece más potencia y supera el fondo admitido por esta caja. La estimación describe el caso, con potencias ficticias. Para una compra real consulta compatibilidad térmica, potencia recomendada por la gráfica, transitorios y cableado.</p></details></section>
 
 <h2 id="simulador">Simulador de compatibilidad</h2>
 <noscript><p>Activa JavaScript para usar el simulador.</p></noscript>
@@ -171,6 +171,12 @@ const catalogo = {
       "vatios": 650,
       "conectores": 2,
       "fondo": 150
+    },
+    {
+      "nombre": "Fuente 750 W · 175 mm · 2 conectores PCIe de 8 pines",
+      "vatios": 750,
+      "conectores": 2,
+      "fondo": 175
     }
   ],
   "disipador": [
