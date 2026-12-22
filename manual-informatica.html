@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con la <a href="informatica-gestion-umh.html#ssd-enlace">práctica sobre SSD</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -154,7 +154,36 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <h3>Qué dice el coste por gigabyte</h3>
 <p>Divide el precio entre la capacidad nominal usando la misma unidad. En un ejemplo ficticio, 4 TB por 120 € son 0,03 €/GB. Un disco de 8 TB por 200 € da 0,025 €/GB, aunque el desembolso inicial es mayor. Compara también garantía, interfaz y patrón de uso. En referencias históricas, anota fecha y disponibilidad. Las inundaciones de Tailandia en 2011 muestran cómo una interrupción de suministro puede cambiar el precio en pocas semanas. <a href="https://www.xataka.com/perifericos/la-produccion-de-discos-duros-amenazada-por-las-inundaciones-en-oriente">Seguimiento publicado en 2011</a></p>
 <details><summary>Repaso · ¿Por qué un archivo grande puede leerse más rápido que muchos archivos pequeños?</summary><p>Si el archivo grande ocupa bloques consecutivos, el disco puede seguir leyendo tras posicionarse. Si los pequeños obligan a saltar entre zonas, cada búsqueda y espera de giro suma tiempo.</p></details>
-<p>El siguiente paso es entender qué cambia cuando se eliminan el cabezal y los platos. <a href="informatica-gestion-umh.html#ssd-enlace">Práctica sobre SSD SATA y NVMe</a></p>
+<p>El siguiente paso es entender qué cambia cuando se eliminan el cabezal y los platos. <a href="#unidades-ssd">Siguiente capítulo · Unidades SSD</a></p>
+</article>
+<article id="unidades-ssd">
+<header><h2>Unidades SSD · Del plato a la memoria flash</h2><p>Un SSD guarda datos sin esperar a que gire un plato. En los modelos actuales, la memoria flash NAND conserva los archivos sin corriente y el controlador decide dónde colocarlos. La unidad puede tener también RAM para sus tablas internas y una zona rápida para absorber escrituras cortas.</p></header>
+<h3>Qué pasa cuando guardas un archivo</h3>
+<p>La NAND lee y programa datos en páginas, pero borra grupos de páginas llamados bloques. Para cambiar un dato, el controlador puede escribirlo en otra página y marcar la anterior como obsoleta. Más tarde recupera espacio agrupando datos válidos antes de borrar bloques. También reparte las escrituras para evitar que unas zonas se desgasten antes que otras. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf">Capítulo gratuito sobre SSD de <cite>Operating Systems: Three Easy Pieces</cite></a></p>
+<div class="galeria">
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Intenso_2.5-_128_GB_SATA_III_SSD_-_board-40583.jpg/960px-Intenso_2.5-_128_GB_SATA_III_SSD_-_board-40583.jpg" width="960" height="720" loading="lazy" alt="Placa de un SSD SATA de 2,5 pulgadas con los chips y conectores visibles"><figcaption><strong>SSD SATA de 2,5 pulgadas.</strong> Dentro de la carcasa hay una placa electrónica. <a href="https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_board-40583.jpg">© Raimond Spekking</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg/960px-SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg" width="960" height="646" loading="lazy" alt="Samsung 990 PRO en formato M.2, con contactos en un extremo y orificio de fijación en el otro"><figcaption><strong>SSD NVMe M.2.</strong> Se conecta a una ranura en la placa y se fija por el extremo opuesto. <a href="https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg">Dinkun Chen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>De la RAM con respaldo a PCIe 6.0</h3>
+<ul>
+<li><strong>1978–1991.</strong> El StorageTek 4305 empleaba RAM con baterías y un disco de respaldo. En 1991 SunDisk mostró a IBM una unidad de 20 MB basada en flash. <a href="https://www.computerhistory.org/storageengine/solid-state-drive-module-demonstrated/">Computer History Museum</a></li>
+<li><strong>Del SATA al NVMe.</strong> El formato SATA de 2,5 pulgadas facilitó sustituir discos compatibles. Los módulos M.2 con NVMe aprovecharon PCIe y permitieron manejar varias colas de peticiones. TLC almacena tres bits por celda y QLC cuatro. NAND 3D aumenta la densidad apilando capas, algo que se puede combinar con ambas tecnologías. La escritura sostenida puede bajar al llenarse la caché rápida.</li>
+<li><strong>Dos prioridades actuales.</strong> En sobremesa, el Samsung 9100 PRO de 8 TB declara hasta 14.800 MB/s de lectura secuencial con PCIe 5.0 ×4. En servidores, el Kioxia LC9 E3.L llega a 245,76 TB y el Micron 9650 PCIe 6.0 declara hasta 28.000 MB/s. Son modelos con requisitos y objetivos distintos. <a href="https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0_10149814992944.pdf">Samsung 9100 PRO</a> · <a href="https://europe.kioxia.com/es-es/business/ssd/enterprise-ssd/lc9-e3l.html">Kioxia LC9</a> · <a href="https://www.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/9650/9650-nvme-ssd-product-brief.pdf">Micron 9650</a></li>
+</ul>
+<h3>Cómo leer una ficha</h3>
+<ul>
+<li><strong>Compatibilidad.</strong> M.2 describe el formato físico. 2280 indica 22 × 80 mm. Comprueba en el manual si esa ranura admite SATA, PCIe con NVMe o ambos, y qué tamaños caben. <a href="https://www.kingston.com/es/ssd/ssd-faq">Guía de Kingston</a> · <a href="informatica-gestion-umh.html#ssd-enlace">Comparador SATA y PCIe</a></li>
+<li><strong>Rendimiento.</strong> Un 870 EVO SATA declara hasta 560 MB/s de lectura secuencial y un 990 PRO PCIe 4.0 hasta 7450 MB/s. Estas cifras corresponden a bloques consecutivos. Abrir aplicaciones también depende de la latencia, las lecturas pequeñas y el resto del equipo. <a href="https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf">Samsung 870 EVO</a> · <a href="https://www.samsung.com/es/memory-storage/nvme-ssd/990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0bw/">Samsung 990 PRO</a> · <a href="informatica-gestion-umh.html#ssd-iops">Práctica de IOPS y MB/s</a></li>
+<li><strong>Resistencia y coste.</strong> TBW indica terabytes escritos. Compara los términos de la garantía del modelo y capacidad concretos. Para comparar precios, usa €/GB, calcula con la capacidad nominal y anota la fecha. En un ejemplo ficticio, 180 € por 2 TB son 0,09 €/GB.</li>
+</ul>
+<h3>Qué significan 1200 TBW en el día a día</h3>
+<p>Para el 990 PRO de 2 TB, Samsung publica una garantía limitada de cinco años o 1200 TBW, lo que ocurra primero. Distribuir 1200 TB uniformemente en cinco años equivale a unos 658 GB diarios. Es una forma de interpretar la cifra de garantía, con años de 365 días y unidades decimales. El desgaste real depende del uso y el cálculo no predice cuándo fallará la unidad. <a href="https://download.semiconductor.samsung.com/resources/warranty/SAMSUNG_SSD_Limited_Warranty_Spanish_10139419093623.pdf">Condiciones de Samsung</a></p>
+<form id="escritura-ssd">
+<label for="tbw-ssd">Límite de escritura (TBW)</label><input id="tbw-ssd" type="number" min="1" max="1000000" step="1" value="1200" required>
+<label for="anos-ssd">Periodo en años</label><input id="anos-ssd" type="number" min="1" max="20" step="1" value="5" required>
+<button>Calcular escritura media</button><output aria-live="polite"></output>
+</form>
+<details><summary>Repaso · ¿Todas las ranuras M.2 aceptan cualquier SSD M.2?</summary><p>El manual de la placa indica las longitudes y el tipo de conexión admitidos. Una ranura compatible solo con SATA no admite un SSD M.2 NVMe.</p></details>
 </article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
@@ -280,6 +309,24 @@ function actualizarHDD() {
 
 formHDD.addEventListener('submit', evento => { evento.preventDefault(); actualizarHDD(); });
 actualizarHDD();
+
+const formSSD = document.getElementById('escritura-ssd');
+const salidaSSD = formSSD.querySelector('output');
+
+function escrituraDiaria(tbw, anos) {
+    // Convertimos los TB decimales a GB y repartimos la escritura entre los días.
+    return tbw * 1000 / (anos * 365);
+}
+
+function actualizarSSD() {
+    const tbw = document.getElementById('tbw-ssd').valueAsNumber;
+    const anos = document.getElementById('anos-ssd').valueAsNumber;
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+    salidaSSD.textContent = 'Escritura media equivalente: ' + formato.format(escrituraDiaria(tbw, anos)) + ' GB/día.';
+}
+
+formSSD.addEventListener('submit', evento => { evento.preventDefault(); actualizarSSD(); });
+actualizarSSD();
 </script>
 </body>
 </html>
