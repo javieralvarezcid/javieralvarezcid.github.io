@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits y sistemas de numeración desde cero | Jardín digital</title>
+<meta name="description" content="Entiende los bits y aprende a convertir números entre decimal, binario, octal y hexadecimal. Construye un byte y practica con un conversor que muestra los pasos.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/bits-y-sistemas-de-numeracion.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.byte{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.35rem;max-width:39rem;list-style:none;padding:0}.byte li{text-align:center}.byte li:nth-child(5){border-inline-start:2px solid #bec9bc;padding-inline-start:.35rem}.byte small{display:block;color:#36564b}.byte button{width:100%;margin:.2rem 0;padding:.4rem 0;min-height:44px;background:#fffdf6;color:#19352b}.byte button[aria-pressed=true]{background:#145642;color:white}.bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;margin:.75rem 0}.bases div{background:#fffdf6;padding:.55rem .65rem;border:1px solid #bec9bc;border-radius:.35rem}.bases dd{margin:0;overflow-wrap:anywhere;font:1rem/1.5 ui-monospace,monospace}.bases dt{font-weight:650}input[type=text]{width:min(100%,29rem)}code{overflow-wrap:anywhere}.divisiones{max-height:22rem;overflow:auto}.aviso{color:#8f2f24}.byte dd{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="#byte">Construir un byte</a></li><li><a href="#conversor">Conversor</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Bits y sistemas de numeración</h1><p>Aprende a leer un número binario sumando los pesos de sus cifras. Después escribe la misma cantidad en decimal, octal y hexadecimal. Al final podrás interpretar un byte y comprobar los pasos de una conversión.</p></header>
+<section><h2>Una cifra cambia de valor según su posición</h2><p>En 352, el tres representa tres centenas, el cinco representa cinco decenas y el dos representa dos unidades. Podemos escribirlo como 3 × 100 + 5 × 10 + 2. La posición más a la derecha pesa uno. Al moverse una posición a la izquierda, el peso se multiplica por la base.</p><div class="tabla"><table><caption>La misma regla en cuatro bases</caption><thead><tr><th scope="col">Sistema</th><th scope="col">Base</th><th scope="col">Cifras</th><th scope="col">Tres pesos, de derecha a izquierda</th></tr></thead><tbody><tr><th scope="row">Binario</th><td>2</td><td>0 y 1</td><td>1, 2, 4</td></tr><tr><th scope="row">Octal</th><td>8</td><td>0 a 7</td><td>1, 8, 64</td></tr><tr><th scope="row">Decimal</th><td>10</td><td>0 a 9</td><td>1, 10, 100</td></tr><tr><th scope="row">Hexadecimal</th><td>16</td><td>0 a 9 y A a F</td><td>1, 16, 256</td></tr></tbody></table></div><p>En hexadecimal, A vale diez y F vale quince. El subíndice indica cómo leer la cifra. Por ejemplo, 10<sub>2</sub> vale dos y 10<sub>16</sub> vale dieciséis. En binario, 1101<sub>2</sub> tiene activos los pesos 8, 4 y 1. Su valor es 13<sub>10</sub>.</p></section>
+<section id="byte"><h2>Construye un byte</h2><p>Un bit tiene dos valores posibles. Ocho bits forman un byte y dan 2<sup>8</sup> = 256 combinaciones. Si las interpretamos como enteros sin signo, representan desde 0 hasta 255. Enciende o apaga cada bit. El peso que aparece encima se suma cuando el bit vale uno.</p><ol class="byte" aria-label="Bits de un byte, del mayor peso al menor"><li><small>128</small><button type="button" aria-label="Bit con peso 128" aria-pressed="true">1</button></li><li><small>64</small><button type="button" aria-label="Bit con peso 64" aria-pressed="false">0</button></li><li><small>32</small><button type="button" aria-label="Bit con peso 32" aria-pressed="true">1</button></li><li><small>16</small><button type="button" aria-label="Bit con peso 16" aria-pressed="false">0</button></li><li><small>8</small><button type="button" aria-label="Bit con peso 8" aria-pressed="false">0</button></li><li><small>4</small><button type="button" aria-label="Bit con peso 4" aria-pressed="false">0</button></li><li><small>2</small><button type="button" aria-label="Bit con peso 2" aria-pressed="true">1</button></li><li><small>1</small><button type="button" aria-label="Bit con peso 1" aria-pressed="true">1</button></li></ol><output id="valor-byte" aria-live="polite"></output><p>Los cuatro bits de la izquierda y los cuatro de la derecha forman dos grupos, llamados cuartetos o <em>nibbles</em>. <code>1010</code> vale diez y se escribe A. <code>0011</code> vale tres. Juntos dan A3<sub>16</sub>. Para octal se hacen grupos de tres bits desde la derecha. Si falta completar el grupo inicial, se añaden ceros a su izquierda.</p><details><summary>Repaso · ¿Cuál es el primer número que requiere nueve bits?</summary><p>256. El mayor entero sin signo de ocho bits se escribe 11111111 y vale 255. Al sumar uno se obtiene 100000000.</p></details></section>
+<section><h2>De decimal a otra base</h2><p>Divide entre la base que buscas. Guarda el resto y vuelve a dividir el cociente, hasta llegar a cero. Cada resto es una cifra. El primero que obtienes ocupa la posición de las unidades, por lo que escribes el resultado desde el último resto hasta el primero.</p><p>Por ejemplo, para escribir 45 en hexadecimal, 45 ÷ 16 da cociente 2 y resto 13, que se escribe D. La última división, 2 ÷ 16, da resto 2. Leyendo en orden inverso obtienes 2D<sub>16</sub>. Para verificarlo, multiplica 2 × 16 y suma 13.</p></section>
+<section id="conversor"><h2>Conversor con pasos</h2><p>Introduce un entero sin signo de hasta 24 cifras en la base de origen. Debajo verás sus cuatro representaciones y cómo se obtienen las cifras de la base elegida para los pasos.</p><form id="conversion" novalidate><label for="cifras">Número</label><input id="cifras" type="text" spellcheck="false" autocomplete="off" value="45" aria-describedby="aviso"><label for="origen">Base de origen</label><select id="origen"><option value="2">Binario</option><option value="8">Octal</option><option value="10" selected>Decimal</option><option value="16">Hexadecimal</option></select><label for="destino">Mostrar los pasos hacia</label><select id="destino"><option value="2">Binario</option><option value="8">Octal</option><option value="10">Decimal</option><option value="16" selected>Hexadecimal</option></select><button>Convertir</button><p id="aviso" class="aviso" role="alert" hidden></p></form><div id="resultado" hidden><dl class="bases"><div><dt>Binario</dt><dd id="base-2"></dd></div><div><dt>Octal</dt><dd id="base-8"></dd></div><div><dt>Decimal</dt><dd id="base-10"></dd></div><div><dt>Hexadecimal</dt><dd id="base-16"></dd></div></dl><p id="orden-restos" aria-live="polite"></p><details><summary>Ver las divisiones</summary><div class="tabla divisiones" tabindex="0" role="region" aria-label="Divisiones de la conversión"><table><thead><tr><th scope="col">Dividendo</th><th scope="col">Base</th><th scope="col">Cociente</th><th scope="col">Resto como cifra</th></tr></thead><tbody id="pasos"></tbody></table></div></details></div><noscript><p>Activa JavaScript para usar los dos ejercicios interactivos. Los ejemplos resueltos se pueden leer en esta página.</p></noscript></section>
+<section><h2>Cuando aparecen fracciones</h2><p>A la derecha de la coma, cada posición pesa lo anterior dividido entre la base. En binario los primeros pesos son 1/2 y 1/4. Por eso 10,01<sub>2</sub> vale 2 + 1/4 = 2,25<sub>10</sub>. Para convertir una fracción decimal a binario, multiplica la parte fraccionaria por dos y guarda la parte entera, de izquierda a derecha. Con 0,625 obtienes 1, 0 y 1 en tres pasos, así que el resultado es 0,101<sub>2</sub>. Algunas fracciones, como 0,1 decimal, tienen expansión binaria infinita. Este conversor se centra en enteros para que puedas seguir todas las operaciones con exactitud.</p></section>
+<section><h2>Aplicarlo en informática</h2><p>En un editor hexadecimal es habitual mostrar cada byte con dos cifras, incluidos los ceros iniciales. Por ejemplo, 0F es 00001111 y 10 es 00010000. Los mismos patrones pueden representar un número, un carácter o parte de un archivo. El formato de esos datos determina cómo interpretarlos.</p><ul><li><a href="bytes-y-texto.html">Del texto a los bytes</a> para ver qué almacena UTF-8.</li><li><a href="estructura-computadores.html">CPU y sumador</a> para ver cómo se operan los bits.</li><li><a href="logica-proposicional.html">Tablas de verdad</a> para ampliar la lógica.</li></ul><h3>Libros gratuitos para seguir</h3><ul><li><a href="https://openstax.org/books/prealgebra-2e/pages/1-1-introduction-to-whole-numbers">OpenStax · valor posicional y números naturales</a>.</li><li><a href="https://diveintosystems.org/book/C4-Binary/bases.html">Dive Into Systems · bases y enteros sin signo</a>.</li></ul></section>
+</main>
+<script>
+function leerEntero(texto, base) {
+  const cifras = texto.trim().toUpperCase();
+  if (!cifras || cifras.length > 24) throw new Error('Escribe entre 1 y 24 cifras.');
+  let valor = 0n;
+  for (const cifra of cifras) {
+    const digito = '0123456789ABCDEF'.indexOf(cifra);
+    if (digito < 0 || digito >= base) throw new Error('La cifra «' + cifra + '» no pertenece a la base ' + base + '.');
+    // Al llegar una cifra nueva, lo anterior se desplaza una posición a la izquierda.
+    valor = valor * BigInt(base) + BigInt(digito);
+  }
+  return valor;
+}
+function restosDe(valor, base) {
+  const fila = [];
+  const divisor = BigInt(base);
+  do {
+    const cociente = valor / divisor;
+    const resto = Number(valor % divisor);
+    fila.push([valor, base, cociente, '0123456789ABCDEF'[resto]]);
+    valor = cociente;
+  } while (valor > 0n);
+  return fila;
+}
+function sumarBits(secuencia) {
+  return secuencia.reduce((suma, bit) => suma * 2 + bit, 0);
+}
+const el = id => document.getElementById(id);
+const botones = [...document.querySelectorAll('.byte button')];
+function actualizarByte() {
+  const bits = botones.map(boton => Number(boton.getAttribute('aria-pressed') === 'true'));
+  const valor = sumarBits(bits);
+  const pesos = bits.flatMap((bit, i) => bit ? [2 ** (7 - i)] : []);
+  el('valor-byte').textContent = bits.join('') + ' en binario · ' + (pesos.join(' + ') || '0') + ' = ' + valor + ' en decimal · ' + valor.toString(16).toUpperCase().padStart(2, '0') + ' en hexadecimal.';
+}
+for (const boton of botones) {
+  boton.addEventListener('click', () => {
+    const activo = boton.getAttribute('aria-pressed') !== 'true';
+    boton.setAttribute('aria-pressed', String(activo));
+    boton.textContent = activo ? '1' : '0';
+    actualizarByte();
+  });
+}
+function convertir() {
+  const campo = el('cifras');
+  let valor;
+  try { valor = leerEntero(campo.value, Number(el('origen').value)); }
+  catch (error) {
+    el('resultado').hidden = true;
+    el('aviso').hidden = false;
+    el('aviso').textContent = error.message;
+    campo.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  el('aviso').hidden = true;
+  el('aviso').textContent = '';
+  campo.removeAttribute('aria-invalid');
+  for (const base of [2, 8, 10, 16]) el('base-' + base).textContent = valor.toString(base).toUpperCase();
+  const destino = Number(el('destino').value);
+  const filas = restosDe(valor, destino);
+  el('pasos').replaceChildren(...filas.map(columnas => {
+    const fila = document.createElement('tr');
+    for (const valorCelda of columnas) {
+      const celda = document.createElement('td');
+      celda.textContent = String(valorCelda);
+      fila.append(celda);
+    }
+    return fila;
+  }));
+  el('resultado').hidden = false;
+  el('orden-restos').textContent = 'Restos leídos de abajo arriba: ' + filas.map(fila => fila[3]).reverse().join('') + ' en base ' + destino + '.';
+}
+el('conversion').addEventListener('submit', evento => { evento.preventDefault(); convertir(); });
+actualizarByte();
+convertir();
+</script>
+</body>
+</html>
