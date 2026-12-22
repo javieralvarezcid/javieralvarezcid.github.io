@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cajas y chasis | Jardín digital</title>
+<meta name="description" content="Espacio, anclajes y flujo de aire.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/hardware-cajas.html">
+<link rel="stylesheet" href="hardware-manual.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a><nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html">Manual desde cero</a></li><li><a href="hardware.html">Mapa de hardware</a></li></ul></nav>
+<main id="contenido">
+<article id="cajas">
+<header><h1>Cajas y chasis del PC</h1><p>El chasis es el armazón donde se sujetan los componentes. La caja incluye también sus paneles y elementos exteriores. Juntos condicionan qué piezas caben, cómo se pueden mantener y por dónde circula el aire.</p></header>
+<h3>Cómo cambió la caja</h3>
+<div class="galeria">
+<figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ibm_pc_5150.jpg/1280px-Ibm_pc_5150.jpg" width="1280" height="1189" alt="IBM PC 5150 con monitor encima de la caja horizontal y dos disqueteras frontales"><figcaption><strong>IBM PC 5150.</strong> La caja horizontal aprovechaba el escritorio y dejaba las disqueteras accesibles. <a href="https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg">Ruben de Rijcke</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+<figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Lian_Li_PC-60_computer_case_20060131.jpg" width="572" height="773" alt="Torre Lian Li PC-60 de aluminio con bahías frontales"><figcaption><strong>Torre ATX.</strong> Las bahías del Lian Li PC-60 muestran cómo se alojaban lectoras y unidades extraíbles. El formato ATX facilita que anclajes y conexiones coincidan. <a href="https://commons.wikimedia.org/wiki/File:Lian_Li_PC-60_computer_case_20060131.jpg">JePe</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+<figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Computer_case.JPG" width="1931" height="1945" alt="Interior de una Antec P180b con división debajo de la placa"><figcaption><strong>Antec P180b.</strong> Un compartimento inferior separa la fuente del espacio principal. La distribución afecta al cableado, el aire y el acceso a los discos. <a href="https://commons.wikimedia.org/wiki/File:Computer_case.JPG">kallerna</a> · dominio público</figcaption></figure>
+<figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fractal_Design_Focus_G.jpg/1280px-Fractal_Design_Focus_G.jpg" width="1280" height="1083" alt="Fractal Design Focus G azul con frontal de malla"><figcaption><strong>Fractal Focus G.</strong> El frontal mallado facilita la entrada de aire. Conviene mirar también los filtros, el espacio alrededor y los ventiladores. <a href="https://commons.wikimedia.org/wiki/File:Fractal_Design_Focus_G.jpg">Tiia Monto</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>Qué medir antes de montar</h3>
+<dl>
+<dt><strong>Placa y separadores</strong></dt><dd>Confirma el formato admitido, los puntos de anclaje y el ancho máximo cuando la caja anuncie E-ATX. Los separadores sujetan la placa y la mantienen apartada del metal.</dd>
+<dt><strong>Gráfica, disipador y radiador</strong></dt><dd>Compara longitud, altura y grosor de la gráfica. Deja espacio para su conector. Revisa la altura del disipador y cuánto ocupan juntos el radiador y sus ventiladores respecto a la placa, la RAM y la gráfica.</dd>
+<dt><strong>Fuente, discos y puertos</strong></dt><dd>Confirma el formato ATX, SFX o SFX-L de la fuente, su longitud con los cables y el espacio que resta la jaula de discos. Comprueba en la placa las cabeceras internas para los puertos USB y audio de la caja.</dd>
+</dl>
+<h3>Un caso real de compatibilidad</h3>
+<p>Fractal documenta 349 mm de espacio para una gráfica en la Meshify 3 y 319 mm al añadir un radiador frontal de 30 mm en esa configuración. Con una gráfica de 330 mm faltan 11 mm. Las cifras de otra caja pueden seguir un criterio de medición distinto. <a href="https://support.fractal-design.com/support/solutions/articles/4000217816-meshify-3-radiator-support">Soporte de Fractal</a></p>
+<form id="holgura">
+<label for="espacio">Espacio base indicado por el fabricante (mm)</label><input id="espacio" type="number" min="1" max="2000" step="1" value="349" required>
+<label for="ocupacion">Espacio adicional que ocupa el radiador en ese eje (mm)</label><input id="ocupacion" type="number" min="0" max="2000" step="1" value="30" required>
+<label for="grafica">Longitud de la gráfica (mm)</label><input id="grafica" type="number" min="1" max="2000" step="1" value="330" required>
+<button>Calcular holgura</button><output aria-live="polite"></output>
+</form>
+<p>Usa solo el espesor adicional que todavía no esté descontado en la medida base. La prueba comprueba la longitud, y para el resto conviene leer el manual y revisar la <a href="montaje.html">práctica de montaje y compatibilidad</a>.</p>
+<h3>Montaje y ventilación</h3>
+<ol>
+<li>Trabaja con el equipo desconectado. Deja únicamente los separadores que coinciden con orificios de la placa. Un separador fuera de sitio puede tocar sus circuitos.</li>
+<li>Coloca la placa, la fuente y la gráfica según el manual de la caja. Conecta botones y LED siguiendo el esquema de la cabecera F_PANEL de la placa y sujeta los cables lejos de las aspas.</li>
+<li>Como punto de partida, usa entrada frontal y salida trasera. Revisa filtros y rejillas y comprueba las temperaturas con la caja cerrada. <a href="https://www.noctua.at/en/support/faqs/airflow-guide-setup-ideas">Guía de circulación de aire de Noctua</a></li>
+</ol>
+<h3>Cómo comparar el coste</h3>
+<table><caption>Precios nominales documentados en análisis de 2020</caption><thead><tr><th scope="col">Caja</th><th scope="col">Formato</th><th scope="col">Precio publicado</th></tr></thead><tbody>
+<tr><th scope="row">Cooler Master NR200P</th><td>Compacta Mini-ITX</td><td><a href="https://www.geeknetic.es/Review/1859/Cooler-Master-Masterbox-NR200P-Review.html">99,95 €</a></td></tr>
+<tr><th scope="row">Corsair 4000D Airflow</th><td>Semitorre ATX</td><td><a href="https://www.geeknetic.es/Review/1884/Corsair-4000D-y-4000D-Airflow-Review.html">87,90 €</a></td></tr>
+</tbody></table>
+<p>El coste del montaje suma la caja y las piezas que obliga a cambiar. En un ejemplo ficticio, una caja de 90 € que requiere una fuente de 100 € suma 190 €. Una de 120 € que admite la fuente existente suma 120 €. Para comparar un precio pasado con uno actual, anota fecha, variante, IVA, transporte y disponibilidad. Si calculas el porcentaje sobre la renta, indica el año de ingresos y mantén la misma serie. <a href="https://www.ine.es/dyngs/Prensa/ECV2025.htm">INE · Encuesta de Condiciones de Vida</a></p>
+<details><summary>Repaso · ¿Puedes montar una gráfica de 330 mm con 319 mm disponibles?</summary><p>Faltan 11 mm. Comprueba si el manual admite otra ubicación para el radiador, o busca una gráfica más corta o una caja con mayor holgura para ese montaje.</p></details>
+
+<h3>Qué cambia entre una torre y un formato compacto</h3><p>En una torre de tamaño medio puedes encontrar bandejas para discos de 3,5 y 2,5 pulgadas, una bandeja de placa con hueco tras el zócalo de CPU y un compartimento para la fuente. En una torre grande se prioriza el espacio para tarjetas, radiadores y unidades. En una caja compacta se acortan recorridos. Puede usar SFX, Mini-ITX, un cable extensor PCIe o un disipador bajo para conseguirlo. Las etiquetas torre media, grande o compacta describen familias comerciales. Las cotas del fabricante y el dibujo interior permiten decidir qué cabe.</p><p>Un paso útil es dibujar qué componentes compiten por el mismo volumen. Una GPU necesita largo, alto y grosor. El disipador de aire necesita altura desde la placa y espacio sobre la memoria. Un radiador necesita largo, profundidad y espacio adicional para ventiladores, racores y tubos. La fuente necesita margen para el cuerpo y el cableado. Si la caja da dos límites de gráfica para dos configuraciones de frontal, usa el límite que coincide con tu montaje y fíjate en si mide ventiladores instalados. Medir a partir de una configuración distinta te puede llevar a descontar la misma pieza dos veces.</p>
+<figure class="esquema"><svg viewBox="0 0 640 196" role="img" aria-label="Recorrido de aire habitual en una torre" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="30" r="13" fill="#145642"/><text x="39" y="35" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">1</text><text x="64" y="36" fill="#19352b" font-family="system-ui" font-size="18">Entrada frontal o inferior → aire exterior</text><path d="M320 53v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="69" width="612" height="46" rx="8" fill="#edf0e7" stroke="#748f80"/><circle cx="39" cy="92" r="13" fill="#145642"/><text x="39" y="97" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">2</text><text x="64" y="98" fill="#19352b" font-family="system-ui" font-size="18">Interior → gráfica, placa y disipador</text><path d="M320 115v14m-5-5 5 5 5-5" fill="none" stroke="#145642" stroke-width="2"/><rect x="14" y="131" width="612" height="46" rx="8" fill="#d8e6d9" stroke="#748f80"/><circle cx="39" cy="154" r="13" fill="#145642"/><text x="39" y="159" text-anchor="middle" fill="white" font-family="system-ui" font-size="14">3</text><text x="64" y="160" fill="#19352b" font-family="system-ui" font-size="18">Salida trasera o superior → aire caliente</text></svg><figcaption>Es una configuración frecuente. Algunas cajas giran la placa o colocan la entrada y la salida en otros lados. Consulta la orientación real del equipo.</figcaption></figure>
+<h3>Ventilación y formación de polvo</h3><p>Un frontal mallado puede reducir la resistencia al paso del aire. Un filtro añade resistencia y, con el uso, acumula polvo. Mantén libres las tomas de aire de torre y fuente. Si el equipo se apoya en una alfombra, comprueba el espacio de la rejilla inferior. La suma de los caudales publicitados de los ventiladores no da automáticamente el flujo interior. Obstáculos, filtros, curvas de giro y ventiladores a distintas velocidades cambian el resultado. Como referencia práctica, prueba temperatura y ruido bajo la misma carga y vuelve a medir tras limpiar un filtro.</p><p>Los cables pueden bajar del compartimento posterior de la placa a las conexiones frontales. Procura que no presionen la tapa, que queden lejos de las aspas y que los de la gráfica tengan margen. Una caja con cristal deja ver el interior, pero cambia el tipo de panel, su manejo y las posibilidades de entrada de aire. Sujétalo siguiendo el manual y evita apoyarlo sobre un borde duro. Comprueba también dónde están el botón, los USB y el audio frontal, para que los puedas usar cuando el equipo esté en su ubicación real.</p>
+<h3>Preparar un montaje ordenado</h3><ol><li>Abre ambos lados de la caja y localiza anclajes, tornillos y conexiones frontales. Coloca separadores únicamente en posiciones que correspondan a orificios de la placa.</li><li>Instala los elementos que quedarán inaccesibles cuando vaya montada la gráfica. Si hay una pieza del chasis que se puede extraer para preparar fuente, discos o radiador, sigue el orden que indique el manual.</li><li>Conecta el panel frontal con el esquema del modelo, incluyendo polaridad de los indicadores LED donde corresponda. Para el botón de encendido comprueba los dos pines especificados.</li><li>Verifica la holgura de cables y ventiladores con el panel todavía abierto. Tras cerrar, comprueba que las tapas encajan libremente y prueba puertos, ruido y temperaturas con carga.</li></ol><p>Una ampliación futura también utiliza espacio. Si quieres una gráfica más gruesa, verifica si perderías una tarjeta de red, si la carcasa cubre conectores inferiores o si necesitas un apoyo adicional. Para añadir un adaptador frontal, mide huecos, comprueba bahías y mira qué conectores tiene la placa. Guarda el manual de caja y placa para que la próxima comprobación parta de las mismas cotas.</p><details><summary>¿Basta con elegir una caja que admita el formato de la placa?</summary><p>Eso resuelve los anclajes y parte del espacio. También verifica la gráfica, altura del disipador, profundidad de fuente, puertos y respiraderos.</p></details>
+</article><nav aria-label="Capítulos"><a href="hardware-refrigeracion.html">← Refrigeración</a><a href="hardware.html#mapa-componentes">Ver árbol</a><a href="montaje.html">Práctica de montaje →</a></nav>
+</main>
+<script>
+const form = document.getElementById('holgura');
+const salida = form.querySelector('output');
+
+function textoHolgura(espacio, ocupacion, longitud) {
+    // Solo se descuenta lo que se añade respecto al montaje medido por el fabricante.
+    const limite = espacio - ocupacion;
+    const margen = limite - longitud;
+    if (limite <= 0) return 'El accesorio ocupa todo el espacio base o lo supera.';
+    if (margen === 0) return 'Límite: ' + limite + ' mm. Coincide al milímetro. Verifica tolerancias y cables.';
+    return 'Límite: ' + limite + ' mm. ' +
+        (margen > 0 ? 'Sobran ' + margen + ' mm de longitud.' : 'Faltan ' + (-margen) + ' mm de longitud.');
+}
+
+function actualizar() {
+    salida.textContent = textoHolgura(
+        document.getElementById('espacio').valueAsNumber,
+        document.getElementById('ocupacion').valueAsNumber,
+        document.getElementById('grafica').valueAsNumber
+    );
+}
+form.addEventListener('submit', evento => { evento.preventDefault(); actualizar(); });
+actualizar();
+</script>
+</body>
+</html>
