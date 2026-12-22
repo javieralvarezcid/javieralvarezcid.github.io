@@ -189,6 +189,30 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <nav aria-label="Fuentes y código de RAID 5"><a href="https://cloud.ibm.com/docs/bare-metal?locale=en&amp;topic=bare-metal-bm-raid-levels">IBM · Niveles RAID</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><a href="cuaderno-ciberseguridad.html#sqlite">Práctica de restauración desde una copia</a><button type="button" data-source="raid5.js">Descargar JavaScript de RAID 5</button></nav>
 <pre><code>node -e "const {simularRAID5}=require('./raid5.js'); console.log(simularRAID5(['A']))"</code></pre>
 </details>
+<details id="ventilador-pwm"><summary>Refrigeración · Ventiladores PWM e histéresis</summary>
+<p>Si un ventilador sube al alcanzar 60 °C y baja en cuanto la temperatura vuelve a 59 °C, un sensor que oscile entre ambos valores hará cambiar el PWM repetidamente. Con histéresis, el ventilador de este ejemplo sube a 60 °C y espera hasta 55 °C para volver al nivel bajo.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 128" width="360" height="128" role="img" aria-labelledby="pwm-umbrales" xmlns="http://www.w3.org/2000/svg">
+<title id="pwm-umbrales">Umbrales del ejemplo. Se sube a 60 grados, se baja a 55 y entre ambos se conserva el nivel anterior.</title>
+<rect x="1" y="1" width="358" height="126" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<rect x="88" y="42" width="184" height="39" fill="#e1ebe4"/>
+<path d="M22 82H338M88 37v52m184-52v52" fill="none" stroke="#365d50" stroke-width="2"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+<text x="88" y="28">Baja a 40 %</text><text x="272" y="28">Sube a 75 %</text><text x="180" y="65">Mantiene el nivel anterior</text>
+<text x="88" y="109">55 °C</text><text x="272" y="109">60 °C</text>
+</g></svg>
+<figcaption>A 58 °C, el ventilador puede estar en uno u otro nivel según lo ocurrido antes.</figcaption>
+</figure>
+<form id="simular-pwm">
+<label for="lecturas-pwm">Lecturas enteras en °C, separadas por comas (hasta 16)</label>
+<input id="lecturas-pwm" type="text" value="58,60,59,61,58,56,55,59" maxlength="95" required>
+<button>Comparar controles PWM</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> En la serie inicial, el control que usa solo 60 °C cambia cuatro veces. El que espera a 55 °C para bajar cambia dos. Ambos empiezan en 40 % y usan 75 % en el nivel alto. El porcentaje representa el ciclo de trabajo de la señal PWM.</p>
+<p><strong>Alcance.</strong> Las temperaturas son inventadas y la simulación compara dos niveles de PWM. Para saber las revoluciones y el ruido reales hacen falta el modelo de ventilador y mediciones. La herramienta funciona en el navegador y no actúa sobre el equipo.</p>
+<nav aria-label="Fuentes y código del control PWM"><a href="https://www.noctua.at/en/support/faqs/how-do-i-optimise-my-fan-settings">Noctua · PWM y curvas de ventilación</a><a href="https://docs.kernel.org/hwmon/f71805f.html">Documentación de Linux · Control por temperatura</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="ventilador-pwm.js">Descargar JavaScript del ventilador</button></nav>
+<pre><code>node -e "const {compararPWM}=require('./ventilador-pwm.js'); console.table(compararPWM([58,60,59,61,58,56,55,59]))"</code></pre>
+</details>
 <details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
@@ -908,6 +932,33 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="ventilador-pwm.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function compararPWM(lecturas) {
+    if (!Array.isArray(lecturas) || lecturas.length < 1 || lecturas.length > 16 ||
+        !Array.from(lecturas).every(valor => Number.isInteger(valor) && valor >= 0 && valor <= 120)) {
+        throw new RangeError('Indica entre 1 y 16 temperaturas enteras de 0 a 120 °C.');
+    }
+
+    let sinBanda = 40;
+    let conBanda = 40;
+    return lecturas.map(temperatura => {
+        const anteriorSin = sinBanda;
+        const anteriorCon = conBanda;
+        sinBanda = temperatura >= 60 ? 75 : 40;
+
+        // Entre 55 y 60, el control con histéresis conserva su estado anterior.
+        if (temperatura >= 60) conBanda = 75;
+        if (temperatura <= 55) conBanda = 40;
+        return {temperatura, sinBanda, conBanda,
+            cambioSin: sinBanda !== anteriorSin, cambioCon: conBanda !== anteriorCon};
+    });
+}
+
+if (typeof module !== 'undefined') module.exports = {compararPWM};
+</script>
 <script id="raid5.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -1181,6 +1232,26 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('simular-pwm', () => {
+    const valores = byId('lecturas-pwm').value.split(',').map(dato => dato.trim());
+    if (valores.some(dato => !/^\d{1,3}$/.test(dato))) {
+        return 'Escribe temperaturas enteras separadas por comas.';
+    }
+
+    try {
+        const filas = compararPWM(valores.map(Number));
+        const pasos = filas.map(({temperatura, sinBanda, conBanda}, i) =>
+            (i + 1) + '. ' + temperatura + ' °C · sin histéresis ' + sinBanda + ' % · con histéresis ' + conBanda + ' %');
+        const cambiosSin = filas.filter(fila => fila.cambioSin).length;
+        const cambiosCon = filas.filter(fila => fila.cambioCon).length;
+        return [...pasos, 'Cambios de nivel · sin histéresis: ' + cambiosSin +
+            ' · con histéresis: ' + cambiosCon].join('\n');
+    } catch (error) {
+        if (error instanceof RangeError) return error.message;
+        throw error;
+    }
 });
 
 conectar('simular-raid5', () => {
