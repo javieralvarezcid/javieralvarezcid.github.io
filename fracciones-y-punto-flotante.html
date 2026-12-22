@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fracciones binarias y punto flotante | Jardín digital</title>
+<meta name="description" content="Convierte fracciones a binario e inspecciona el valor exacto almacenado en IEEE 754. Aprende de dónde sale el 0,30000000000000004.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/fracciones-y-punto-flotante.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem}.campos div{background:var(--panel);border:1px solid var(--line);border-radius:.35rem;padding:.65rem;min-width:0}.campos dt{font-weight:650}.campos dd{margin:.2rem 0 0}.salida{background:var(--panel);padding:.8rem;border-left:4px solid var(--green);max-width:56rem}.salida p{margin:.45rem 0}code{overflow-wrap:anywhere}.error{color:#8f2f24}.ejemplos{display:flex;flex-wrap:wrap;gap:.45rem}.ejemplos button{margin:0;background:var(--panel);color:var(--green);min-height:44px}.ejemplos button:hover{background:#d6e8dd}input[type=text]{width:min(100%,25rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="enteros-con-signo.html">Enteros con signo</a></li><li><a href="#inspector">Inspector interactivo</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Fracciones binarias y punto flotante</h1><p>En binario se puede escribir medio, un cuarto o un octavo. Un décimo requiere un patrón que se repite. Esta diferencia explica por qué al programar a veces aparece <code>0.30000000000000004</code> donde esperabas <code>0.3</code>.</p></header>
+<section><h2>Qué hay a la derecha de la coma</h2><p>En decimal, los primeros lugares después de la coma valen 1/10, 1/100 y 1/1000. En binario, el peso se divide entre dos en cada paso. Por ejemplo, <code>10,101</code><sub>2</sub> representa 2 + 1/2 + 1/8 = 2,625.</p><div class="tabla"><table><caption>Cómo se lee 10,101 en binario</caption><thead><tr><th scope="col">Posición</th><th scope="col">2</th><th scope="col">1</th><th scope="col">1/2</th><th scope="col">1/4</th><th scope="col">1/8</th></tr></thead><tbody><tr><th scope="row">Bit</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">Aporta</th><td>2</td><td>0</td><td>0,5</td><td>0</td><td>0,125</td></tr></tbody></table></div>
+<h3>Convertir una fracción paso a paso</h3><p>Multiplica la fracción por dos, apunta la parte entera como bit y continúa con la fracción restante. Para 0,625 salen tres pasos. Primero, 0,625 × 2 = 1,25 y apuntas 1. Luego, 0,25 × 2 = 0,5 y apuntas 0. Por último, 0,5 × 2 = 1 y apuntas 1. Como ya no sobra nada, obtienes <code>0,101</code><sub>2</sub>.</p><p>Con 0,1, el resto vuelve a aparecer y a partir de ahí el ciclo se repite. Una fracción termina en binario exactamente cuando, después de simplificarla, su denominador es una potencia de dos. 0,625 es 5/8. 0,1 es 1/10 y su denominador conserva un factor 5. El inspector detecta el ciclo y lo pone entre paréntesis.</p></section>
+<section><h2>Qué guarda el punto flotante</h2><p>La notación científica separa cifras significativas y escala. En binario, <code>10,101</code><sub>2</sub> se puede escribir como <code>1,0101</code><sub>2</sub> × 2<sup>1</sup>. En el formato <strong>binary64</strong> de IEEE 754, que usa JavaScript para <code>Number</code>, se guardan tres campos.</p><dl class="campos"><div><dt>Signo · 1 bit</dt><dd>Cero para positivo, uno para negativo.</dd></div><div><dt>Exponente · 11 bits</dt><dd>En un número normal, resta 1023 al campo para obtener el exponente real.</dd></div><div><dt>Fracción · 52 bits</dt><dd>En un número normal, van detrás de un 1 inicial implícito. Así se obtienen 53 bits de precisión.</dd></div></dl><p>El 2,625 del ejemplo tiene signo 0, exponente real 1 y exponente guardado 1024. En la fracción se guardan los bits <code>0101</code> seguidos de ceros. Cero, subnormales, infinitos y NaN tienen reglas especiales. El inspector admite cero y los números normales alcanzables con el formato de entrada.</p><details><summary>Repaso · ¿Siempre cabe una fracción que termina en binario?</summary><p>La expansión finita es un requisito para guardarla exactamente, pero también deben caber sus cifras significativas y su escala. Al aumentar el tamaño del número, crece la separación entre valores consecutivos representables.</p></details></section>
+<section id="inspector"><h2>Inspector de fracciones y binary64</h2><p>El primer resultado parte del decimal escrito y calcula su expansión sin redondear. El segundo lee los 64 bits que JavaScript guarda para ese valor y reconstruye su decimal exacto.</p><form id="analisis" novalidate><label for="decimal">Número decimal</label><input id="decimal" type="text" inputmode="decimal" spellcheck="false" value="0,1" aria-describedby="aviso"><button>Inspeccionar</button><div class="ejemplos" aria-label="Ejemplos"><button type="button" data-ejemplo="0,625">Probar 0,625</button><button type="button" data-ejemplo="0,1">Probar 0,1</button><button type="button" data-ejemplo="-13,25">Probar −13,25</button></div><p id="aviso" class="error" role="alert" hidden></p></form>
+<div class="salida" id="lectura" hidden><p><strong>Expansión del decimal escrito</strong> <code id="binario"></code></p><p id="tipo"></p><p><strong>Decimal exacto almacenado</strong> <code id="guardado"></code></p><p id="exactitud" role="status"></p><details><summary>Ver campos y hexadecimal</summary><dl class="campos"><div><dt>Signo</dt><dd><code id="s"></code></dd></div><div><dt>Exponente</dt><dd><code id="e"></code></dd></div><div><dt>Fracción</dt><dd><code id="f"></code></dd></div></dl><p><strong>Patrón hexadecimal</strong> <code id="hex"></code></p></details></div><noscript><p>Activa JavaScript para usar el inspector. Los ejemplos resueltos se pueden leer en esta página.</p></noscript></section>
+<section><h2>Por qué aparece 0,30000000000000004</h2><p>El valor guardado para 0,1 está apenas por encima de 1/10. Con 0,2 también se redondea. Al sumar esas representaciones y guardar el resultado como <code>Number</code>, JavaScript muestra <code>0.30000000000000004</code>. Redondear el texto para presentarlo puede ocultar la diferencia, pero el formato de salida no cambia el valor que usa la siguiente operación.</p><p>Si necesitas comparar medidas aproximadas, usa una tolerancia coherente con la escala y las unidades. Si tus datos tienen una unidad mínima exacta, puedes contar esas unidades con enteros dentro de su rango. Por ejemplo, sumar 10 y 20 céntimos da 30 céntimos antes de formatear el importe.</p></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://diveintosystems.cs.swarthmore.edu/singlepage/">Dive Into Systems · capítulo 4.8 sobre números reales en binario</a>.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings">MDN · números y precisión en JavaScript</a>.</li><li><a href="bytes-y-texto.html">De los caracteres a los bytes</a>.</li></ul></section>
+</main>
+<script>
+function leerDecimal(entrada) {
+  const texto = entrada.trim();
+  const partes = /^([+-]?)([0-9]{1,12})(?:[,.]([0-9]{1,12}))?$/.exec(texto);
+  if (!partes) throw new Error('Escribe un decimal con hasta 12 cifras enteras y 12 decimales. Usa coma o punto, sin separadores de miles ni exponentes.');
+  const [, signo, entero, decimales = ''] = partes;
+  return {
+    negativo: signo === '-', entero: BigInt(entero),
+    residuo: BigInt(decimales || '0'), divisor: 10n ** BigInt(decimales.length),
+    canonico: (signo === '-' ? '-' : '') + entero + (decimales ? '.' + decimales : ''),
+  };
+}
+function expansionDecimal({ negativo, entero, residuo, divisor }) {
+  const vistos = new Map();
+  let cifras = '';
+  let periodo = -1;
+  // Trabajamos con el resto entero para que la propia demostración sea exacta.
+  while (residuo !== 0n) {
+    if (vistos.has(residuo)) { periodo = vistos.get(residuo); break; }
+    if (cifras.length === 32) break;
+    vistos.set(residuo, cifras.length);
+    residuo *= 2n;
+    cifras += String(residuo / divisor);
+    residuo %= divisor;
+  }
+  const prefijo = (negativo ? '−' : '') + entero.toString(2);
+  if (periodo >= 0) return { texto: prefijo + ',' + cifras.slice(0, periodo) + '(' + cifras.slice(periodo) + ')', tipo: 'Periódica. El bloque entre paréntesis se repite indefinidamente.' };
+  if (residuo !== 0n) return { texto: prefijo + ',' + cifras + '…', tipo: 'Se muestran los primeros 32 bits fraccionarios.' };
+  return { texto: prefijo + (cifras ? ',' + cifras : ''), tipo: 'Exacta. La expansión termina.' };
+}
+function leerFloat64(valor) {
+  const vista = new DataView(new ArrayBuffer(8));
+  vista.setFloat64(0, valor, false);
+  const palabra = vista.getBigUint64(0, false);
+  const bits = palabra.toString(2).padStart(64, '0');
+  const signo = bits[0];
+  const exponente = bits.slice(1, 12);
+  const fraccion = bits.slice(12);
+  const e = Number.parseInt(exponente, 2);
+  const exponenteReal = e === 0 ? -1022 : e - 1023;
+  const significando = BigInt('0b' + fraccion) + (e === 0 ? 0n : 2n ** 52n);
+  const desplazamiento = exponenteReal - 52;
+  // Formamos la fracción exacta del valor almacenado, sin redondear al mostrarla.
+  const denominador = desplazamiento < 0 ? 2n ** BigInt(-desplazamiento) : 1n;
+  const numerador = desplazamiento < 0 ? significando : significando * 2n ** BigInt(desplazamiento);
+  let decimal = String(numerador);
+  if (desplazamiento < 0 && numerador !== 0n) {
+    const cifras = -desplazamiento;
+    const texto = (numerador * 5n ** BigInt(cifras)).toString().padStart(cifras + 1, '0');
+    decimal = texto.slice(0,-cifras) + ',' + texto.slice(-cifras).replace(/0+$/, '');
+    decimal = decimal.replace(/,$/, '');
+  }
+  if (signo === '1') decimal = '−' + decimal;
+  return { signo, exponente, exponenteReal, fraccion, numerador, denominador, decimal, hex: palabra.toString(16).toUpperCase().padStart(16, '0') };
+}
+function inspeccionar(texto) {
+  const dato = leerDecimal(texto);
+  const expansion = expansionDecimal(dato);
+  const flotante = leerFloat64(Number(dato.canonico));
+  const exacto = (dato.entero * dato.divisor + dato.residuo) * flotante.denominador === flotante.numerador * dato.divisor;
+  return { expansion, flotante, exacto };
+}
+const el = id => document.getElementById(id);
+function renderizar() {
+  const campo = el('decimal');
+  let resultado;
+  try { resultado = inspeccionar(campo.value); }
+  catch (error) {
+    el('lectura').hidden = true;
+    el('aviso').hidden = false;
+    el('aviso').textContent = error.message;
+    campo.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  const { expansion, flotante, exacto } = resultado;
+  el('aviso').hidden = true;
+  el('aviso').textContent = '';
+  campo.removeAttribute('aria-invalid');
+  el('binario').textContent = expansion.texto;
+  el('tipo').textContent = expansion.tipo;
+  el('guardado').textContent = flotante.decimal;
+  el('s').textContent = flotante.signo;
+  el('e').textContent = flotante.exponente + (flotante.numerador === 0n ? ' · campo reservado para cero en este caso' : ' · exponente real ' + flotante.exponenteReal);
+  el('f').textContent = flotante.fraccion;
+  el('hex').textContent = flotante.hex;
+  el('lectura').hidden = false;
+  el('exactitud').textContent = exacto ? 'Binary64 guarda esta cantidad exactamente.' : 'Binary64 guarda un valor redondeado.';
+}
+el('analisis').addEventListener('submit', evento => { evento.preventDefault(); renderizar(); });
+for (const boton of document.querySelectorAll('[data-ejemplo]')) {
+  boton.addEventListener('click', () => { el('decimal').value = boton.dataset.ejemplo; renderizar(); });
+}
+renderizar();
+</script>
+</body>
+</html>
