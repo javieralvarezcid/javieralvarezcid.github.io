@@ -223,7 +223,7 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <rect x="308" y="49" width="32" height="24" rx="3" fill="#a3492b"/>
 <path d="M324 73v12h-14" fill="none" stroke="#a3492b" stroke-width="2"/>
 <g fill="#18372e" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
-<text x="20" y="35">250 W del enchufe</text><text x="20" y="106">225 W a los componentes</text><text x="320" y="106" text-anchor="end">25 W de pérdidas</text>
+<text x="20" y="35">250 W del enchufe</text><text x="20" y="106">225 W útiles</text><text x="320" y="106" text-anchor="end">25 W de pérdidas</text>
 </g></svg>
 <figcaption>La barra representa la potencia de entrada repartida entre la salida útil y las pérdidas.</figcaption>
 </figure>
@@ -968,7 +968,7 @@ function estimarConsumo(salidaW, eficiencia, horas) {
         throw new RangeError('Indica de 0 a 2000 W, de 1 a 100 % y de 0 a 24 horas en pasos de media hora.');
     }
 
-    // Al enchufe llega la demanda útil más lo que se pierde durante la conversión.
+    // La fuente toma del enchufe la potencia útil más las pérdidas de conversión.
     const entradaW = salidaW / (eficiencia / 100);
     return {entradaW, perdidasW: entradaW - salidaW, energiaKWh: entradaW * horas / 1000};
 }
