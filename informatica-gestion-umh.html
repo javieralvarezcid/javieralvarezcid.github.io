@@ -114,6 +114,28 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <nav aria-label="Fuentes y código de la memoria DDR"><a href="https://www.kingston.com/unitedkingdom/es/blog/pc-performance/mts-vs-mhz">Kingston · Diferencia entre MT/s y MHz</a><a href="https://www.kingston.com/en/blog/pc-performance/ddr5-overview">Kingston · Canales en DDR5</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="memoria-ddr.js">Descargar JavaScript de memoria DDR</button></nav>
 <pre><code>node -e "const {calcularDDR}=require('./memoria-ddr.js'); console.log(calcularDDR(3200,2))"</code></pre>
 </details>
+<details id="ssd-enlace"><summary>Almacenamiento · SSD M.2 SATA y NVMe</summary>
+<p>M.2 identifica el formato físico. Un SSD M.2 puede usar SATA o PCIe con NVMe. Antes de montarlo, compruebo en el manual de la placa qué admite la ranura. Para un SSD NVMe, la generación PCIe y el número de carriles negociados determinan el techo del enlace.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 128" width="360" height="128" role="img" aria-labelledby="ssd-carriles-titulo" xmlns="http://www.w3.org/2000/svg">
+<title id="ssd-carriles-titulo">Un enlace PCIe x2 usa dos carriles y un enlace x4 usa cuatro</title>
+<rect x="1" y="1" width="358" height="126" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+<text x="20" y="44">PCIe ×2</text><text x="20" y="101">PCIe ×4</text>
+</g>
+<path d="M110 33H334 M110 45H334 M110 77H334 M110 89H334 M110 101H334 M110 113H334" stroke="#365d50" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<figcaption>A igual generación, cuatro carriles tienen el doble de capacidad teórica que dos.</figcaption>
+</figure>
+<form id="calcular-ssd">
+<label for="enlace-ssd">Enlace del SSD</label><select id="enlace-ssd"><option value="sata">SATA 6 Gb/s</option><option value="3x2">PCIe 3.0 ×2</option><option value="3x4">PCIe 3.0 ×4</option><option value="4x2">PCIe 4.0 ×2</option><option value="4x4">PCIe 4.0 ×4</option><option value="5x4">PCIe 5.0 ×4</option></select>
+<button>Calcular capacidad del enlace</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> PCIe 3.0 ×4 y PCIe 4.0 ×2 dan aproximadamente 3938 MB/s en un sentido. Una generación más rápida compensa en este caso tener la mitad de carriles. SATA 6 Gb/s queda en 600 MB/s tras descontar la codificación de línea.</p>
+<p><strong>Alcance.</strong> Las cifras son techos teóricos en un sentido tras descontar la codificación de línea. La velocidad al copiar archivos depende también del protocolo, el SSD, la temperatura y el tipo de acceso.</p>
+<nav aria-label="Fuentes y código del enlace SSD"><a href="montaje.html">Práctica de compatibilidad</a><a href="https://www.kingston.com/es/ssd/ssd-faq">Kingston · SATA, NVMe y M.2</a><a href="https://pcisig.com/sites/default/files/files/PCI-SIG%20Cabling%20Webinar_FINAL.pdf">PCI-SIG · Tasas y codificación</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="enlace-ssd.js">Descargar JavaScript del enlace SSD</button></nav>
+<pre><code>node -e "const {calcularEnlaceSSD}=require('./enlace-ssd.js'); console.log(calcularEnlaceSSD('4x2'))"</code></pre>
+</details>
 <details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
@@ -833,6 +855,25 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="enlace-ssd.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function calcularEnlaceSSD(enlace) {
+    // SATA envía 10 bits de línea por cada 8 bits de datos.
+    if (enlace === 'sata') return 6 * (8 / 10) * 1000 / 8;
+
+    const tasas = new Map([['3x2', 8], ['3x4', 8], ['4x2', 16], ['4x4', 16], ['5x4', 32]]);
+    const tasaPorCarril = tasas.get(enlace);
+    if (!tasaPorCarril) throw new RangeError('Selecciona uno de los enlaces del ejemplo.');
+    const carriles = Number(enlace.split('x')[1]);
+
+    // PCIe 3.0 a 5.0 usa bloques de 130 bits con 128 bits de datos.
+    return tasaPorCarril * carriles * (128 / 130) * 1000 / 8;
+}
+
+if (typeof module !== 'undefined') module.exports = {calcularEnlaceSSD};
+</script>
 <script id="memoria-ddr.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -1041,6 +1082,12 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('calcular-ssd', () => {
+    const limite = calcularEnlaceSSD(byId('enlace-ssd').value);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0});
+    return 'Capacidad teórica en un sentido: ' + formato.format(limite) + ' MB/s';
 });
 
 conectar('calcular-ddr', () => {
