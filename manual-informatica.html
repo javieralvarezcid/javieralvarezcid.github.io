@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#monitores">Monitores</a></li><li><a href="#tarjetas-sonido">Tarjetas de sonido</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#monitores">Monitores</a></li><li><a href="#tarjetas-sonido">Tarjetas de sonido</a></li><li><a href="#tarjetas-red">Tarjetas de red</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, <a href="#monitores">monitores</a>, <a href="#tarjetas-sonido">sonido</a>, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, <a href="#monitores">monitores</a>, <a href="#tarjetas-sonido">sonido</a>, <a href="#tarjetas-red">redes</a> y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -318,6 +318,34 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <p>Para sustituir una toma averiada, compara conectores y compatibilidad del adaptador. Para grabar, compara cuántas señales admite simultáneamente, el tipo de entrada y la monitorización. Si dos interfaces cuestan lo mismo pero una admite dos entradas útiles para tu montaje y la otra solo una, fíjate en el coste de cubrir toda la grabación.</p>
 <details><summary>Repaso · ¿Por qué una grabación en estéreo suele ocupar el doble que en mono?</summary><p>Con el mismo tiempo, frecuencia y profundidad de bits, estéreo guarda dos series de muestras. Mono guarda una.</p></details>
 </article>
+<article id="tarjetas-red">
+<header><h2>Tarjetas de red · Del cable al Wi-Fi</h2><p>El adaptador conecta el equipo a una red local. Recibe datos del sistema operativo y los transmite como tramas a través de un cable Ethernet o por radio mediante Wi-Fi. El router puede comunicar esa red local con Internet. Puedes copiar un archivo a otro equipo de casa aunque la conexión a Internet esté caída.</p></header>
+<h3>Cómo evolucionó la conexión</h3>
+<ul>
+<li><strong>Ethernet.</strong> Las primeras instalaciones de 10 Mb/s usaban coaxial. 10BASE-T llevó Ethernet al par trenzado. Después llegaron 100BASE-TX y 1000BASE-T, y en 2016 se añadieron 2.5GBASE-T y 5GBASE-T. <a href="https://ethernetalliance.org/wp-content/uploads/2013/04/Ethernet-Alliance-Technology-Roadmap-FINAL.pdf#page=9">Ethernet Alliance · Evolución de BASE-T</a> · <a href="https://www.ieee802.org/3/minutes/nov17/1117_state_of_std.pdf">IEEE · Estándares 802.3</a></li>
+<li><strong>Wi-Fi.</strong> 802.11b se difundió en 2,4 GHz. Wi-Fi 4 extendió el uso de varios flujos y Wi-Fi 5 usó la banda de 5 GHz. Wi-Fi 6E amplió Wi-Fi 6 a 6 GHz. Wi-Fi 7 puede usar canales de hasta 320 MHz y operar con varios enlaces (MLO), según el equipo, el punto de acceso y la configuración. <a href="https://www.intel.com/content/www/us/en/products/details/wireless/wi-fi-7-series.html">Intel · Wi-Fi 7</a></li>
+<li><strong>Bluetooth.</strong> En una tarjeta combinada, Wi-Fi puede conectar el PC a la red local y Bluetooth puede conectar un teclado o unos auriculares. Son funciones distintas y su conexión interna puede ser diferente.</li>
+</ul>
+<div class="galeria">
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/3Com_3C509BC_Ethernet_NIC.jpg/960px-3Com_3C509BC_Ethernet_NIC.jpg" width="960" height="595" loading="lazy" alt="Tarjeta 3Com 3C509BC de ranura ISA con conectores BNC, AUI y RJ45"><figcaption><strong>3Com 3C509BC.</strong> Una tarjeta Ethernet con conectores de distintas etapas de la tecnología. <a href="https://commons.wikimedia.org/wiki/File:3Com_3C509BC_Ethernet_NIC.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/8/86/AsusPCE-N15.jpg" width="1753" height="2703" loading="lazy" alt="Tarjeta Wi-Fi ASUS PCE-N15 con conector PCIe y dos antenas externas"><figcaption><strong>ASUS PCE-N15.</strong> Un ejemplo de adaptador inalámbrico PCIe con antenas externas. <a href="https://commons.wikimedia.org/wiki/File:AsusPCE-N15.jpg">Markus Säynevirta</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>Cuánto tardaría una copia</h3>
+<p>Divide los Mb/s del enlace entre ocho para convertirlos en MB/s. Un enlace de 1 Gb/s equivale a 125 MB/s brutos. A ese ritmo, un archivo de 1000 MB tardaría 8 segundos. En una copia real hay cabeceras, esperas, posibles retransmisiones y límites de los discos o los propios equipos. El cálculo usa unidades decimales y supone que el enlace trabaja a su tasa nominal durante toda la copia.</p>
+<form id="transferencia-red">
+<label for="enlace-red">Velocidad del enlace (Mb/s)</label><select id="enlace-red"><option value="100">100 Mb/s</option><option value="1000" selected>1 Gb/s</option><option value="2500">2,5 Gb/s</option><option value="5000">5 Gb/s</option><option value="10000">10 Gb/s</option></select>
+<label for="archivo-red">Tamaño del archivo (MB)</label><input id="archivo-red" type="number" min="1" max="1000000" step="1" value="1000" required>
+<button>Estimar tiempo de transferencia</button><output aria-live="polite"></output>
+</form>
+<p>Para medir el rendimiento entre dos equipos propios en la misma red, <a href="https://software.es.net/iperf/">iperf3</a> genera tráfico de prueba sin copiar un archivo del disco. Para ampliar, consulta el libro abierto <a href="https://mds.marshall.edu/oa-textbooks/296/"><cite>Computer Networking: Principles, Protocols and Practice</cite></a> o la <a href="informatica-gestion-umh.html#redes">práctica sobre ARP, IPv4, TCP y UDP</a>.</p>
+<h3>Compatibilidad y diagnóstico</h3>
+<ul>
+<li><strong>Ethernet.</strong> Comprueba ambos puertos y el cableado. Una tarjeta de 2,5 Gb/s conectada a un switch de 1 Gb/s puede negociar 1 Gb/s si ambos admiten esa tasa. Revisa primero la velocidad negociada en el sistema.</li>
+<li><strong>Instalación.</strong> En PCIe, revisa ranura y altura del soporte. En M.2, comprueba el conector y la interfaz eléctrica, especialmente si el módulo requiere CNVio. En USB, revisa la versión del puerto y los controladores. Algunas tarjetas combinadas usan además una conexión USB interna para Bluetooth.</li>
+<li><strong>Wi-Fi.</strong> Revisa la banda, el ancho de canal, la señal y las funciones de ambos extremos. Por ejemplo, la clase AX3000 de la Archer TX55E agrupa máximos anunciados de 2402 Mb/s en 5 GHz y 574 Mb/s en 2,4 GHz. Para interpretar una conexión concreta, mira la banda y el enlace que negoció el equipo. <a href="https://www.tp-link.com/es/home-networking/adapter/archer-tx55e/v2/">Ficha técnica de TP-Link</a></li>
+</ul>
+<details><summary>Repaso · ¿Ayuda pasar a 2,5 Gb/s si el switch sigue a 1 Gb/s?</summary><p>En ese tramo, el puerto del switch limita el enlace. Para comparar costes, cuenta los puertos, cables y adaptadores que haya que cambiar en todo el recorrido entre los dos equipos.</p></details>
+</article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
 <p>Una vez identificadas las piezas, toca comprobar cómo encajan y cómo se refrigeran. Aquí se sitúa el capítulo de cajas y chasis.</p>
@@ -541,6 +569,27 @@ function actualizarPCM() {
 
 formPCM.addEventListener('submit', evento => { evento.preventDefault(); actualizarPCM(); });
 actualizarPCM();
+
+const formRed = document.getElementById('transferencia-red');
+const salidaRed = formRed.querySelector('output');
+
+function transferenciaRed(mbps, archivoMB) {
+    // Dividimos entre ocho porque cada byte contiene ocho bits.
+    const megabytesPorSegundo = mbps / 8;
+    return {megabytesPorSegundo, segundos: archivoMB / megabytesPorSegundo};
+}
+
+function actualizarRed() {
+    const mbps = Number(document.getElementById('enlace-red').value);
+    const archivo = document.getElementById('archivo-red').valueAsNumber;
+    const {megabytesPorSegundo, segundos} = transferenciaRed(mbps, archivo);
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 4});
+    salidaRed.textContent = 'Tasa bruta: ' + formato.format(megabytesPorSegundo) +
+        ' MB/s. Tiempo mínimo teórico: ' + formato.format(segundos) + ' s.';
+}
+
+formRed.addEventListener('submit', evento => { evento.preventDefault(); actualizarRed(); });
+actualizarRed();
 </script>
 </body>
 </html>
