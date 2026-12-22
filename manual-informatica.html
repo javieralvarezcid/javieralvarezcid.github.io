@@ -21,7 +21,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 </style>
 </head>
 <body>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#historia">Historia</a></li><li><a href="#cpu">Procesadores</a></li><li><a href="#memoria-ram">Memoria RAM</a></li><li><a href="#discos-hdd">Discos HDD</a></li><li><a href="#unidades-ssd">Unidades SSD</a></li><li><a href="#medios-extraibles">Medios extraíbles</a></li><li><a href="#tarjetas-graficas">Tarjetas gráficas</a></li><li><a href="#montaje-hardware">Montaje</a></li></ul></nav>
 <main>
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
@@ -29,7 +29,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <ol class="ruta">
 <li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
 <li><strong>Matemáticas, lógica y electrónica.</strong> Comienza por <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con gráficos y monitores, sonido, redes y tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
+<li><strong>Hardware, de la arquitectura al montaje.</strong> Empieza por <a href="#cpu">qué hace la CPU</a>. Continúa con <a href="#memoria-ram">memoria RAM</a> y almacenamiento. Empieza por <a href="#discos-hdd">discos duros HDD</a> y sigue con <a href="#unidades-ssd">unidades SSD</a> y <a href="#medios-extraibles">medios extraíbles</a>. El recorrido sigue con <a href="#tarjetas-graficas">tarjetas gráficas</a>, monitores, sonido, redes y otras tarjetas de expansión. Después vienen <a href="informatica-gestion-umh.html#fuente-eficiencia">alimentación</a>, <a href="informatica-gestion-umh.html#ventilador-pwm">refrigeración</a> y <a href="#montaje-hardware">montaje del PC</a>.</li>
 <li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
 <li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
 <li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
@@ -218,6 +218,40 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <h3>Qué estás pagando</h3>
 <p>La grabadora y los discos tienen costes distintos. En 2007 se publicó un precio europeo aproximado de 480 € para la Pioneer BDR-202. En un ejemplo ficticio, diez DVD de 4,7 GB por 9 € cuestan 0,90 € por disco y suman 47 GB nominales repartidos. El límite de un archivo sin dividir lo fija un único disco. <a href="https://www.elotrolado.net/noticia_pioneer-presenta-en-europa-la-grabadora-bdr-202_13711">Referencia histórica de la Pioneer BDR-202</a></p>
 </article>
+<article id="tarjetas-graficas">
+<header><h2>Tarjetas gráficas · De la escena a la pantalla</h2><p>La CPU prepara el trabajo y la GPU se encarga de muchos cálculos gráficos en paralelo. Una GPU integrada suele usar parte de la RAM del sistema. Una tarjeta dedicada incorpora su propia GPU, memoria de vídeo (VRAM), refrigeración y salidas para conectar el monitor.</p></header>
+<h3>Cómo se dibuja un fotograma</h3>
+<ol>
+<li><strong>Geometría.</strong> En un juego 3D, los objetos suelen representarse con triángulos. La GPU transforma sus vértices para colocarlos según la cámara.</li>
+<li><strong>Rasterización.</strong> La GPU determina qué posiciones de la cuadrícula de la imagen cubren los triángulos.</li>
+<li><strong>Color y salida.</strong> Un sombreador o <em>shader</em> puede calcular el color usando texturas, materiales y luces. Una vez compuesta la imagen, el sistema de vídeo la envía al monitor.</li>
+</ol>
+<p>El trazado de rayos calcula la trayectoria de rayos dentro de una escena para efectos como reflejos y sombras. Un motor puede combinarlo con rasterización. <a href="https://learn.microsoft.com/en-us/windows/desktop/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage">Microsoft · Etapa de rasterización</a> · <a href="https://scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/rasterization-stage.html">Lección abierta de Scratchapixel</a></p>
+<div class="galeria">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/3dfxvoodoo1diamond.jpg" width="1003" height="821" loading="lazy" alt="Tarjeta Diamond Monster 3D junto a su cable de paso de señal de vídeo"><figcaption><strong>Diamond Monster 3D.</strong> La Voodoo aceleraba el 3D y recibía la señal de una tarjeta 2D por un cable externo. <a href="https://commons.wikimedia.org/wiki/File:3dfxvoodoo1diamond.jpg">Bloodshedder</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></figcaption></figure>
+<figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Intel_Arc_Battlemage_B580_Limited_Edition.jpg/960px-Intel_Arc_Battlemage_B580_Limited_Edition.jpg" width="960" height="720" loading="lazy" alt="Tarjeta gráfica Intel Arc B580 Limited Edition con su sistema de refrigeración"><figcaption><strong>Intel Arc B580.</strong> Una tarjeta dedicada con GPU, VRAM y refrigeración en el mismo conjunto. <a href="https://commons.wikimedia.org/wiki/File:Intel_Arc_Battlemage_B580_Limited_Edition.jpg">Jiahwang</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure>
+</div>
+<h3>Del adaptador de vídeo a la GPU programable</h3>
+<ul>
+<li><strong>Años ochenta · MDA, CGA y VGA.</strong> El PC pasó de adaptadores para texto monocromo a gráficos en color. VGA popularizó modos como 320 × 200 con 256 colores.</li>
+<li><strong>Años noventa · Aceleración 3D.</strong> 3dfx Voodoo aceleró el dibujo y la aplicación de texturas en juegos compatibles. En 1999, la GeForce 256 integró transformación e iluminación por hardware. <a href="https://www.nvidia.com/es-es/about-nvidia/corporate-timeline/">Cronología de NVIDIA</a></li>
+<li><strong>De los sombreadores programables a los rayos.</strong> Los programas de la GPU dieron más control sobre la geometría y los materiales. En 2018, la familia RTX con arquitectura Turing incorporó unidades para acelerar parte del trazado de rayos.</li>
+</ul>
+<h3>Cuánto ocupa una imagen</h3>
+<p>Una imagen de 3840 × 2160 tiene 8.294.400 píxeles. Con 8 bits para cada canal rojo, verde, azul y alfa, cada píxel ocupa 4 bytes. Dos búferes de color de ese tamaño ocupan aproximadamente 63,28 MiB. El simulador cuenta solo imágenes de color. En un juego también ocupan memoria las texturas, la geometría, los búferes de profundidad y otros resultados intermedios.</p>
+<form id="memoria-gpu">
+<label for="resolucion-gpu">Resolución de cada imagen</label><select id="resolucion-gpu"><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3840x2160" selected>3840 × 2160</option></select>
+<label for="imagenes-gpu">Número de búferes de color</label><input id="imagenes-gpu" type="number" min="1" max="4" step="1" value="2" required>
+<button>Calcular memoria de color</button><output aria-live="polite"></output>
+</form>
+<h3>Cómo leer las especificaciones</h3>
+<ul>
+<li><strong>Capacidad y ancho de banda.</strong> Los GB indican cuánto cabe en la VRAM. Los GB/s indican cuántos datos pueden moverse por segundo. En la RX 9070 XT, 20 Gb/s por línea de datos × 256 bits de ancho ÷ 8 dan 640 GB/s de ancho de banda teórico. La GPU, las cachés y el programa influyen en el rendimiento.</li>
+<li><strong>Consumo y montaje.</strong> La Arc B580 declara 12 GB de VRAM y 190 W de potencia de tarjeta. La RX 9070 XT declara 16 GB y 304 W. Para montar una versión concreta, comprueba longitud, grosor, conectores, fuente recomendada y salidas de vídeo. <a href="https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html">Ficha Intel</a> · <a href="https://www.amd.com/es/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html">Ficha AMD</a> · <a href="#cajas">Holgura en la caja</a></li>
+<li><strong>Precio y uso.</strong> La RTX 3080 de 10 GB se anunció a 719 € en España en 2020, unos 71,90 €/GB de VRAM. Es una referencia histórica. Para comparar rendimiento, mide la misma tarea, con la misma resolución y los mismos ajustes. <a href="https://www.xataka.com/componentes/nvidia-geforce-rtx-3000-caracteristicas-precio-ficha-tecnica">Publicado en 2020</a></li>
+</ul>
+<details><summary>Repaso · ¿Duplicar la VRAM duplica los fotogramas por segundo?</summary><p>Más VRAM permite mantener más recursos disponibles. Si ya cabían, la tasa de fotogramas puede depender de otros límites como la potencia de cálculo, el ancho de banda o el tiempo que tarda la CPU en preparar la escena.</p></details>
+</article>
 <section id="montaje-hardware">
 <h2>Montaje y mantenimiento del PC</h2>
 <p>Una vez identificadas las piezas, toca comprobar cómo encajan y cómo se refrigeran. Aquí se sitúa el capítulo de cajas y chasis.</p>
@@ -381,6 +415,24 @@ function actualizarOptica() {
 
 formOptica.addEventListener('submit', evento => { evento.preventDefault(); actualizarOptica(); });
 actualizarOptica();
+
+const formGPU = document.getElementById('memoria-gpu');
+const salidaGPU = formGPU.querySelector('output');
+
+function memoriaColor(ancho, alto, imagenes) {
+    // RGBA de 8 bits por canal ocupa cuatro bytes por píxel.
+    return ancho * alto * imagenes * 4 / (1024 ** 2);
+}
+
+function actualizarGPU() {
+    const [ancho, alto] = document.getElementById('resolucion-gpu').value.split('x').map(Number);
+    const imagenes = document.getElementById('imagenes-gpu').valueAsNumber;
+    const formato = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+    salidaGPU.textContent = 'Memoria de color estimada: ' + formato.format(memoriaColor(ancho, alto, imagenes)) + ' MiB.';
+}
+
+formGPU.addEventListener('submit', evento => { evento.preventDefault(); actualizarGPU(); });
+actualizarGPU();
 </script>
 </body>
 </html>
