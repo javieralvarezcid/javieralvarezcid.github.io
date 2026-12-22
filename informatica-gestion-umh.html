@@ -88,7 +88,33 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <div class="tema"><h3>Interacción humano-computadora (UX/UI)</h3><ul class="recursos"><li><a href="contraste-web.html">Accesibilidad web · Contraste de texto</a></li></ul></div>
 </section>
 <section class="area" id="sistemas"><h2>Hardware y sistemas</h2>
-<div class="tema"><h3>Arquitectura de computadores</h3><ul class="recursos"><li><a href="estructura-computadores.html">CPU y sumador</a></li><li><a href="bytes-y-texto.html">Bytes y texto</a></li><li><a href="montaje.html">Compatibilidad de componentes</a></li></ul><details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
+<div class="tema"><h3>Arquitectura de computadores</h3><ul class="recursos"><li><a href="estructura-computadores.html">CPU y sumador</a></li><li><a href="bytes-y-texto.html">Bytes y texto</a></li><li><a href="montaje.html">Compatibilidad de componentes</a></li></ul>
+<details id="ram-ddr"><summary>Memoria RAM · MHz, MT/s y ancho de banda</summary>
+<p>Al leer «DDR4-3200», el 3200 indica millones de transferencias por segundo (MT/s). DDR transfiere datos en los dos flancos del reloj. En este ejemplo, 1600 MHz equivalen a 3200 MT/s.</p>
+<figure class="diagrama-memoria">
+<svg viewBox="0 0 360 112" width="360" height="112" role="img" aria-labelledby="ddr-figura-titulo" xmlns="http://www.w3.org/2000/svg">
+<title id="ddr-figura-titulo">Un ciclo de reloj DDR con una transferencia al subir la señal y otra al bajar</title>
+<rect x="1" y="1" width="358" height="110" rx="12" fill="#faf8ef" stroke="#a9b5a9"/>
+<path d="M24 59H90V25H265V59H336" fill="none" stroke="#365d50" stroke-width="3"/>
+<circle cx="90" cy="42" r="5" fill="#a3492b"/><circle cx="265" cy="42" r="5" fill="#a3492b"/>
+<g fill="#18372e" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+<text x="90" y="81">Flanco de subida</text><text x="265" y="81">Flanco de bajada</text>
+<text x="90" y="100" font-weight="700">1.ª transferencia</text><text x="265" y="100" font-weight="700">2.ª transferencia</text>
+</g>
+</svg>
+<figcaption>Dos transferencias por ciclo. El dibujo representa el reloj, con un punto en cada flanco.</figcaption>
+</figure>
+<form id="calcular-ddr">
+<label for="tasa-ddr">Tasa efectiva (MT/s)</label><input id="tasa-ddr" type="number" value="3200" min="1" max="20000" step="1" required>
+<label for="canales-ddr">Canales activos de 64 bits equivalentes</label><select id="canales-ddr"><option value="1">Uno</option><option value="2">Dos</option></select>
+<button>Calcular ancho de banda</button><output aria-live="polite"></output>
+</form>
+<p><strong>Qué mirar.</strong> 64 bits equivalen a 8 bytes. Para obtener MB/s, multiplica los MT/s por 8 y por el número de canales activos. A 3200 MT/s, el máximo teórico es 25,6 GB/s con un canal y 51,2 GB/s con dos. En un DIMM DDR5 convencional, los dos subcanales de 32 bits suman un ancho de 64 bits para este cálculo.</p>
+<p><strong>Alcance.</strong> La calculadora usa unidades decimales y supone que ambos canales, si se eligen dos, trabajan a la misma tasa. La cifra es un máximo teórico. La latencia y el rendimiento en una aplicación requieren mediciones propias.</p>
+<nav aria-label="Fuentes y código de la memoria DDR"><a href="https://www.kingston.com/unitedkingdom/es/blog/pc-performance/mts-vs-mhz">Kingston · Diferencia entre MT/s y MHz</a><a href="https://www.kingston.com/en/blog/pc-performance/ddr5-overview">Kingston · Canales en DDR5</a><a href="https://nodejs.org/en/download/">Descargar Node.js</a><button type="button" data-source="memoria-ddr.js">Descargar JavaScript de memoria DDR</button></nav>
+<pre><code>node -e "const {calcularDDR}=require('./memoria-ddr.js'); console.log(calcularDDR(3200,2))"</code></pre>
+</details>
+<details id="registro-digital"><summary>Tecnología de computadores · Cómo guarda un dato un registro</summary>
 <p>En esta reconstrucción pruebo un registro de cuatro bits con entrada, señal de carga y reloj. Un registro permite conservar un valor entre dos pasos, por ejemplo el resultado de una operación hasta que otra parte del procesador lo necesite.</p>
 <form id="reloj-registro">
 <label for="entrada-registro">Entrada binaria de cuatro bits</label>
@@ -807,6 +833,22 @@ function ordenarTareas(tareas, dependencias) {
 
 if (typeof module !== 'undefined') module.exports = {ordenarTareas};
 </script>
+<script id="memoria-ddr.js">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+
+function calcularDDR(tasaMTs, canales) {
+    if (!Number.isInteger(tasaMTs) || tasaMTs < 1 || tasaMTs > 20000 ||
+        ![1, 2].includes(canales)) {
+        throw new RangeError('Indica una tasa entera entre 1 y 20.000 MT/s y uno o dos canales.');
+    }
+
+    // DDR realiza dos transferencias por ciclo. Cada canal equivalente mueve 8 bytes.
+    return {relojMHz: tasaMTs / 2, maximoGBs: tasaMTs * 8 * canales / 1000};
+}
+
+if (typeof module !== 'undefined') module.exports = {calcularDDR};
+</script>
 <script id="paginacion.js">
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
@@ -999,6 +1041,14 @@ conectar('consulta-tcp', () => {
         respuesta = materialTcp.has(codigo) ? 'OK ' + materialTcp.get(codigo) : 'NO_ENCONTRADO ' + codigo;
     }
     return 'Cliente → ' + JSON.stringify(entrada) + '\nServidor → ' + respuesta;
+});
+
+conectar('calcular-ddr', () => {
+    const {relojMHz, maximoGBs} = calcularDDR(byId('tasa-ddr').valueAsNumber,
+        Number(byId('canales-ddr').value));
+    const formato = new Intl.NumberFormat('es-ES');
+    return 'Reloj: ' + formato.format(relojMHz) + ' MHz · Máximo teórico: ' +
+        formato.format(maximoGBs) + ' GB/s';
 });
 
 conectar('simular-tlb', () => {
