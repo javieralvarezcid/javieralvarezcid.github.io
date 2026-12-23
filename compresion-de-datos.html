@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compresión con y sin pérdida. Compara patrones de píxeles y mide el tamaño con un ejemplo interactivo de RLE.">
+  <title>Compresión de datos · Manual de informática</title>
+  <link rel="canonical" href="https://javieralvarezcid.github.io/compresion-de-datos.html">
+  <link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+  <style>
+    main { max-width: 56rem; }
+    .rle-panel { padding: clamp(1rem, 3vw, 2rem); border: 1px solid #bbc9c1; border-radius: .75rem; background: #fffdf6; }
+    .rle-panel button, .rle-panel textarea { font: inherit; }
+    .rle-panel button { border: 1px solid #426459; background: #fffdf6; color: #17362d; border-radius: .35rem; padding: .5rem .75rem; min-height: 44px; margin: 0; cursor: pointer; }
+    .rle-panel :focus-visible { outline: 3px solid #2d725f; outline-offset: 3px; }
+    .rle-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .rle-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; max-width: 13rem; }
+    .rle-grid button { aspect-ratio: 1; padding: 0; }
+    .rle-grid button[aria-pressed="true"] { background: #17362d; color: #fff; }
+    .rle-panel label { display: block; font-weight: bold; }
+    .rle-panel textarea { box-sizing: border-box; width: 100%; max-width: 36rem; padding: .6rem; color: #17362d; background: #fff; border: 1px solid #426459; }
+    .rle-panel dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+    .rle-panel dt { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="video-digital.html">Vídeo digital</a></li><li><a href="#simulador">Simulador</a></li></ul></nav>
+  <main id="contenido">
+    <header>
+      <h1>Compresión de datos</h1>
+      <p>Al comprimir un archivo, buscamos representar la información en menos espacio. Vamos a medir el ahorro byte a byte con un dibujo pequeño que puedes cambiar.</p>
+    </header>
+    <section>
+      <h2>Qué recupero al abrir el archivo</h2>
+      <dl>
+        <dt>Compresión sin pérdida</dt><dd>Al descomprimir se recuperan los mismos datos. La necesito cuando quiero conservar exactamente un documento, un programa o los píxeles de una imagen PNG.</dd>
+        <dt>Compresión con pérdida</dt><dd>Al guardar se descarta parte de la información. Por ejemplo, puedo guardar una fotografía en JPEG con calidad reducida si me compensa el ahorro. Si después la guardo como PNG, el detalle descartado sigue perdido.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Contar repeticiones consecutivas</h2>
+      <p>Si leo <code>00 00 00 00 01 01</code>, puedo escribir <code>[04 00] [02 01]</code> y pasar de seis bytes a cuatro. Leo cada par como «cantidad, valor» y reconstruyo cuatro <code>00</code> seguidos de dos <code>01</code>. Este método se llama codificación por rachas, o RLE.</p>
+      <p>Como guardo dos bytes por par, ahorro espacio cuando el doble del número de pares es menor que el número de bytes del original. Una racha de 256 valores iguales necesita dos pares aquí. El contador de un byte admite hasta 255.</p>
+    </section>
+    <section id="simulador">
+      <h2>Compara dos dibujos de 16 píxeles</h2>
+      <p>Las dos muestras tienen ocho píxeles claros y ocho oscuros. El recuento lee cada fila de izquierda a derecha y sigue con la de abajo. Antes de probar los botones, intenta predecir cuál genera menos pares.</p>
+      <div class="rle-panel">
+        <div class="rle-actions"><button type="button" id="franjas">Franjas horizontales</button><button type="button" id="columnas">Columnas alternas</button></div>
+        <div id="dibujo" hidden>
+          <p>Activa un píxel para cambiar su valor. Cero representa claro y uno, oscuro.</p>
+          <div class="rle-grid" id="pixeles" role="group" aria-label="Dibujo de cuatro filas y cuatro columnas"></div>
+        </div>
+        <p id="dibujo-aviso" hidden>El dibujo aparece con 16 bytes de valor 00 o 01.</p>
+        <p><label for="entrada">Bytes en hexadecimal</label><textarea id="entrada" rows="3" spellcheck="false" maxlength="4096" aria-describedby="entrada-ayuda"></textarea><br><span id="entrada-ayuda">Hasta 512 bytes. Escribe dos dígitos por byte. Puedes separar los bytes con espacios.</span></p>
+        <p id="resultado" role="status" aria-atomic="true"></p>
+        <dl id="detalle" hidden><dt>Pares RLE en hexadecimal (cantidad y valor)</dt><dd><code id="pares"></code></dd><dt>Bytes recuperados</dt><dd><code id="recuperados"></code></dd></dl>
+        <noscript><p>El simulador utiliza JavaScript. Puedes seguir el ejemplo manual de seis bytes de arriba.</p></noscript>
+      </div>
+      <p>Este ejemplo usa un byte por píxel y mide solo los datos del ejercicio. Si empaqueto los 16 píxeles usando un bit por píxel, los datos originales ocupan dos bytes. Un formato de archivo real también puede necesitar una cabecera con información como el ancho y el alto. Para comparar, mide el tamaño del archivo completo.</p>
+    </section>
+    <section>
+      <h2>Para ampliar</h2>
+      <ul>
+        <li><a href="https://www.csfieldguide.org.nz/en/chapters/coding-compression/run-length-encoding/">Computer Science Field Guide · Ejemplos de RLE</a></li>
+        <li><a href="https://www.w3.org/TR/png/">W3C · Especificación pública de PNG</a></li>
+        <li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/compresion-de-datos.html">Consultar o descargar el código del simulador en GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+function leerHex(texto) {
+  const limpio = texto.trim();
+  if (!/^(?:[\da-f]{2})+(?:\s+(?:[\da-f]{2})+)*$/i.test(limpio)) {
+    throw new Error('Escribe bytes completos en hexadecimal, como 00 01 FF.');
+  }
+  const octetos = limpio.replace(/\s/g, '').match(/../g);
+  if (octetos.length > 512) throw new Error('El ejemplo admite hasta 512 bytes.');
+  return Uint8Array.from(octetos, octeto => parseInt(octeto, 16));
+}
+
+function comprimir(bytes) {
+  const pares = [];
+  let inicio = 0;
+  while (inicio < bytes.length) {
+    let cantidad = 1;
+    // Solo cuento vecinos iguales. A 255 cierro el par porque el contador ocupa un byte.
+    while (cantidad < 255 && bytes[inicio + cantidad] === bytes[inicio]) cantidad++;
+    pares.push(cantidad, bytes[inicio]);
+    inicio += cantidad;
+  }
+  return Uint8Array.from(pares);
+}
+
+function descomprimir(pares) {
+  const bytes = [];
+  // El primer byte dice cuántas veces hay que copiar el segundo.
+  for (let i = 0; i < pares.length; i += 2) {
+    for (let n = 0; n < pares[i]; n++) bytes.push(pares[i + 1]);
+  }
+  return Uint8Array.from(bytes);
+}
+
+function hex(bytes) {
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+}
+
+const porId = id => document.getElementById(id);
+const entrada = porId('entrada');
+const dibujo = porId('dibujo');
+const aviso = porId('dibujo-aviso');
+const detalle = porId('detalle');
+const resultado = porId('resultado');
+let actuales;
+
+const celdas = Array.from({ length: 16 }, (_, i) => {
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.setAttribute('aria-label', 'Píxel fila ' + (Math.floor(i / 4) + 1) + ', columna ' + (i % 4 + 1));
+  boton.addEventListener('click', () => {
+    actuales[i] = 1 - actuales[i];
+    entrada.value = hex(actuales);
+    actualizar();
+  });
+  porId('pixeles').append(boton);
+  return boton;
+});
+
+function actualizar() {
+  try {
+    actuales = leerHex(entrada.value);
+  } catch (error) {
+    entrada.setAttribute('aria-invalid', 'true');
+    dibujo.hidden = aviso.hidden = detalle.hidden = true;
+    resultado.textContent = error.message;
+    return;
+  }
+  entrada.removeAttribute('aria-invalid');
+  const esDibujo = actuales.length === 16 && actuales.every(byte => byte <= 1);
+  dibujo.hidden = !esDibujo;
+  aviso.hidden = esDibujo;
+  if (esDibujo) celdas.forEach((boton, i) => {
+    boton.textContent = actuales[i];
+    boton.setAttribute('aria-pressed', actuales[i] === 1);
+  });
+  const pares = comprimir(actuales);
+  const recuperados = descomprimir(pares);
+  const coincidencia = hex(recuperados) === hex(actuales);
+  const bloques = [];
+  for (let i = 0; i < pares.length; i += 2) bloques.push('[' + hex(pares.subarray(i, i + 2)) + ']');
+  resultado.textContent = actuales.length + ' B → ' + pares.length + ' B. ' + (coincidencia ? 'Datos recuperados sin cambios.' : 'Error al recuperar los datos.');
+  porId('pares').textContent = bloques.join(' ');
+  porId('recuperados').textContent = hex(recuperados);
+  detalle.hidden = false;
+}
+
+function mostrarPatron(valor) {
+  entrada.value = hex(Uint8Array.from({ length: 16 }, (_, i) => valor(i)));
+  actualizar();
+}
+
+entrada.addEventListener('input', actualizar);
+porId('franjas').addEventListener('click', () => mostrarPatron(i => Number(i >= 8)));
+porId('columnas').addEventListener('click', () => mostrarPatron(i => i % 2));
+mostrarPatron(i => Number(i >= 8));
+  </script>
+</body>
+</html>
