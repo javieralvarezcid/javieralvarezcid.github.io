@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonido digital y audio PCM | Jardín digital</title>
+<meta name="description" content="Aprende a muestrear y cuantizar sonido. Compara tonos, escucha el aliasing, descarga WAV y calcula el tamaño del audio PCM.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/audio-digital.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem .85rem}.controles select,.controles input{width:100%;min-width:0}.audio{display:block;width:min(100%,31rem);margin:.7rem 0}.datos{margin-top:.65rem;background:var(--panel);border-left:4px solid var(--green);padding:.55rem .75rem;max-width:42rem;overflow-wrap:anywhere}.error{color:#8f2f24}.onda{display:block;width:100%;height:auto}.onda text{font:13px system-ui;fill:#19352b}.referencia{stroke:#47675a;fill:none;stroke-width:1.75}.muestras{fill:#934728}.eje{stroke:#a8b7ac;stroke-dasharray:4 4}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="imagenes-digitales.html">Imágenes digitales</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#tamano">Calculadora PCM</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Sonido digital y audio PCM</h1><p>Un micrófono convierte las variaciones de presión del aire en una señal. Para guardarla, el ordenador mide esa señal muchas veces por segundo y representa cada medida con un número. Aquí puedes ver las medidas, escuchar un tono y calcular cuántos bytes ocupan.</p></header>
+<section><h2>Dos decisiones al digitalizar</h2><p><strong>Muestrear</strong> es medir la amplitud en instantes regulares. A 48 kHz se toman 48&nbsp;000 muestras por segundo en cada canal. La frecuencia de la señal indica cuántas veces oscila por segundo. Un tono de 440 Hz oscila 440 veces por segundo, aunque se mida a 48 kHz.</p><p><strong>Cuantizar</strong> es aproximar cada medida al valor que admite el formato. Con 4 bits hay 16 códigos posibles. Con 16 bits hay 65&nbsp;536. Más bits permiten pasos de amplitud más pequeños y reducen el error de cuantización en condiciones comparables. El canal indica cuántas señales se guardan por separado. En estéreo hay una muestra para izquierda y otra para derecha en cada instante.</p><p>PCM organiza esas muestras en orden temporal. Si juntas una muestra de cada canal para el mismo instante, obtienes una <strong>trama</strong>. Por eso en estéreo a 48 kHz hay 48&nbsp;000 tramas por segundo y 96&nbsp;000 muestras individuales.</p></section>
+<section id="laboratorio"><h2>Ver y escuchar el muestreo</h2><p>Selecciona un tono y cambia la tasa o la profundidad. La línea representa la señal matemática y los puntos son las medidas después de cuantizar. Pulsa reproducir para escuchar el resultado. El tono se genera en tu navegador y dura 0,75 s.</p>
+<div class="controles"><div><label for="tono">Frecuencia del tono</label><select id="tono"><option value="440">440 Hz</option><option value="1000">1 kHz</option><option value="6000">6 kHz</option></select></div><div><label for="tasa-demo">Tasa del laboratorio</label><select id="tasa-demo"><option value="8000">8 kHz</option><option value="16000">16 kHz</option><option value="48000" selected>48 kHz</option></select></div><div><label for="bits-demo">Profundidad simulada</label><select id="bits-demo"><option value="4">4 bits</option><option value="8">8 bits</option><option value="16" selected>16 bits</option></select></div></div>
+<figure class="esquema"><svg class="onda" viewBox="0 0 640 164" role="img" aria-labelledby="onda-titulo onda-desc"><title id="onda-titulo">Onda y muestras cuantizadas</title><desc id="onda-desc">La línea es la señal de referencia. Los puntos representan muestras cuantizadas a lo largo de cuatro milisegundos.</desc><line class="eje" x1="20" x2="620" y1="70" y2="70"/><polyline id="referencia" class="referencia"/><g id="muestras" class="muestras"></g><text x="20" y="151">0 ms</text><text x="620" y="151" text-anchor="end">4 ms</text></svg><figcaption>Línea verde, señal de referencia. Puntos marrones, muestras después de cuantizar.</figcaption></figure>
+<output id="estado-tono" class="datos" aria-live="polite"></output><audio id="audio" class="audio" controls preload="metadata" aria-label="Reproducir el tono generado"></audio><p><a id="wav" download="tono-pcm.wav" hidden>Descargar el tono WAV</a></p><p>El WAV del laboratorio usa PCM mono de 16 bits. Las opciones de 4 y 8 bits simulan una cuantización más gruesa antes de guardar el resultado en ese contenedor. Se aplica una atenuación y una rampa breve al principio y al final para suavizar la reproducción.</p>
+<h3>Por qué 6 kHz pueden sonar a 2 kHz</h3><p>Prueba el tono de 6 kHz a 8 kHz de muestreo. 6 kHz superan la mitad de 8 kHz. En este experimento sin filtro, las muestras corresponden también a un tono de 2 kHz con fase invertida. Ese efecto se llama <strong>aliasing</strong>. Sube a 16 kHz y el tono de 6 kHz queda por debajo de la mitad de la tasa. En una captura real se limita el contenido de alta frecuencia antes de muestrear.</p></section>
+<section id="tamano"><h2>Cuánto ocupa audio PCM</h2><p>Multiplica duración × muestras por segundo × bits por muestra × canales y divide entre ocho. La calculadora ajusta la duración a la trama más cercana. El resultado representa la carga útil de audio. Un WAV puede añadir cabecera y otros bloques, y los formatos comprimidos emplean otro cálculo.</p>
+<form id="calculadora" novalidate><div class="controles"><div><label for="segundos">Duración en segundos</label><input id="segundos" type="number" min="0" max="86400" step="any" value="60" aria-describedby="aviso"></div><div><label for="tasa">Frecuencia de muestreo</label><select id="tasa"><option value="8000">8 kHz</option><option value="44100">44,1 kHz</option><option value="48000" selected>48 kHz</option><option value="96000">96 kHz</option><option value="192000">192 kHz</option></select></div><div><label for="bits">Bits por muestra</label><select id="bits"><option value="8">8 bits</option><option value="16" selected>16 bits</option><option value="24">24 bits</option><option value="32">32 bits</option></select></div><div><label for="canales">Canales</label><select id="canales"><option value="1">Mono</option><option value="2" selected>Estéreo</option></select></div></div><button>Calcular tamaño PCM</button><p id="aviso" class="error" role="alert" hidden></p></form><output class="datos" id="tamano-pcm" aria-live="polite"></output>
+<details><summary>Repaso · ¿Qué cambia al pasar de mono a estéreo?</summary><p>Si mantienes duración, tasa y profundidad, duplicas los bytes de audio. Se guardan dos muestras por trama.</p></details><noscript><p>Activa JavaScript para dibujar, escuchar y calcular. Puedes leer el resto del capítulo sin JavaScript.</p></noscript></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://manual.audacityteam.org/man/sample_rates.html">Audacity · tasas de muestreo</a>.</li><li><a href="https://manual.audacityteam.org/man/sample_format_bit_depth.html">Audacity · profundidad de bits</a>.</li><li><a href="hardware-tarjetas-sonido.html">Tarjetas de sonido, entradas y grabación</a>.</li><li><a href="unidades-de-informacion.html">Unidades de información</a>.</li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/audio-digital.html">Código de la práctica en GitHub</a>.</li></ul></section>
+</main>
+<script>
+function cuantizar(amplitud, profundidad) {
+  const escala = 2 ** (profundidad - 1);
+  return Math.max(-escala, Math.min(escala - 1, Math.round(amplitud * escala))) / escala;
+}
+function amplitud(frecuencia, tiempo) {
+  return 0.75 * Math.sin(2 * Math.PI * frecuencia * tiempo);
+}
+function alias(frecuencia, tasa) {
+  const resto = frecuencia % tasa;
+  return Math.min(resto, tasa - resto);
+}
+function tamanoPcm(segundos, tasa, profundidad, canales) {
+  // Todos los canales se muestrean en cada instante. Cada instante cuenta una trama.
+  const tramas = Math.round(segundos * tasa);
+  const bitsPorSegundo = tasa * profundidad * canales;
+  return { tramas, bytes: tramas * profundidad * canales / 8, bitsPorSegundo };
+}
+function wavMono(frecuencia, tasa, profundidad) {
+  const tramas = Math.round(tasa * 0.75);
+  const datos = new Uint8Array(44 + tramas * 2);
+  const vista = new DataView(datos.buffer);
+  const texto = (offset, etiqueta) => {
+    for (let i = 0; i < etiqueta.length; i++) datos[offset + i] = etiqueta.charCodeAt(i);
+  };
+  // Cabecera RIFF/WAVE PCM de un canal. El contenedor guarda 16 bits por muestra.
+  texto(0, 'RIFF'); vista.setUint32(4, datos.length - 8, true);
+  texto(8, 'WAVE'); texto(12, 'fmt '); vista.setUint32(16, 16, true);
+  vista.setUint16(20, 1, true); vista.setUint16(22, 1, true);
+  vista.setUint32(24, tasa, true); vista.setUint32(28, tasa * 2, true);
+  vista.setUint16(32, 2, true); vista.setUint16(34, 16, true);
+  texto(36, 'data'); vista.setUint32(40, tramas * 2, true);
+  for (let i = 0; i < tramas; i++) {
+    // Reducimos el volumen y suavizamos los extremos después de cuantizar el tono.
+    const rampa = Math.min(1, i / (tasa * 0.015), (tramas - 1 - i) / (tasa * 0.015));
+    const muestra = cuantizar(amplitud(frecuencia, i / tasa), profundidad);
+    vista.setInt16(44 + i * 2, Math.round(muestra * rampa * 0.18 * 32767), true);
+  }
+  return datos;
+}
+const el = id => document.getElementById(id);
+const valor = id => Number(el(id).value);
+const numero = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+let urlAudio;
+function graficar(frecuencia, tasa, profundidad) {
+  const ventana = 0.004;
+  const pares = Array.from({length: 401}, (_, i) => {
+    const proporcion = i / 400;
+    return (20 + 600 * proporcion) + ',' + (70 - 64 * amplitud(frecuencia, proporcion * ventana));
+  });
+  el('referencia').setAttribute('points', pares.join(' '));
+  const puntos = Array.from({length: Math.floor(tasa * ventana) + 1}, (_, i) => {
+    const instante = i / tasa;
+    const punto = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    punto.setAttribute('cx', 20 + 600 * instante / ventana);
+    punto.setAttribute('cy', 70 - 64 * cuantizar(amplitud(frecuencia, instante), profundidad));
+    punto.setAttribute('r', tasa > 16000 ? 1.5 : 2.4);
+    return punto;
+  });
+  el('muestras').replaceChildren(...puntos);
+}
+function actualizarTono() {
+  const f = valor('tono');
+  const tasa = valor('tasa-demo');
+  const bits = valor('bits-demo');
+  graficar(f, tasa, bits);
+  const datos = wavMono(f, tasa, bits);
+  const anterior = urlAudio;
+  urlAudio = URL.createObjectURL(new Blob([datos], {type:'audio/wav'}));
+  el('audio').pause();
+  el('audio').src = urlAudio;
+  el('wav').href = urlAudio;
+  el('wav').hidden = false;
+  if (anterior) URL.revokeObjectURL(anterior);
+  const aparente = alias(f, tasa);
+  el('estado-tono').textContent = 'Tono de entrada: ' + numero.format(f) + ' Hz · Tono aparente: ' + numero.format(aparente) + ' Hz · ' + numero.format(2 ** bits) + ' niveles posibles · WAV: ' + numero.format(datos.length) + ' B.';
+}
+for (const campo of ['tono','tasa-demo','bits-demo']) el(campo).addEventListener('change', actualizarTono);
+function calcular() {
+  const segundos = el('segundos').valueAsNumber;
+  const valido = Number.isFinite(segundos) && segundos >= 0 && segundos <= 86400;
+  el('aviso').hidden = valido;
+  if (!valido) {
+    el('segundos').setAttribute('aria-invalid', 'true');
+    el('aviso').textContent = 'Introduce una duración entre 0 y 86400 segundos.';
+    el('tamano-pcm').textContent = '';
+    return;
+  }
+  el('segundos').removeAttribute('aria-invalid');
+  el('aviso').textContent = '';
+  const r = tamanoPcm(segundos, valor('tasa'), valor('bits'), valor('canales'));
+  el('tamano-pcm').textContent = numero.format(r.tramas) + ' tramas · ' + numero.format(r.bitsPorSegundo / 1000) + ' kbit/s · ' + numero.format(r.bytes) + ' B (' + numero.format(r.bytes / 1000000) + ' MB · ' + numero.format(r.bytes / 1024 ** 2) + ' MiB aprox.).';
+}
+el('calculadora').addEventListener('submit', evento => { evento.preventDefault(); calcular(); });
+actualizarTono();
+calcular();
+</script>
+</body>
+</html>
