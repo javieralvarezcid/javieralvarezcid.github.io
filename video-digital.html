@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo digital desde cero | Jardín digital</title>
+<meta name="description" content="Avanza fotograma a fotograma, compara frecuencias y calcula el tamaño del vídeo sin comprimir y codificado.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/video-digital.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.controles{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.controles button{margin:0;min-height:44px}.pista{display:block;width:100%;height:auto}.tiempo{width:min(100%,36rem);padding:0}.tiempo-controls{max-width:43rem}.datos{margin-top:.65rem;background:var(--panel);border-left:4px solid var(--green);padding:.55rem .75rem;max-width:44rem;overflow-wrap:anywhere}.datos span{display:block}.cuentas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem .85rem}.cuentas select,.cuentas input{width:100%;min-width:0}.error{color:#8f2f24}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="audio-digital.html">Sonido digital</a></li><li><a href="#fotogramas">Fotogramas</a></li><li><a href="#calculo">Calculadora</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Vídeo digital</h1><p>Un vídeo organiza imágenes y sonido en el tiempo. En este capítulo puedes detener una animación en un fotograma, comparar cómo cambia el movimiento con la frecuencia y calcular cuánto ocupan las imágenes antes y después de codificarlas.</p></header>
+<section><h2>Qué mide cada cifra</h2><p>La <strong>resolución</strong> indica cuántos píxeles tiene cada imagen. La <strong>frecuencia de fotogramas</strong> indica cuántas imágenes se presentan por segundo. A 24 fps, cada fotograma dura aproximadamente 41,67 ms si el ritmo es constante. A 60 fps, el intervalo baja a 16,67 ms.</p><p>Los hercios de un monitor indican su tasa de refresco. Un monitor de 60 Hz puede mostrar varias veces el mismo fotograma si recibe un vídeo con menos de 60 imágenes distintas por segundo. En una grabación también importa el tiempo de exposición: dos vídeos con los mismos fps pueden mostrar un desenfoque de movimiento diferente.</p></section>
+<section id="fotogramas"><h2>La misma escena a 6, 12 y 24 fps</h2><p>La figura recorre la pista en dos segundos. Cambia la frecuencia para ver cuántas posiciones intermedias se muestran. Pulsa «Siguiente» para avanzar una imagen o arrastra el control de posición. Las marcas están fijas y sirven de referencia.</p>
+<figure class="esquema"><svg class="pista" viewBox="0 0 640 174" role="img" aria-labelledby="pista-titulo pista-desc"><title id="pista-titulo">Pista del laboratorio de vídeo</title><desc id="pista-desc">Sobre una pista verde, una figura circular naranja se mueve desde la izquierda hacia la derecha.</desc><rect x="20" y="34" width="600" height="99" rx="8" fill="#d6e8dd"/><line x1="42" x2="598" y1="84" y2="84" stroke="#5d7768" stroke-width="2" stroke-dasharray="6 6"/><line x1="40" x2="40" y1="124" y2="139" stroke="#47675a"/><line x1="110" x2="110" y1="124" y2="139" stroke="#47675a"/><line x1="180" x2="180" y1="124" y2="139" stroke="#47675a"/><line x1="250" x2="250" y1="124" y2="139" stroke="#47675a"/><line x1="320" x2="320" y1="124" y2="139" stroke="#47675a"/><line x1="390" x2="390" y1="124" y2="139" stroke="#47675a"/><line x1="460" x2="460" y1="124" y2="139" stroke="#47675a"/><line x1="530" x2="530" y1="124" y2="139" stroke="#47675a"/><line x1="600" x2="600" y1="124" y2="139" stroke="#47675a"/><g id="figura" transform="translate(40 84)"><circle r="20" fill="#a8472e" /><circle cx="7" cy="-7" r="4" fill="#fffdf6"/></g></svg><figcaption>La escena y su duración se conservan. A 6 fps hay 12 fotogramas en dos segundos y a 24 fps hay 48.</figcaption></figure>
+<div class="tiempo-controls"><label for="ritmo">Fotogramas por segundo de la escena</label><select id="ritmo"><option value="6">6 fps</option><option value="12" selected>12 fps</option><option value="24">24 fps</option></select><label for="posicion">Posición en la secuencia</label><input id="posicion" class="tiempo" type="range" min="0" max="23" step="1" value="0"><div class="controles"><button id="anterior" type="button">Anterior</button><button id="reproducir" type="button">Reproducir</button><button id="siguiente" type="button">Siguiente</button></div><p id="fotograma" class="datos">Fotograma 1 de 24 · 0 s.</p><p id="estado" aria-live="polite"></p></div><noscript><p>Activa JavaScript para mover la figura y usar la calculadora. Los ejemplos resueltos se pueden leer sin conexión.</p></noscript></section>
+<section><h2>Códec, contenedor y tasa de bits</h2><p>Un <strong>códec</strong> como H.264 o AV1 define cómo codificar y descodificar la imagen. Un <strong>contenedor</strong> como MP4 o WebM organiza las pistas de vídeo, audio y otros datos. La extensión del archivo indica el contenedor. Para conocer el códec concreto hay que leer los datos de las pistas.</p><p>Muchos códecs aprovechan que los fotogramas vecinos se parecen. Un fondo inmóvil puede describirse con menos información que un cambio de escena. Hay fotogramas que pueden descodificarse sin depender de otros y otros que usan referencias de la secuencia. Por eso avanzar hasta un punto de un archivo comprimido puede requerir reconstruir varios fotogramas.</p><p>La <strong>tasa de bits</strong> mide cuántos bits se usan por segundo. Si conoces la tasa media, puedes estimar el tamaño del archivo. Dos vídeos con la misma resolución y duración pueden ocupar cantidades distintas según la escena, el códec y el ajuste de calidad. La calculadora suma las tasas medias de vídeo y audio.</p></section>
+<section id="calculo"><h2>Estimar el tamaño del vídeo</h2><p>Para el vídeo crudo, se cuentan los bytes de una imagen RGB o RGBA y se multiplican por el número de fotogramas. Para el codificado, se multiplica la tasa media total por la duración y se divide entre ocho. La estimación codificada deja fuera la sobrecarga del contenedor. El cálculo crudo incluye solo la imagen y redondea el número de fotogramas al entero más cercano.</p>
+<form id="calculadora" novalidate><div class="cuentas"><div><label for="resolucion">Resolución</label><select id="resolucion"><option value="1280x720">1280 × 720</option><option value="1920x1080" selected>1920 × 1080</option><option value="3840x2160">3840 × 2160</option></select></div><div><label for="fps">Frecuencia para el cálculo</label><select id="fps"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></div><div><label for="profundidad">Bits por píxel</label><select id="profundidad"><option value="24">24 · RGB</option><option value="32">32 · RGBA</option></select></div><div><label for="duracion">Duración en segundos</label><input id="duracion" type="number" min="0" max="86400" step="any" value="60" aria-describedby="aviso"></div><div><label for="video">Tasa media de vídeo en Mbit/s</label><input id="video" type="number" min="0.001" max="10000" step="any" value="5" aria-describedby="aviso"></div><div><label for="audio">Tasa media de audio en kbit/s</label><input id="audio" type="number" min="0" max="10000" step="any" value="192" aria-describedby="aviso"></div></div><button>Calcular tamaños</button><p class="error" id="aviso" role="alert" hidden></p></form><output class="datos" id="tamanos" aria-live="polite"></output><details><summary>Repaso · ¿Cuánto ocupa un minuto con 5 Mbit/s de vídeo y sin audio?</summary><p>5 × 60 ÷ 8 = 37,5 MB decimales, antes de contar la estructura del contenedor. Si añades audio a 192 kbit/s, el total estimado sube a 38,94 MB.</p></details></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs">MDN · guía de códecs de vídeo</a>.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API/Video_processing_concepts">MDN · fotogramas, compresión y contenedores</a>.</li><li><a href="imagenes-digitales.html">Imágenes digitales</a> para repasar el cálculo de bytes por píxel.</li><li><a href="hardware-monitores.html">Monitores y frecuencia de refresco</a>.</li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/video-digital.html">Código de la práctica en GitHub</a>.</li></ul></section>
+</main>
+<script>
+function indiceFotograma(segundos, fps) {
+  // El clip dura dos segundos y sus fotogramas se numeran desde cero.
+  return Math.max(0, Math.min(2 * fps - 1, Math.floor(segundos * fps)));
+}
+function tamanosVideo(ancho, alto, bits, fps, segundos, tasaVideo, tasaAudio) {
+  const fotogramas = Math.round(fps * segundos);
+  const bytesPorFotograma = ancho * alto * bits / 8;
+  return { fotogramas, bytesPorFotograma, crudo: bytesPorFotograma * fotogramas,
+    codificado: (tasaVideo * 1000000 + tasaAudio * 1000) * segundos / 8 };
+}
+const el = id => document.getElementById(id);
+const valor = id => Number(el(id).value);
+const numero = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+let indice = 0;
+let animacion = 0;
+let inicio = 0;
+function dibujar(nuevo, anunciar = false) {
+  const fps = valor('ritmo');
+  indice = nuevo;
+  const segundos = indice / fps;
+  const texto = 'Fotograma ' + (indice + 1) + ' de ' + (fps * 2) + ' · ' + numero.format(segundos) + ' s.';
+  el('figura').setAttribute('transform', 'translate(' + (40 + 280 * segundos) + ' 84)');
+  el('posicion').value = indice;
+  el('posicion').setAttribute('aria-valuetext', texto);
+  el('fotograma').textContent = texto;
+  if (anunciar) el('estado').textContent = texto;
+}
+function pausar() {
+  if (animacion) cancelAnimationFrame(animacion);
+  animacion = 0;
+  el('reproducir').textContent = 'Reproducir';
+}
+function paso(tiempo) {
+  const segundos = (tiempo - inicio) / 1000;
+  const nuevo = indiceFotograma(segundos, valor('ritmo'));
+  if (indice !== nuevo) dibujar(nuevo);
+  if (segundos >= 2) { pausar(); return; }
+  animacion = requestAnimationFrame(paso);
+}
+el('reproducir').addEventListener('click', () => {
+  if (animacion) { pausar(); return; }
+  const fps = valor('ritmo');
+  if (indice === 2 * fps - 1) dibujar(0);
+  inicio = performance.now() - indice / fps * 1000;
+  el('reproducir').textContent = 'Pausar';
+  animacion = requestAnimationFrame(paso);
+});
+el('posicion').addEventListener('input', () => { pausar(); dibujar(valor('posicion'), true); });
+for (const [id, delta] of [['anterior',-1],['siguiente',1]]) {
+  el(id).addEventListener('click', () => {
+    pausar();
+    const fps = valor('ritmo');
+    dibujar(Math.max(0, Math.min(2 * fps - 1, indice + delta)), true);
+  });
+}
+el('ritmo').addEventListener('change', () => {
+  pausar();
+  el('posicion').max = 2 * valor('ritmo') - 1;
+  dibujar(0, true);
+});
+function calcular() {
+  const limites = [['duracion',0,86400],['video',0.001,10000],['audio',0,10000]];
+  let hayError = false;
+  for (const [id,min,max] of limites) {
+    const campo = el(id);
+    const n = campo.valueAsNumber;
+    if (!Number.isFinite(n) || n < min || n > max) {
+      campo.setAttribute('aria-invalid', 'true');
+      hayError = true;
+    } else campo.removeAttribute('aria-invalid');
+  }
+  el('aviso').hidden = !hayError;
+  if (hayError) {
+    el('aviso').textContent = 'Introduce una duración de 0 a 86400 s, una tasa de vídeo de 0,001 a 10000 Mbit/s y una tasa de audio de 0 a 10000 kbit/s.';
+    el('tamanos').replaceChildren();
+    return;
+  }
+  el('aviso').textContent = '';
+  const [ancho,alto] = el('resolucion').value.split('x').map(Number);
+  const r = tamanosVideo(ancho,alto,valor('profundidad'),valor('fps'),valor('duracion'),valor('video'),valor('audio'));
+  const datos = [numero.format(r.fotogramas) + ' fotogramas · ' + numero.format(r.bytesPorFotograma) + ' B por fotograma sin comprimir.', 'Imagen sin comprimir: ' + numero.format(r.crudo) + ' B.', 'Vídeo y audio codificados: ' + numero.format(r.codificado / 1000000) + ' MB estimados.'];
+  el('tamanos').replaceChildren(...datos.map(texto => {
+    const linea = document.createElement('span');
+    linea.textContent = texto;
+    return linea;
+  }));
+}
+el('calculadora').addEventListener('submit', evento => { evento.preventDefault(); calcular(); });
+dibujar(0);
+calcular();
+</script>
+</body>
+</html>
