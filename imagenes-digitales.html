@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imágenes digitales desde cero | Jardín digital</title>
+<meta name="description" content="Aprende a leer píxeles y colores RGB, calcular el tamaño sin comprimir y exportar un dibujo a PNG.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/imagenes-digitales.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.taller{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;align-items:start;max-width:40rem}.pixeles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;max-width:18rem}.pixeles button{margin:0;aspect-ratio:1;min-height:44px;padding:0;border:1px solid #536a60}.muestra{display:block;width:9rem;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid #607c71;border-radius:.25rem}.datos{margin-top:.65rem;background:var(--panel);border-left:4px solid var(--green);padding:.55rem .75rem;max-width:42rem;overflow-wrap:anywhere}.datos span{display:block}.cajas-color{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;max-width:31rem}.cajas-color div{padding:.35rem .5rem;background:var(--panel);border:1px solid var(--line);border-radius:.3rem}.cajas-color dd{margin:0}.error{color:#8f2f24}input[type=color]{height:44px;padding:.2rem;width:5rem}.offline{font-size:.92rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="bytes-y-texto.html">Del texto a los bytes</a></li><li><a href="#editor">Editor de píxeles</a></li><li><a href="#calculo">Calculadora</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Imágenes digitales</h1><p>Una imagen de mapa de bits es una cuadrícula de muestras de color. En este capítulo puedes pintar una cuadrícula de 4 × 4, exportarla como PNG y comparar los bytes de ese archivo con los que ocuparían sus colores sin comprimir.</p></header>
+<section><h2>Qué hay dentro de un píxel</h2><p>La resolución cuenta cuántas muestras hay a lo ancho y a lo alto. Una imagen de 1920 × 1080 contiene 2&nbsp;073&nbsp;600 píxeles. En el modelo RGB, cada píxel tiene componentes roja, verde y azul. Con ocho bits por componente, cada valor va de 0 a 255 y entre las tres componentes se usan 24 bits por píxel.</p><figure class="esquema"><dl class="cajas-color"><div><dt>Rojo</dt><dd>255 · FF</dd></div><div><dt>Verde</dt><dd>128 · 80</dd></div><div><dt>Azul</dt><dd>0 · 00</dd></div></dl><figcaption><strong>Un píxel naranja, <code>#FF8000</code>.</strong> Cada par hexadecimal representa un byte. Rojo, verde y azul pueden combinarse de 256 × 256 × 256 maneras.</figcaption></figure><p>RGBA añade una cuarta componente, alfa. Con ocho bits para ella, 0 significa transparente y 255 opaco. Un valor intermedio deja ver parte del fondo. La cuadrícula del ejercicio pinta colores RGB opacos. El cálculo de más abajo también permite estimar una imagen con alfa.</p></section>
+<section id="editor"><h2>Pinta y guarda una imagen de 4 × 4</h2><p>Elige un color y pulsa una casilla. Su posición y sus tres valores RGB aparecen debajo. Puedes usar el teclado para recorrer las casillas y la barra espaciadora para pintar. La vista de la derecha amplía el resultado. El PNG guarda 4 × 4 píxeles.</p><div class="taller"><div><label for="color">Color para pintar</label><input id="color" type="color" value="#ff8000"><div class="pixeles" role="group" aria-label="Cuadrícula de 4 por 4"><button type="button" data-pixel="0" style="background:#264936" aria-label="Fila 1, columna 1, color #264936"></button><button type="button" data-pixel="1" style="background:#79bfa2" aria-label="Fila 1, columna 2, color #79BFA2"></button><button type="button" data-pixel="2" style="background:#79bfa2" aria-label="Fila 1, columna 3, color #79BFA2"></button><button type="button" data-pixel="3" style="background:#264936" aria-label="Fila 1, columna 4, color #264936"></button><button type="button" data-pixel="4" style="background:#79bfa2" aria-label="Fila 2, columna 1, color #79BFA2"></button><button type="button" data-pixel="5" style="background:#f6c463" aria-label="Fila 2, columna 2, color #F6C463"></button><button type="button" data-pixel="6" style="background:#f6c463" aria-label="Fila 2, columna 3, color #F6C463"></button><button type="button" data-pixel="7" style="background:#79bfa2" aria-label="Fila 2, columna 4, color #79BFA2"></button><button type="button" data-pixel="8" style="background:#79bfa2" aria-label="Fila 3, columna 1, color #79BFA2"></button><button type="button" data-pixel="9" style="background:#f6c463" aria-label="Fila 3, columna 2, color #F6C463"></button><button type="button" data-pixel="10" style="background:#f6c463" aria-label="Fila 3, columna 3, color #F6C463"></button><button type="button" data-pixel="11" style="background:#79bfa2" aria-label="Fila 3, columna 4, color #79BFA2"></button><button type="button" data-pixel="12" style="background:#264936" aria-label="Fila 4, columna 1, color #264936"></button><button type="button" data-pixel="13" style="background:#79bfa2" aria-label="Fila 4, columna 2, color #79BFA2"></button><button type="button" data-pixel="14" style="background:#79bfa2" aria-label="Fila 4, columna 3, color #79BFA2"></button><button type="button" data-pixel="15" style="background:#264936" aria-label="Fila 4, columna 4, color #264936"></button></div><output id="pixel-datos" aria-live="polite" class="datos">Selecciona una casilla.</output><button type="button" id="reiniciar">Restaurar el dibujo inicial</button></div><div><h3>Vista ampliada</h3><canvas id="muestra" width="4" height="4" class="muestra" role="img" aria-label="Vista ampliada del dibujo de 4 por 4 píxeles">Vista del dibujo.</canvas><p class="offline">Los colores se guardan en la resolución original.</p><p><a id="png" download="dibujo-4x4.png" hidden>Descargar PNG de 4 × 4</a></p><p id="peso-png"></p></div></div><noscript><p>Activa JavaScript para pintar y exportar el dibujo. Las explicaciones se pueden leer sin conexión.</p></noscript></section>
+<section id="calculo"><h2>Cuánto ocupa una imagen sin comprimir</h2><p>Multiplica ancho × alto × bits por píxel. Divide entre ocho para pasarlo a bytes. El cálculo supone píxeles empaquetados en un flujo continuo. Si la imagen tiene paleta, cabecera o relleno por fila, esos datos se cuentan aparte.</p><form id="tamano" novalidate><label for="ancho">Ancho en píxeles</label><input id="ancho" type="number" min="1" max="32768" step="1" value="1920"><label for="alto">Alto en píxeles</label><input id="alto" type="number" min="1" max="32768" step="1" value="1080"><label for="profundidad">Bits por píxel</label><select id="profundidad"><option value="1">1 · dos niveles</option><option value="8">8 · 256 niveles o índices</option><option value="24" selected>24 · RGB</option><option value="32">32 · RGBA</option></select><button>Calcular tamaño sin comprimir</button><p id="aviso" class="error" role="alert" hidden></p></form><output class="datos" id="peso" aria-live="polite"></output><details><summary>Repaso · ¿Qué pasa con el tamaño si duplicas ancho y alto?</summary><p>Con la misma profundidad, ocupas cuatro veces más. Si duplicas el ancho y conservas el alto, ocupas el doble.</p></details></section>
+<section><h2>Una imagen en memoria y su archivo</h2><p>Una imagen Full HD en RGB con ocho bits por componente necesita 6&nbsp;220&nbsp;800 bytes de color crudo. Un archivo PNG con esa resolución puede ocupar otra cantidad. PNG comprime sin perder información de la imagen codificada y añade su propia estructura. En un dibujo diminuto, como el de arriba, esa estructura puede hacer que el archivo supere los 48 bytes del RGB crudo.</p><p>JPEG suele reducir más el tamaño de las fotografías a cambio de información de la imagen. Si bajas mucho la calidad, pueden aparecer bloques o perderse detalles. PNG suele encajar bien con capturas, iconos y texto dibujado. Un SVG describe formas y trazos, y el navegador los rasteriza al mostrarlos. Por ello, su tamaño en disco no se calcula multiplicando píxeles.</p><p>Para comparar formatos, exporta la misma escena con dimensiones iguales. Mira el tamaño y amplía una zona con bordes o detalles finos. Pregúntate si tu prioridad es conservar esos bordes, representar transparencia o reducir el archivo.</p></section>
+<section><h2>Para ampliar</h2><ul><li><a href="unidades-de-informacion.html">Unidades de información</a> para pasar de bytes a MB y MiB.</li><li><a href="hardware-tarjetas-graficas.html">Tarjetas gráficas</a> para ver cómo se prepara un fotograma.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN · formatos de imagen</a>.</li><li><a href="https://www.w3.org/TR/png/">W3C · especificación de PNG</a>.</li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/imagenes-digitales.html">Código de la práctica en GitHub</a>.</li></ul></section>
+</main>
+<script>
+function tamanoCrudo(ancho, alto, bitsPorPixel) {
+  const pixeles = ancho * alto;
+  const bits = pixeles * bitsPorPixel;
+  // Redondeamos solo al guardar el flujo continuo en bytes completos.
+  return {pixeles, bits, bytes: Math.ceil(bits / 8)};
+}
+function canalesRGB(color) {
+  return [1,3,5].map(pos => Number.parseInt(color.slice(pos, pos+2),16));
+}
+const el = id => document.getElementById(id);
+const numero = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+const inicial = ["#264936","#79bfa2","#79bfa2","#264936","#79bfa2","#f6c463","#f6c463","#79bfa2","#79bfa2","#f6c463","#f6c463","#79bfa2","#264936","#79bfa2","#79bfa2","#264936"];
+const colores = inicial.slice();
+const botones = [...document.querySelectorAll('[data-pixel]')];
+const dibujo = el('muestra').getContext('2d');
+function actualizarDibujo() {
+  for (const [pos, color] of colores.entries()) {
+    const x = pos % 4;
+    const y = Math.floor(pos / 4);
+    botones[pos].style.background = color;
+    botones[pos].setAttribute('aria-label', 'Fila ' + (y + 1) + ', columna ' + (x + 1) + ', color ' + color.toUpperCase());
+    if (dibujo) {
+      dibujo.fillStyle = color;
+      dibujo.fillRect(x, y, 1, 1);
+    }
+  }
+  if (!dibujo) {
+    el('peso-png').textContent = 'Este navegador no puede exportar la vista.';
+    return;
+  }
+  const url = el('muestra').toDataURL('image/png');
+  el('png').href = url;
+  el('png').hidden = false;
+  const bytes = atob(url.split(',')[1]).length;
+  el('peso-png').textContent = 'PNG exportado: ' + numero.format(bytes) + ' B · Datos RGB crudos: 48 B.';
+}
+for (const boton of botones) {
+  boton.addEventListener('click', () => {
+    const pos = Number(boton.dataset.pixel);
+    const color = el('color').value;
+    colores[pos] = color;
+    const [rojo, verde, azul] = canalesRGB(color);
+    el('pixel-datos').textContent = 'Fila ' + (1 + Math.floor(pos / 4)) + ', columna ' + (1 + pos % 4) + ' · ' + color.toUpperCase() + ' · R ' + rojo + ', G ' + verde + ', B ' + azul + '.';
+    actualizarDibujo();
+  });
+}
+el('reiniciar').addEventListener('click', () => {
+  colores.splice(0, colores.length, ...inicial);
+  actualizarDibujo();
+  el('pixel-datos').textContent = 'Dibujo inicial restaurado.';
+});
+function calcular() {
+  const campos = [el('ancho'), el('alto')];
+  for (const campo of campos) campo.removeAttribute('aria-invalid');
+  const error = campos.filter(campo => !Number.isInteger(campo.valueAsNumber) || campo.valueAsNumber < 1 || campo.valueAsNumber > 32768);
+  el('aviso').hidden = error.length === 0;
+  if (error.length) {
+    for (const campo of error) campo.setAttribute('aria-invalid', 'true');
+    el('aviso').textContent = 'Cada dimensión debe ser un entero entre 1 y 32768.';
+    el('peso').textContent = '';
+    return;
+  }
+  const r = tamanoCrudo(campos[0].valueAsNumber, campos[1].valueAsNumber, Number(el('profundidad').value));
+  el('peso').textContent = numero.format(r.pixeles) + ' píxeles · ' + numero.format(r.bits) + ' bits · ' + numero.format(r.bytes) + ' B sin comprimir (' + numero.format(r.bytes / 1024 ** 2) + ' MiB aprox.).';
+}
+el('tamano').addEventListener('submit', evento => { evento.preventDefault(); calcular(); });
+actualizarDibujo();
+calcular();
+</script>
+</body>
+</html>
