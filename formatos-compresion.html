@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Comprime texto en GZIP, recupéralo byte a byte y descarga los archivos. Aprende cuándo usar ZIP, GZIP, TAR y TAR.GZ.">
+<title>ZIP, GZIP y TAR | Jardín digital</title>
+<link rel="canonical" href="https://javieralvarezcid.github.io/formatos-compresion.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.demo{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf;border-radius:.75rem;background:var(--panel,#fffdf6)}.demo label{display:block;font-weight:bold}.demo textarea{box-sizing:border-box;width:100%;max-width:42rem;font:inherit}.demo button{min-height:44px;margin:0}.acciones{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}.demo :focus-visible{outline:3px solid #2d725f;outline-offset:3px}.demo pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:17rem;overflow:auto}.tabla{overflow-x:auto}.tabla table{width:100%;border-collapse:collapse}.tabla td,.tabla th{padding:.5rem;text-align:left;vertical-align:top;border-bottom:1px solid #bdc9c1}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="compresion-lz77.html">Ventana deslizante</a></li><li><a href="#prueba">Prueba GZIP</a></li></ul></nav>
+<main id="contenido">
+<header><h1>ZIP, GZIP y TAR</h1><p>Al enviar una carpeta puedo necesitar dos cosas. Primero, reunir sus archivos en uno solo. Segundo, reducir los bytes que voy a enviar. Veamos qué formatos sirven para cada tarea y cuánto ocupa un GZIP real.</p></header>
+<section><h2>Qué archivo elegir</h2><div class="tabla"><table><caption>Cómo se agrupan y comprimen los archivos</caption><thead><tr><th scope="col">Extensión</th><th scope="col">Qué guarda</th><th scope="col">Ejemplo</th></tr></thead><tbody>
+<tr><th scope="row">.zip</th><td>Un contenedor de archivos y rutas. Cada entrada puede estar comprimida o guardarse tal cual.</td><td>Compartir varios documentos y poder extraer uno por su nombre.</td></tr>
+<tr><th scope="row">.gz</th><td>Un flujo comprimido. Su uso típico es comprimir un único archivo o la salida de un programa.</td><td>Reducir un fichero de texto o un registro grande.</td></tr>
+<tr><th scope="row">.tar</th><td>Un contenedor que reúne archivos, rutas y metadatos. TAR por sí solo agrupa los archivos sin comprimirlos.</td><td>Reunir los archivos de un proyecto y conservar su estructura.</td></tr>
+<tr><th scope="row">.tar.gz</th><td>Un TAR comprimido después con GZIP.</td><td>Distribuir una carpeta completa como un solo archivo comprimido.</td></tr>
+</tbody></table></div><p>GZIP usa DEFLATE, que combina referencias a fragmentos repetidos y códigos de Huffman. Añade una cabecera y un cierre propios. Los bytes de un <code>.gz</code> pequeño pueden superar los bytes del original.</p></section>
+<section id="prueba"><h2>Comprime texto y descarga un GZIP real</h2>
+<p>Prueba un texto corto y luego uno repetido. Fíjate en el tamaño completo del archivo y en la comparación byte a byte. El cálculo se realiza en el navegador, que genera un archivo descargable a partir del texto.</p>
+<div class="demo"><label for="texto">Texto original</label><textarea id="texto" rows="6" maxlength="24000" spellcheck="false" aria-describedby="ayuda">Hola</textarea><p id="ayuda">Puedes modificar el ejemplo. Los tamaños se calculan con los bytes de la codificación UTF-8.</p>
+<div class="acciones"><button type="button" id="corto">Texto corto</button><button type="button" id="repetido">Texto repetido</button><button type="button" id="comprimir">Comprimir y recuperar</button></div>
+<p id="estado" role="status" aria-atomic="true"></p>
+<div id="resultado" hidden><p><a id="descarga" download="ejemplo.txt.gz" type="application/gzip">Descargar GZIP</a> · <a id="original" download="ejemplo.txt" type="text/plain">Descargar texto original</a></p><details><summary>Ver el texto recuperado</summary><pre id="recuperado"></pre></details></div>
+<noscript><p>El laboratorio utiliza JavaScript. Puedes seguir la comparación de formatos de arriba.</p></noscript></div></section>
+<section><h2>Abre el resultado fuera del navegador</h2><p>Si tienes Gzip y <code>cmp</code> en el terminal, descarga ambos archivos y ejecuta estos comandos desde su carpeta. El primero escribe el texto recuperado en un archivo aparte. El segundo termina en silencio si ambos archivos son idénticos.</p>
+<pre><code>gzip -dc ejemplo.txt.gz &gt; recuperado.txt
+cmp ejemplo.txt recuperado.txt</code></pre>
+<p>Renombrar un archivo para cambiarle la extensión deja intactos sus bytes. Para pasar de un formato a otro hay que extraer y volver a guardar con el formato elegido.</p></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 · Formato de GZIP</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream">MDN · API de compresión del navegador</a></li><li><a href="https://www.gnu.org/software/gzip/">GNU Gzip · Herramienta libre para el terminal</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/formatos-compresion.html">Consultar o descargar el código del laboratorio en GitHub</a></li></ul></section>
+</main>
+<script>
+async function transformarGzip(bytes, transformacion) {
+  // El navegador lee los bytes, aplica GZIP o su inversa y devuelve todos los bytes resultantes.
+  const flujo = new Blob([bytes]).stream().pipeThrough(transformacion);
+  return new Uint8Array(await new Response(flujo).arrayBuffer());
+}
+
+function mismosBytes(original, recuperado) {
+  return original.length === recuperado.length && original.every((byte, i) => byte === recuperado[i]);
+}
+
+const el = id => document.getElementById(id);
+const entrada = el('texto');
+const estado = el('estado');
+const resultado = el('resultado');
+const comprimir = el('comprimir');
+let enlaces = [];
+let revision = 0;
+const compatible = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+
+function limpiar() {
+  // Si el texto cambia durante una compresión, ese resultado ya no corresponde a la entrada visible.
+  revision++;
+  for (const enlace of enlaces) URL.revokeObjectURL(enlace);
+  enlaces = [];
+  resultado.hidden = true;
+  comprimir.disabled = !compatible;
+  estado.textContent = compatible ? '' : 'Este navegador no dispone de la función de GZIP para esta prueba.';
+}
+function ejemplo(texto) {
+  entrada.value = texto;
+  limpiar();
+}
+entrada.addEventListener('input', limpiar);
+el('corto').addEventListener('click', () => ejemplo('Hola'));
+el('repetido').addEventListener('click', () => ejemplo('Copia de respaldo completada.\n'.repeat(120)));
+comprimir.addEventListener('click', async () => {
+  limpiar();
+  const actual = revision;
+  const original = new TextEncoder().encode(entrada.value);
+  estado.textContent = 'Comprimiendo y comprobando…';
+  comprimir.disabled = true;
+  try {
+    const gzip = await transformarGzip(original, new CompressionStream('gzip'));
+    const recuperado = await transformarGzip(gzip, new DecompressionStream('gzip'));
+    if (actual !== revision) return;
+    if (!mismosBytes(original, recuperado)) throw new Error('Los bytes recuperados difieren.');
+    enlaces = [URL.createObjectURL(new Blob([gzip], { type: 'application/gzip' })), URL.createObjectURL(new Blob([original], { type: 'text/plain;charset=utf-8' }))];
+    el('descarga').href = enlaces[0];
+    el('original').href = enlaces[1];
+    el('recuperado').textContent = new TextDecoder('utf-8', { ignoreBOM: true }).decode(recuperado);
+    const format = new Intl.NumberFormat('es-ES');
+    estado.textContent = format.format(original.length) + ' bytes originales · ' + format.format(gzip.length) + ' bytes GZIP. Recuperación idéntica byte a byte.';
+    resultado.hidden = false;
+  } catch (error) {
+    if (actual === revision) estado.textContent = 'No se pudo completar la comprobación GZIP.';
+  } finally {
+    if (actual === revision) comprimir.disabled = false;
+  }
+});
+limpiar();
+</script>
+</body>
+</html>
