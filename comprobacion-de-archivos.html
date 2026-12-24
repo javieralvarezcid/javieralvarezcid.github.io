@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Distingue un GZIP legible de una copia idéntica con tres ejemplos y aprende a comparar los bytes con gzip y cmp.">
+<title>Comprobar archivos y copias | Jardín digital</title>
+<link rel="canonical" href="https://javieralvarezcid.github.io/comprobacion-de-archivos.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.prueba{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf;border-radius:.75rem;background:var(--panel,#fffdf6)}.prueba fieldset{margin-inline:0;padding:.65rem .85rem}.prueba label{display:flex;align-items:center;gap:.45rem;min-height:44px;margin:0}.prueba label input{width:auto;margin:0}.prueba legend,.prueba dt{font-weight:bold}.prueba dd{margin:0 0 .6rem}.prueba button{min-height:44px}.prueba :focus-visible{outline:3px solid #2d725f;outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="formatos-compresion.html">ZIP, GZIP y TAR</a></li><li><a href="#prueba">Laboratorio</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Comprobar archivos y copias</h1><p>Al revisar una copia de respaldo, primero compruebo si el archivo se abre. Después compruebo si he recuperado el contenido que esperaba. Cada prueba responde a una pregunta distinta.</p></header>
+<section><h2>Qué comprueba cada prueba</h2>
+<dl>
+<dt>¿Se puede descomprimir?</dt><dd>El lector intenta interpretar el GZIP y recuperar sus datos. El formato guarda un CRC-32 de los datos originales y su tamaño módulo 2<sup>32</sup>. Esto ayuda a detectar daños accidentales.</dd>
+<dt>¿Los bytes son los del original?</dt><dd>Con el original a mano, comparo ambos contenidos desde el primer byte. Dos archivos pueden tener la misma longitud y contener datos diferentes.</dd>
+</dl>
+</section>
+<section id="prueba"><h2>Prueba tres copias</h2>
+<p>Imagina que guardaste un registro de texto de un lote. El laboratorio genera tres archivos GZIP de ejemplo en el navegador. El texto de referencia sigue siendo el mismo.</p>
+<div class="prueba">
+<p><strong>Original</strong> <code>lote=08</code></p>
+<fieldset id="copias" disabled><legend>Copia que quieres comprobar</legend>
+<label><input name="copia" type="radio" value="correcta" checked> GZIP del original</label>
+<label><input name="copia" type="radio" value="truncada"> GZIP del original con el final cortado</label>
+<label><input name="copia" type="radio" value="otra"> GZIP de otro registro con la misma longitud</label>
+</fieldset>
+<button type="button" id="comprobar" disabled>Comprobar copia</button>
+<p id="estado" role="status" aria-atomic="true"></p>
+<dl id="detalle" hidden><dt>Contenido recuperado</dt><dd><code id="salida"></code></dd><dt>Comparación</dt><dd id="comparacion"></dd></dl>
+<noscript><p>Activa JavaScript para probar las tres copias. Puedes comprobar un archivo propio con los comandos de abajo.</p></noscript>
+</div>
+<details><summary>Repaso · ¿Puede superarse la primera prueba y fallar la segunda?</summary><p>Sí. El GZIP de otro registro está bien formado y su contenido se recupera. Al compararlo con la referencia, cambia el último carácter.</p></details>
+</section>
+<section><h2>Comprueba una copia desde el terminal</h2>
+<p>Desde la carpeta con <code>ejemplo.txt.gz</code> y su original <code>ejemplo.txt</code>, puedes hacer las dos comprobaciones con Gzip y <code>cmp</code>. La última orden se ejecuta si las comprobaciones anteriores avanzan sin errores. Usa un nombre de salida libre.</p>
+<pre><code>gzip -t ejemplo.txt.gz &amp;&amp;
+  gzip -dc ejemplo.txt.gz &gt; recuperado.txt &amp;&amp;
+  cmp ejemplo.txt recuperado.txt</code></pre>
+<p>Si la última orden termina en silencio y con código de salida cero, los dos archivos contienen los mismos bytes. Una comprobación interna correcta solo habla del archivo que abriste. Para saber si abriste la copia esperada, necesitas una referencia independiente.</p>
+</section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 · Cabecera y cierre GZIP</a></li><li><a href="https://www.gnu.org/software/gzip/manual/gzip.html">Manual público de GNU Gzip</a></li><li><a href="https://www.gnu.org/software/diffutils/manual/html_node/Invoking-cmp.html">Manual de GNU Diffutils · cmp</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/comprobacion-de-archivos.html">Consultar o descargar el código del laboratorio en GitHub</a></li></ul></section>
+</main>
+<script>
+function diferenciaBytes(esperado, recuperado) {
+  // Primero busco un byte distinto dentro del tramo común. Si sobra algo, la diferencia empieza ahí.
+  const comun = Math.min(esperado.length, recuperado.length);
+  for (let i = 0; i < comun; i++) {
+    if (esperado[i] !== recuperado[i]) return i;
+  }
+  return esperado.length === recuperado.length ? -1 : comun;
+}
+
+async function comprobarArchivo(gzip, esperado, descomprimir) {
+  let recuperado;
+  try {
+    recuperado = await descomprimir(gzip);
+  } catch {
+    return { estado: 'ilegible' };
+  }
+  return { estado: 'legible', recuperado, diferencia: diferenciaBytes(esperado, recuperado) };
+}
+
+const el = id => document.getElementById(id);
+const estado = el('estado');
+const boton = el('comprobar');
+const copias = el('copias');
+const detalle = el('detalle');
+const encoder = new TextEncoder();
+const lector = new TextDecoder();
+const esperado = encoder.encode('lote=08');
+
+async function transformar(bytes, flujo) {
+  const salida = new Blob([bytes]).stream().pipeThrough(flujo);
+  return new Uint8Array(await new Response(salida).arrayBuffer());
+}
+
+function representar(resultado) {
+  if (resultado.estado === 'ilegible') {
+    estado.textContent = 'El navegador rechazó el GZIP. No se pudo comparar con el original.';
+    return;
+  }
+  const { recuperado, diferencia } = resultado;
+  el('salida').textContent = lector.decode(recuperado);
+  el('comparacion').textContent = diferencia < 0
+    ? 'Coinciden los ' + esperado.length + ' bytes.'
+    : 'La primera diferencia está en el byte ' + (diferencia + 1) + '.';
+  estado.textContent = diferencia < 0 ? 'GZIP legible y copia idéntica.' : 'GZIP legible, con contenido distinto del original.';
+  detalle.hidden = false;
+}
+
+if (typeof CompressionStream === 'function' && typeof DecompressionStream === 'function') {
+  copias.disabled = boton.disabled = false;
+  copias.addEventListener('change', () => {
+    estado.textContent = '';
+    detalle.hidden = true;
+  });
+  boton.addEventListener('click', async () => {
+    const elegida = copias.querySelector('input:checked').value;
+    copias.disabled = boton.disabled = true;
+    detalle.hidden = true;
+    estado.textContent = 'Comprobando…';
+    try {
+      const datos = elegida === 'otra' ? encoder.encode('lote=09') : esperado;
+      const gzip = await transformar(datos, new CompressionStream('gzip'));
+      // Quito parte del cierre para simular una copia interrumpida.
+      const muestra = elegida === 'truncada' ? gzip.slice(0, -4) : gzip;
+      const resultado = await comprobarArchivo(muestra, esperado, bytes => transformar(bytes, new DecompressionStream('gzip')));
+      representar(resultado);
+    } catch {
+      estado.textContent = 'No se pudo preparar la muestra de GZIP.';
+    } finally {
+      copias.disabled = boton.disabled = false;
+    }
+  });
+} else {
+  estado.textContent = 'Este navegador no dispone de la función GZIP necesaria para el laboratorio.';
+}
+</script>
+</body>
+</html>
