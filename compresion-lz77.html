@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aprende a comprimir por referencias a bytes anteriores. Cambia la ventana y reconstruye un texto paso a paso con un ejemplo de LZ77.">
+<title>Compresión con ventana deslizante | Jardín digital</title>
+<link rel="canonical" href="https://javieralvarezcid.github.io/compresion-lz77.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.laboratorio{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf;border-radius:.75rem;background:var(--panel,#fffdf6)}.laboratorio label{display:block;font-weight:bold}.laboratorio textarea{box-sizing:border-box;width:100%;max-width:38rem;font:inherit}.laboratorio button,.laboratorio select{min-height:44px}.laboratorio button{margin:0}.acciones{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}.laboratorio :focus-visible{outline:3px solid #2d725f;outline-offset:3px}.laboratorio pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.6em}.laboratorio li{overflow-wrap:anywhere}.laboratorio li[aria-current="step"]{font-weight:bold;border-inline-start:3px solid #2d725f;padding-inline-start:.5rem}.laboratorio summary{cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="codificacion-huffman.html">Codificación de Huffman</a></li><li><a href="#simulador">Simulador</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Compresión con ventana deslizante</h1><p>Si un fragmento ya apareció antes, puedo indicar dónde estaba y cuánto hay que copiar. Esa es la idea de la compresión por diccionario de la familia LZ77. Aquí el diccionario es el tramo reciente de los propios datos.</p></header>
+<section><h2>Una copia necesita dos números</h2>
+<p>Para representar <code>ABCABCABC</code>, primero guardo los literales <code>A</code>, <code>B</code> y <code>C</code>. Después indico «retrocede 3 bytes y copia 6». El descodificador toma el primer <code>ABC</code> de la salida y usa lo que acaba de añadir para copiar el siguiente. Así funciona una copia solapada.</p>
+<dl><dt>Distancia</dt><dd>Cuántos bytes retrocedo desde el punto donde escribo.</dd><dt>Longitud</dt><dd>Cuántos bytes añado siguiendo esa referencia.</dd><dt>Ventana</dt><dd>Cuánto puedo retroceder. Si la ventana es de 2 bytes, queda fuera el inicio del <code>ABC</code> anterior.</dd></dl>
+</section>
+<section id="simulador"><h2>Reconstruye un mensaje ficha a ficha</h2><p>Cambia la ventana de 32 a 2 bytes con la primera muestra. Observa qué le ocurre a la copia. Después prueba una racha de A para ver una referencia que se apoya en bytes recién copiados.</p>
+<div class="laboratorio">
+<label for="entrada">Mensaje original</label><textarea id="entrada" rows="3" maxlength="160" aria-describedby="ayuda">ABCABCABC</textarea><p id="ayuda">Hasta 160 unidades de texto del navegador. La ventana y las copias cuentan bytes UTF-8, por lo que una letra acentuada o un emoji puede ocupar varios bytes.</p>
+<div class="acciones"><button type="button" data-muestra="ABCABCABC">Fragmento repetido</button><button type="button" data-muestra="ABCDEFGHI">Sin repetición</button><button type="button" data-muestra="AAAAAAAAAA">Racha de A</button></div>
+<label for="ventana">Ventana de búsqueda</label><select id="ventana"><option value="2">2 bytes</option><option value="8">8 bytes</option><option value="32" selected>32 bytes</option></select>
+<p id="cuenta" role="status" aria-atomic="true"></p>
+<div id="traza" hidden>
+<div class="acciones"><button type="button" id="volver">Paso anterior</button><button type="button" id="avanzar">Paso siguiente</button><button type="button" id="final">Reconstruir todo</button></div>
+<p id="paso" role="status" aria-atomic="true"></p>
+<h3>Texto recuperado hasta este paso</h3><pre id="salida"></pre>
+<details><summary>Ver todas las fichas y sus posiciones</summary><ol id="fichas"></ol></details>
+</div><noscript><p>El simulador utiliza JavaScript. Puedes reconstruir el primer ejemplo a mano siguiendo los pasos de arriba.</p></noscript>
+</div></section>
+<section><h2>Qué está contando el simulador</h2><p>El modelo usa un bit para distinguir literal y copia. A un literal le suma ocho bits por su valor. A una copia le suma los bits para elegir una distancia dentro de la ventana y cuatro bits para elegir una longitud entre 3 y 18. Con ventana de 32, el ejemplo de <code>ABCABCABC</code> usa 3 × 9 + 10 = 37 bits frente a 72 bits crudos. Si todos los bytes se guardan como literales, el bit de cada ficha aumenta el tamaño.</p>
+<p>Es una estimación didáctica antes de cabeceras y relleno. El simulador dibuja fichas. Un compresor real también debe empaquetarlas y comunicar al lector dónde termina el mensaje. DEFLATE, por ejemplo, combina literales, pares de longitud y distancia y códigos de Huffman.</p></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://mathworld.wolfram.com/LZ77.html">Wolfram MathWorld · Ventana y copias solapadas</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3">RFC 1951 · Formato de bloques DEFLATE</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/compresion-lz77.html">Consultar o descargar el código del simulador en GitHub</a></li></ul></section>
+</main>
+<script>
+function comprimirVentana(bytes, ventana) {
+  const fichas = [];
+  for (let posicion = 0; posicion < bytes.length;) {
+    let distancia = 0;
+    let longitud = 0;
+    // Busco hacia atrás. Si dos coincidencias miden lo mismo, elijo la más cercana.
+    for (let atraso = 1; atraso <= Math.min(ventana, posicion); atraso++) {
+      let coincidencia = 0;
+      while (coincidencia < 18 && posicion + coincidencia < bytes.length &&
+             bytes[posicion + coincidencia] === bytes[posicion + coincidencia - atraso]) {
+        coincidencia++;
+      }
+      if (coincidencia > longitud) {
+        distancia = atraso;
+        longitud = coincidencia;
+      }
+    }
+    if (longitud >= 3) {
+      fichas.push({ posicion, distancia, longitud });
+      posicion += longitud;
+    } else {
+      fichas.push({ posicion, literal: bytes[posicion] });
+      posicion++;
+    }
+  }
+  return fichas;
+}
+
+function recuperarVentana(fichas) {
+  const salida = [];
+  for (const ficha of fichas) {
+    if (ficha.literal !== undefined) {
+      salida.push(ficha.literal);
+      continue;
+    }
+    // Leo desde la salida que tengo en ese instante. Lo recién copiado también está disponible.
+    for (let paso = 0; paso < ficha.longitud; paso++) {
+      salida.push(salida[salida.length - ficha.distancia]);
+    }
+  }
+  return Uint8Array.from(salida);
+}
+
+function costeVentana(fichas, ventana) {
+  const bitsDistancia = Math.log2(ventana);
+  return fichas.reduce((total, ficha) => total + (ficha.literal !== undefined ? 9 : 1 + bitsDistancia + 4), 0);
+}
+
+const el = id => document.getElementById(id);
+const entrada = el('entrada');
+const ventana = el('ventana');
+const codificador = new TextEncoder();
+const lector = new TextDecoder('utf-8', { ignoreBOM: true });
+let fichas = [];
+let paso = 0;
+let filas = [];
+function etiqueta(ficha) {
+  if (ficha.literal !== undefined) {
+    const byte = '0x' + ficha.literal.toString(16).padStart(2, '0').toUpperCase();
+    const letra = ficha.literal >= 33 && ficha.literal <= 126 ? ' «' + String.fromCharCode(ficha.literal) + '»' : '';
+    return 'Literal ' + byte + letra;
+  }
+  return 'Copia de ' + ficha.longitud + ' bytes a distancia ' + ficha.distancia;
+}
+function mostrarPaso() {
+  el('volver').disabled = paso === 0;
+  el('avanzar').disabled = paso === fichas.length;
+  el('final').disabled = paso === fichas.length;
+  filas.forEach((fila, i) => {
+    if (i === paso - 1) fila.setAttribute('aria-current', 'step');
+    else fila.removeAttribute('aria-current');
+  });
+  const parcial = recuperarVentana(fichas.slice(0, paso));
+  // Durante la reconstrucción puede quedar un carácter UTF-8 a medias. Se muestra cuando llegan todos sus bytes.
+  const texto = lector.decode(parcial, { stream: paso < fichas.length });
+  lector.decode();
+  el('salida').textContent = texto;
+  const ultima = paso ? ' ' + etiqueta(fichas[paso - 1]) + '.' : '';
+  const cierre = paso === fichas.length ? (texto === entrada.value ? ' Texto recuperado sin cambios.' : ' El texto recuperado difiere.') : '';
+  el('paso').textContent = 'Paso ' + paso + ' de ' + fichas.length + ' · ' + parcial.length + ' bytes recuperados.' + ultima + cierre;
+}
+function recalcular() {
+  const datos = codificador.encode(entrada.value);
+  el('traza').hidden = !datos.length;
+  if (!datos.length) {
+    el('cuenta').textContent = 'Escribe un mensaje para empezar.';
+    return;
+  }
+  const ancho = Number(ventana.value);
+  fichas = comprimirVentana(datos, ancho);
+  paso = 0;
+  filas = fichas.map(ficha => {
+    const item = document.createElement('li');
+    item.textContent = 'Byte ' + (ficha.posicion + 1) + ' · ' + etiqueta(ficha);
+    return item;
+  });
+  el('fichas').replaceChildren(...filas);
+  el('cuenta').textContent = datos.length * 8 + ' bits crudos · ' + costeVentana(fichas, ancho) + ' bits estimados con las fichas.';
+  mostrarPaso();
+}
+entrada.addEventListener('input', recalcular);
+ventana.addEventListener('change', recalcular);
+for (const boton of document.querySelectorAll('button[data-muestra]')) {
+  boton.addEventListener('click', () => { entrada.value = boton.dataset.muestra; recalcular(); });
+}
+el('volver').addEventListener('click', () => { paso--; mostrarPaso(); });
+el('avanzar').addEventListener('click', () => { paso++; mostrarPaso(); });
+el('final').addEventListener('click', () => { paso = fichas.length; mostrarPaso(); });
+recalcular();
+</script>
+</body>
+</html>
