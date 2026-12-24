@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aprende a construir un árbol de Huffman desde cero, compara bits con una codificación fija y recupera el texto original en el navegador.">
+<title>Codificación de Huffman | Jardín digital</title>
+<link rel="canonical" href="https://javieralvarezcid.github.io/codificacion-huffman.html">
+<link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main { max-width: 56rem; }
+.huffman { padding: clamp(1rem, 3vw, 2rem); border: 1px solid #b9c9bf; border-radius: .75rem; background: var(--panel, #fffdf6); }
+.huffman label { display: block; font-weight: bold; }
+.huffman textarea { box-sizing: border-box; width: 100%; max-width: 40rem; font: inherit; }
+.huffman button { min-height: 44px; margin: 0; }
+.huffman :focus-visible { outline: 3px solid #2d725f; outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .7rem; }
+.tabla { overflow-x: auto; }
+.huffman table { width: 100%; }
+.huffman td, .huffman th { padding: .35rem .5rem; text-align: left; }
+.huffman pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ramas { list-style: none; padding-inline-start: .7rem; margin-block: .2rem; border-inline-start: 2px solid #769286; }
+.ramas li { margin: .25rem 0; }
+#resumen { font-weight: bold; }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="compresion-de-datos.html">Compresión de datos</a></li><li><a href="#simulador">Simulador</a></li></ul></nav>
+<main id="contenido">
+<header><h1>Codificación de Huffman</h1><p>Una letra frecuente puede ocupar menos bits que una rara. Vamos a construir los códigos de un mensaje, medir lo que ocupan y recuperar el texto original.</p></header>
+<section><h2>De la tabla de frecuencias al árbol</h2>
+<p>Con cuatro letras puedo asignar dos bits a cada una. Si una aparece mucho más que las otras, puedo darle un código de un bit y reservar algunos códigos más largos para las menos frecuentes. En Huffman, el orden del texto decide el orden de los bits. Las frecuencias deciden cuánto pesa cada letra al construir el árbol.</p>
+<ol><li>Cuenta cuántas veces aparece cada símbolo. Ese número es el peso de su hoja.</li><li>Junta las dos hojas o ramas de menor peso. La rama nueva pesa la suma de las dos.</li><li>Repite hasta que quede una sola raíz. Pon un <code>0</code> en cada camino a la izquierda y un <code>1</code> a la derecha.</li><li>Lee el código de cada símbolo siguiendo su camino desde la raíz. Para descodificar, sigue los bits y vuelve a la raíz cada vez que llegues a una hoja.</li></ol>
+<p>Si una letra recibe <code>1</code>, ninguna otra puede empezar por <code>1</code>. Ese camino ya termina en una hoja. Por eso se pueden pegar los códigos sin separadores y recuperar las letras en orden.</p></section>
+<section id="simulador"><h2>Prueba con tus propios símbolos</h2>
+<p>Prueba primero «A frecuente». Después pulsa «Frecuencias iguales» y comprueba qué sucede cuando cada letra aparece dos veces. Abre el árbol y localiza las hojas para leer sus códigos.</p>
+<div class="huffman">
+<label for="mensaje">Texto original</label><textarea id="mensaje" rows="3" maxlength="240" spellcheck="false" aria-describedby="ayuda">ABACADAAA</textarea>
+<p id="ayuda">Hasta 120 símbolos, incluidos espacios y saltos de línea. El simulador distingue mayúsculas y minúsculas.</p>
+<div class="acciones"><button type="button" data-ejemplo="ABACADAAA">A frecuente</button><button type="button" data-ejemplo="ABCDABCD">Frecuencias iguales</button><button type="button" data-ejemplo="AAAAAA">Un solo símbolo</button></div>
+<p id="resumen" role="status" aria-atomic="true"></p>
+<div id="datos" hidden>
+<div class="tabla"><table><caption>Códigos del texto</caption><thead><tr><th scope="col">Símbolo</th><th scope="col">Veces</th><th scope="col">Código</th><th scope="col">Bits aportados</th></tr></thead><tbody id="codigos"></tbody></table></div>
+<details><summary>Ver las uniones y el árbol</summary><ol id="uniones"></ol><div id="arbol"></div></details>
+<h3>Bits del mensaje</h3><p>Se muestran espacios para que distingas cada código. Al descodificar se lee una sola secuencia de bits.</p><pre id="bits"></pre>
+<h3>Texto recuperado</h3><pre id="recuperado"></pre>
+</div>
+<noscript><p>Activa JavaScript para probar el simulador. Puedes construir el árbol a mano con el procedimiento anterior.</p></noscript>
+</div>
+</section>
+<section><h2>Cómo interpretar el ahorro</h2>
+<p>Con <code>ABACADAAA</code> hay seis A y una aparición de cada otra letra. El mensaje ocupa 18 bits con dos bits por símbolo y 14 bits con Huffman. Con <code>ABCDABCD</code> ambos métodos usan 16 bits.</p>
+<p>La comparación usa el mismo alfabeto en ambos métodos y cuenta solo los bits del mensaje. Aquí, un símbolo único recibe el código <code>0</code> por convenio. Para almacenar un archivo real también hay que acordar o guardar los códigos y resolver el relleno al completar bytes. Ese coste puede superar el ahorro en mensajes pequeños.</p>
+<p>RLE cuenta vecinos iguales. Huffman usa frecuencias de todo el mensaje. En DEFLATE se combinan referencias a fragmentos repetidos y códigos de Huffman.</p>
+</section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://www.csfieldguide.org.nz/en/chapters/coding-compression/huffman-coding/">Computer Science Field Guide · Huffman con ejemplos</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1951#section-3.2.2">RFC 1951 · Huffman en DEFLATE</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/codificacion-huffman.html">Consultar o descargar el código del simulador en GitHub</a></li></ul></section>
+</main>
+<script>
+function arbolHuffman(simbolos) {
+  const frecuencias = new Map();
+  for (const simbolo of simbolos) frecuencias.set(simbolo, (frecuencias.get(simbolo) || 0) + 1);
+  let orden = 0;
+  const pendientes = Array.from(frecuencias, ([simbolo, peso]) => ({ simbolo, peso, orden: orden++ }));
+  const uniones = [];
+  // En cada vuelta junto los dos nodos con menos apariciones. Si empatan, va primero el más antiguo.
+  while (pendientes.length > 1) {
+    pendientes.sort((a, b) => a.peso - b.peso || a.orden - b.orden);
+    const [izquierda, derecha] = pendientes.splice(0, 2);
+    const padre = { izquierda, derecha, peso: izquierda.peso + derecha.peso, orden: orden++ };
+    pendientes.push(padre);
+    uniones.push(padre);
+  }
+  return { raiz: pendientes[0], frecuencias, uniones };
+}
+
+function codigosHuffman(raiz) {
+  const codigos = new Map();
+  function recorrer(nodo, camino) {
+    if (nodo.simbolo !== undefined) {
+      codigos.set(nodo.simbolo, camino || '0');
+      return;
+    }
+    recorrer(nodo.izquierda, camino + '0');
+    recorrer(nodo.derecha, camino + '1');
+  }
+  recorrer(raiz, '');
+  return codigos;
+}
+
+function recuperarHuffman(bits, raiz) {
+  // Al llegar a una hoja recupero una letra y vuelvo al inicio para leer la siguiente.
+  if (raiz.simbolo !== undefined) return raiz.simbolo.repeat(bits.length);
+  const texto = [];
+  let nodo = raiz;
+  for (const bit of bits) {
+    nodo = bit === '0' ? nodo.izquierda : nodo.derecha;
+    if (nodo.simbolo !== undefined) {
+      texto.push(nodo.simbolo);
+      nodo = raiz;
+    }
+  }
+  return texto.join('');
+}
+
+function demoHuffman(texto) {
+  // Array.from conserva un emoji sencillo como un símbolo. Un símbolo aquí es un punto de código Unicode.
+  const simbolos = Array.from(texto);
+  if (!simbolos.length || simbolos.length > 120) throw new Error('Escribe entre 1 y 120 símbolos.');
+  const { raiz, frecuencias, uniones } = arbolHuffman(simbolos);
+  const codigos = codigosHuffman(raiz);
+  const grupos = simbolos.map(simbolo => codigos.get(simbolo));
+  const bits = grupos.join('');
+  return { raiz, frecuencias, uniones, codigos, bits, grupos, original: simbolos.length * Math.max(1, Math.ceil(Math.log2(codigos.size))), recuperado: recuperarHuffman(bits, raiz) };
+}
+
+const el = id => document.getElementById(id);
+const mensaje = el('mensaje');
+const visible = simbolo => ({ ' ': '␣ (espacio)', '\n': '↵ (salto de línea)', '\t': '⇥ (tabulador)' }[simbolo] || '«' + simbolo + '»');
+function nombre(nodo) {
+  return (nodo.simbolo === undefined ? 'Grupo' : visible(nodo.simbolo)) + ' · peso ' + nodo.peso;
+}
+function rama(nodo, etiqueta) {
+  const item = document.createElement('li');
+  item.textContent = etiqueta + nombre(nodo);
+  if (nodo.izquierda) {
+    const hijas = document.createElement('ul');
+    hijas.className = 'ramas';
+    hijas.append(rama(nodo.izquierda, '0 → '), rama(nodo.derecha, '1 → '));
+    item.append(hijas);
+  }
+  return item;
+}
+function dibujar() {
+  let datos;
+  try { datos = demoHuffman(mensaje.value); }
+  catch (error) {
+    mensaje.setAttribute('aria-invalid', 'true');
+    el('resumen').textContent = error.message;
+    el('datos').hidden = true;
+    return;
+  }
+  mensaje.removeAttribute('aria-invalid');
+  const { raiz, frecuencias, uniones, codigos, bits, grupos, original, recuperado } = datos;
+  el('resumen').textContent = original + ' bits con longitud fija · ' + bits.length + ' bits con Huffman. ' + (recuperado === mensaje.value ? 'Texto recuperado sin cambios.' : 'Error al recuperar el texto.');
+  const filas = [];
+  for (const [simbolo, frecuencia] of [...frecuencias].sort((a, b) => b[1] - a[1])) {
+    const fila = document.createElement('tr');
+    const codigo = codigos.get(simbolo);
+    for (const valor of [visible(simbolo), frecuencia, codigo, frecuencia * codigo.length]) {
+      const celda = document.createElement('td');
+      celda.textContent = valor;
+      fila.append(celda);
+    }
+    filas.push(fila);
+  }
+  el('codigos').replaceChildren(...filas);
+  const pasos = uniones.map(nodo => {
+    const item = document.createElement('li');
+    item.textContent = nombre(nodo.izquierda) + ' + ' + nombre(nodo.derecha) + ' → ' + nombre(nodo);
+    return item;
+  });
+  el('uniones').replaceChildren(...pasos);
+  el('uniones').hidden = pasos.length === 0;
+  const lista = document.createElement('ul');
+  lista.className = 'ramas';
+  lista.append(rama(raiz, 'Raíz · '));
+  el('arbol').replaceChildren(lista);
+  el('bits').textContent = grupos.join(' ');
+  el('recuperado').textContent = recuperado;
+  el('datos').hidden = false;
+}
+mensaje.addEventListener('input', dibujar);
+for (const boton of document.querySelectorAll('button[data-ejemplo]')) {
+  boton.addEventListener('click', () => { mensaje.value = boton.dataset.ejemplo; dibujar(); });
+}
+dibujar();
+</script>
+</body>
+</html>
