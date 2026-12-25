@@ -13,9 +13,9 @@ main{max-width:56rem}.demo{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="compresion-lz77.html">Ventana deslizante</a></li><li><a href="#prueba">Prueba GZIP</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="compresion-lz77.html">Ventana deslizante</a></li><li><a href="#prueba">Prueba GZIP</a></li><li><a href="#prueba-tar">Prueba TAR y TAR.GZ</a></li></ul></nav>
 <main id="contenido">
-<header><h1>ZIP, GZIP y TAR</h1><p>Al enviar una carpeta puedo necesitar dos cosas. Primero, reunir sus archivos en uno solo. Segundo, reducir los bytes que voy a enviar. Veamos qué formatos sirven para cada tarea y cuánto ocupa un GZIP real.</p></header>
+<header><h1>ZIP, GZIP y TAR</h1><p>Al enviar una carpeta puedo necesitar dos cosas. Primero, reunir sus archivos en uno solo. Segundo, reducir los bytes que voy a enviar. Veamos qué formatos sirven para cada tarea. Puedes comprimir un texto en GZIP y comparar cuánto ocupan dos archivos agrupados en TAR antes y después de comprimirlos.</p></header>
 <section><h2>Qué archivo elegir</h2><div class="tabla"><table><caption>Cómo se agrupan y comprimen los archivos</caption><thead><tr><th scope="col">Extensión</th><th scope="col">Qué guarda</th><th scope="col">Ejemplo</th></tr></thead><tbody>
 <tr><th scope="row">.zip</th><td>Un contenedor de archivos y rutas. Cada entrada puede estar comprimida o guardarse tal cual.</td><td>Compartir varios documentos y poder extraer uno por su nombre.</td></tr>
 <tr><th scope="row">.gz</th><td>Un flujo comprimido. Su uso típico es comprimir un único archivo o la salida de un programa.</td><td>Reducir un fichero de texto o un registro grande.</td></tr>
@@ -29,11 +29,29 @@ main{max-width:56rem}.demo{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf
 <p id="estado" role="status" aria-atomic="true"></p>
 <div id="resultado" hidden><p><a id="descarga" download="ejemplo.txt.gz" type="application/gzip">Descargar GZIP</a> · <a id="original" download="ejemplo.txt" type="text/plain">Descargar texto original</a></p><details><summary>Ver el texto recuperado</summary><pre id="recuperado"></pre></details></div>
 <noscript><p>El laboratorio utiliza JavaScript. Puedes seguir la comparación de formatos de arriba.</p></noscript></div></section>
-<section><h2>Abre el resultado fuera del navegador</h2><p>Si tienes Gzip y <code>cmp</code> en el terminal, descarga ambos archivos y ejecuta estos comandos desde su carpeta. El primero escribe el texto recuperado en un archivo aparte. El segundo termina en silencio si ambos archivos son idénticos.</p>
-<pre><code>gzip -dc ejemplo.txt.gz &gt; recuperado.txt
-cmp ejemplo.txt recuperado.txt</code></pre>
-<p>Renombrar un archivo para cambiarle la extensión deja intactos sus bytes. Para pasar de un formato a otro hay que extraer y volver a guardar con el formato elegido.</p></section>
-<section><h2>Para ampliar</h2><p>Siguiente capítulo · <a href="comprobacion-de-archivos.html">Comprobar archivos y copias</a>.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 · Formato de GZIP</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream">MDN · API de compresión del navegador</a></li><li><a href="https://www.gnu.org/software/gzip/">GNU Gzip · Herramienta libre para el terminal</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/formatos-compresion.html">Consultar o descargar el código del laboratorio en GitHub</a></li></ul></section>
+<section id="prueba-tar"><h2>Agrupa dos archivos y comprime el resultado</h2>
+<p>La práctica crea dos archivos de ejemplo, conserva sus rutas dentro de un TAR y comprime ese mismo paquete con GZIP. Puedes descargar ambos y listar sus entradas. El navegador trabaja con datos de ejemplo y no necesita acceder a tus archivos.</p>
+<div class="demo">
+<button type="button" id="generar-tar">Crear TAR y TAR.GZ</button>
+<p id="estado-tar" role="status" aria-atomic="true"></p>
+<div id="resultado-tar" hidden>
+<div class="tabla"><table><caption>Tamaño del contenido y del paquete</caption><thead><tr><th scope="col">Elemento</th><th scope="col">Bytes</th></tr></thead><tbody id="filas-tar"></tbody></table></div>
+<div class="acciones"><a id="descargar-tar" download="proyecto-demo.tar">Descargar TAR</a><a id="descargar-tar-gz" download="proyecto-demo.tar.gz" hidden>Descargar TAR.GZ</a></div>
+</div>
+<noscript><p>Activa JavaScript para crear los archivos de ejemplo.</p></noscript>
+</div>
+<p>En este ejemplo USTAR, cada archivo lleva una cabecera de 512 bytes y su contenido se rellena hasta completar bloques de 512 bytes. El paquete termina con dos bloques a cero. En archivos pequeños, esa estructura puede ocupar más que los propios datos. <a href="https://cdn.netbsd.org/pub/pkgsrc/pkgsrc-2025Q3/pkgsrc/archivers/libarchive/files/doc/pdf/tar.5.pdf#page=1">Libarchive · Formato TAR y bloques de 512 bytes</a></p>
+</section>
+<section><h2>Comprueba el contenido fuera del navegador</h2>
+<p>En una terminal con <code>gzip</code> y <code>cmp</code>, compara el texto del primer ejercicio con el que sale de descomprimir. <code>cmp</code> termina sin salida si ambos contenidos coinciden.</p>
+<pre><code>gzip -dc ejemplo.txt.gz | cmp ejemplo.txt -</code></pre>
+<p>Para la segunda práctica, ejecuta estos comandos desde la carpeta de las descargas. Los dos primeros listan las rutas del paquete y el último comprueba si el flujo GZIP se puede leer correctamente.</p>
+<pre><code>tar -tf proyecto-demo.tar
+tar -tzf proyecto-demo.tar.gz
+gzip -t proyecto-demo.tar.gz</code></pre>
+<p>Ambos listados deben mostrar <code>notas.txt</code> y <code>datos/registro.csv</code>. Para un ZIP propio, puedes usar <code>unzip -l proyecto.zip</code>. En Windows también puedes consultar estos formatos con <a href="https://7-zip.org/download.html">7-Zip</a>. Si renombras un archivo, la extensión cambia y los bytes permanecen iguales. Para cambiar el formato, necesitas volver a empaquetarlo o comprimirlo.</p>
+</section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 · Formato de GZIP</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream">MDN · API de compresión del navegador</a></li><li><a href="https://www.gnu.org/software/gzip/">GNU Gzip · Herramienta libre para el terminal</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/formatos-compresion.html">Consultar o descargar el código del laboratorio en GitHub</a></li></ul></section>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="compresion-lz77.html" rel="prev">Anterior · Ventana deslizante de LZ77</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="comprobacion-de-archivos.html" rel="next">Siguiente · Comprobar archivos y copias</a></li></ul></nav>
 </main>
 <script>
@@ -97,6 +115,101 @@ comprimir.addEventListener('click', async () => {
   }
 });
 limpiar();
+
+// Archivos sintéticos y reproducibles. Ninguna ruta procede de archivos del usuario.
+const proyectoDemo = [
+  {nombre: 'notas.txt', texto: 'Proyecto de práctica.\n'.repeat(12)},
+  {nombre: 'datos/registro.csv', texto: 'equipo,estado\n' + 'equipo-demo,revisado\n'.repeat(10)}
+];
+function crearEjemploTar(archivos) {
+  const bloque = 512;
+  const codificador = new TextEncoder();
+  const entradas = archivos.map(({nombre, texto}) => {
+    const contenido = codificador.encode(texto);
+    const relleno = Math.ceil(contenido.length / bloque) * bloque - contenido.length;
+    return {nombre, contenido, relleno};
+  });
+  // El tamaño total incluye datos, cabeceras, relleno y los dos bloques de cierre.
+  const total = entradas.reduce((suma, entrada) => suma + bloque + entrada.contenido.length + entrada.relleno, 2 * bloque);
+  const tar = new Uint8Array(total);
+  let posicion = 0;
+  for (const {nombre, contenido, relleno} of entradas) {
+    const cabecera = tar.subarray(posicion, posicion + bloque);
+    const escribir = (offset, texto) => cabecera.set(codificador.encode(texto), offset);
+    const octal = (offset, ancho, valor) => escribir(offset, valor.toString(8).padStart(ancho - 1, '0') + '\0');
+    // Cabecera USTAR de archivo regular. Las rutas cortas del ejemplo caben en el campo de nombre.
+    escribir(0, nombre);
+    octal(100, 8, 0o644);
+    octal(108, 8, 0);
+    octal(116, 8, 0);
+    octal(124, 12, contenido.length);
+    octal(136, 12, 0);
+    escribir(156, '0');
+    escribir(257, 'ustar\0');
+    escribir(263, '00');
+    // La suma de la cabecera se calcula con el propio campo de suma relleno de espacios.
+    cabecera.fill(32, 148, 156);
+    const suma = cabecera.reduce((acumulado, byte) => acumulado + byte, 0);
+    escribir(148, suma.toString(8).padStart(6, '0') + '\0 ');
+    tar.set(contenido, posicion + bloque);
+    posicion += bloque + contenido.length + relleno;
+  }
+  return {tar, entradas};
+}
+
+function mostrarTamanosTar(entradas, tar, gzip) {
+  const filas = entradas.map(({nombre, contenido}) => [nombre, contenido.length]);
+  const contenidoTotal = entradas.reduce((suma, {contenido}) => suma + contenido.length, 0);
+  filas.push(['Contenido total sin agrupar', contenidoTotal], ['TAR completo', tar.length]);
+  if (gzip) filas.push(['TAR.GZ completo', gzip.length]);
+  const numero = new Intl.NumberFormat('es-ES');
+  el('filas-tar').replaceChildren(...filas.map(([nombre, bytes]) => {
+    const fila = document.createElement('tr');
+    const etiqueta = document.createElement('th');
+    const valor = document.createElement('td');
+    etiqueta.scope = 'row';
+    etiqueta.textContent = nombre;
+    valor.textContent = numero.format(bytes);
+    fila.append(etiqueta, valor);
+    return fila;
+  }));
+}
+
+function enlazarPaquete(id, bytes, tipo) {
+  const enlace = el(id);
+  if (enlace.href.startsWith('blob:')) URL.revokeObjectURL(enlace.href);
+  enlace.href = URL.createObjectURL(new Blob([bytes], {type: tipo}));
+  enlace.hidden = false;
+}
+
+el('generar-tar').addEventListener('click', async () => {
+  const boton = el('generar-tar');
+  const estadoTar = el('estado-tar');
+  boton.disabled = true;
+  el('resultado-tar').hidden = true;
+  el('descargar-tar-gz').hidden = true;
+  estadoTar.textContent = 'Creando el paquete de ejemplo…';
+  try {
+    const {tar, entradas} = crearEjemploTar(proyectoDemo);
+    enlazarPaquete('descargar-tar', tar, 'application/x-tar');
+    mostrarTamanosTar(entradas, tar);
+    el('resultado-tar').hidden = false;
+    if (!compatible) {
+      estadoTar.textContent = 'TAR listo. Este navegador no dispone de la función de GZIP.';
+      return;
+    }
+    const gzip = await transformarGzip(tar, new CompressionStream('gzip'));
+    const restaurado = await transformarGzip(gzip, new DecompressionStream('gzip'));
+    if (!mismosBytes(tar, restaurado)) throw new Error('El TAR recuperado difiere.');
+    enlazarPaquete('descargar-tar-gz', gzip, 'application/gzip');
+    mostrarTamanosTar(entradas, tar, gzip);
+    estadoTar.textContent = 'TAR y TAR.GZ listos. Al descomprimir se recupera el mismo TAR byte a byte.';
+  } catch {
+    estadoTar.textContent = 'No se pudo completar la generación o la comprobación de los paquetes.';
+  } finally {
+    boton.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
