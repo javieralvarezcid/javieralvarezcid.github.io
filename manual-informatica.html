@@ -18,6 +18,7 @@ figure img{display:block;width:100%;height:auto}.galeria img{height:13rem;object
 figcaption{padding:.65rem .8rem;font-size:.92rem}details{margin:.75rem 0}summary{cursor:pointer;font-weight:650}
 table{width:100%;border-collapse:collapse;text-align:left;background:var(--panel)}caption{text-align:left;font-weight:650;margin-bottom:.3rem}th,td{border-bottom:1px solid var(--line);padding:.5rem;vertical-align:top}
 form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-radius:.5rem;max-width:42rem}label{display:block;margin:.5rem 0 .2rem}input,button{font:inherit;padding:.45rem .6rem;border:1px solid #637d70;border-radius:.3rem}input{width:min(100%,14rem)}button{display:block;background:var(--green);color:white;margin:.8rem 0;cursor:pointer}output{display:block;font-weight:650}
+.etapas{counter-reset:etapa;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;padding:0}.etapas>li{counter-increment:etapa;background:var(--panel);border:1px solid var(--line);border-radius:.65rem;padding:1rem 1.15rem;scroll-margin-top:1rem}.etapas h3{margin:0 0 .65rem}.etapas h3::before{content:counter(etapa) ". "}.etapas p{margin:.5rem 0}.etapas ol{padding-inline-start:1.45rem}.etapas ol li+li{margin-top:.2rem}
 </style>
 </head>
 <body>
@@ -26,14 +27,65 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <header><h1>Manual de informática desde cero</h1><p>Un recorrido para entender cómo funciona un ordenador, aprender a programar y aplicar lo aprendido a sistemas reales. Cada capítulo parte de una pregunta, explica los conceptos con ejemplos y enlaza las prácticas que permiten comprobarlos.</p></header>
 <section id="itinerario">
 <h2>Itinerario de lectura</h2>
-<ol class="ruta">
-<li><strong>Historia y primeras ideas.</strong> Empieza por <a href="#historia">cómo pasamos de equipos de sala al PC</a>.</li>
-<li><strong>Matemáticas, lógica y electrónica.</strong> Empieza por <a href="bits-y-sistemas-de-numeracion.html">bits y sistemas de numeración</a>. Consulta también <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> (unidades, fracciones y porcentajes) y sigue con <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (variables y ecuaciones). Ambos libros de OpenStax son gratuitos y están en inglés. Después prueba <a href="logica-proposicional.html">lógica proposicional</a> y <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a>. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science, del MIT</a>, amplía lógica, demostraciones y grafos.</li>
-<li><strong>Hardware, de la arquitectura al montaje.</strong> <a href="hardware.html">Abre el mapa de hardware</a> y elige una pieza para leer su capítulo ilustrado.</li>
-<li><strong>Información y multimedia.</strong> Sigue cómo se guardan las <a href="imagenes-digitales.html">imágenes</a>, el <a href="audio-digital.html">sonido</a> y el <a href="video-digital.html">vídeo</a>. Practica después con la <a href="compresion-de-datos.html">compresión de datos</a> y la <a href="codificacion-huffman.html">codificación de Huffman</a>. Continúa con la <a href="compresion-lz77.html">ventana deslizante de LZ77</a> y prueba los formatos <a href="formatos-compresion.html">ZIP, GZIP y TAR</a>. Practica también la <a href="comprobacion-de-archivos.html">comprobación de archivos y copias</a>.</li>
-<li><strong>Programación, de los primeros programas a las aplicaciones.</strong> Practica variables, condiciones, bucles y funciones con los <a href="primeros-programas.html">primeros programas en Visual Basic</a>. Continúa con <a href="informatica-gestion-umh.html#programacion">C y Java</a>, y después con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a>. <a href="https://cs50.harvard.edu/x/">CS50x</a> ofrece un curso abierto que conecta programación, algoritmos, bases de datos y web.</li>
-<li><strong>Web y datos.</strong> Recorre HTML para estructurar, CSS para presentar y JavaScript para añadir comportamiento con <a href="https://developer.mozilla.org/es/docs/Learn_web_development">MDN</a>. Sigue con <a href="apache-mysql.html">Apache y MySQL</a> y <a href="informatica-gestion-umh.html#sql">consultas SQL</a>.</li>
-<li><strong>Sistemas y especialización.</strong> Pasa a <a href="informatica-gestion-umh.html#memoria-virtual">memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">redes</a>, <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a> y <a href="cuaderno-ciberseguridad.html">ciberseguridad y forense</a>. El <a href="tfm-auditoria.html">caso de auditoría</a> reúne alcance, evidencias y plan de mejora.</li>
+<p>Empieza por la primera etapa si partes de cero. Cada etapa indica qué conviene saber antes, qué vas a practicar y en qué orden leer sus capítulos. Al final de cada capítulo puedes seguir al siguiente o volver al anterior.</p>
+<p><a href="#historia">Empezar por la historia</a> · <a href="index.html">Consultar el mapa por temas</a></p>
+<ol class="etapas">
+<li id="etapa-historia">
+<h3>Historia y primeras ideas</h3>
+<p><strong>Antes de empezar.</strong> Puedes empezar aquí sin conocimientos previos.</p>
+<p>Sigue el paso de los ordenadores de sala al PC y distingue el equipo físico del programa que ejecuta.</p>
+<ol><li><a href="#historia">De la sala de ordenadores al PC</a></li></ol>
+
+</li>
+<li id="etapa-fundamentos">
+<h3>Numeración, lógica y electrónica</h3>
+<p><strong>Antes de empezar.</strong> Para los ejercicios basta con sumar y multiplicar. Las lecturas de apoyo repasan potencias, fracciones y ecuaciones.</p>
+<p>Lee un número binario, prueba una tabla de verdad y sigue una suma dentro de una CPU.</p>
+<ol><li><a href="bits-y-sistemas-de-numeracion.html">Bits y sistemas de numeración</a></li><li><a href="logica-proposicional.html">Tablas de verdad</a></li><li><a href="estructura-computadores.html">De las puertas lógicas a una CPU</a></li></ol>
+<details><summary>Lecturas y prácticas de apoyo</summary><p><a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a> y <a href="https://openstax.org/details/books/elementary-algebra-2e">Elementary Algebra 2e</a> (gratuitos, en inglés), <a href="informatica-gestion-umh.html#circuito-rc">circuitos RC</a> y <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/">Mathematics for Computer Science del MIT</a>.</p></details>
+</li>
+<li id="etapa-hardware">
+<h3>Hardware y montaje</h3>
+<p><strong>Antes de empezar.</strong> Conviene saber qué hace la CPU e identificar las unidades de almacenamiento.</p>
+<p>Identifica las piezas de un PC y comprueba su compatibilidad antes del montaje.</p>
+<ol><li><a href="hardware.html">Árbol de componentes</a></li><li><a href="montaje.html">Montaje de un PC desde cero</a></li></ol>
+
+</li>
+<li id="etapa-informacion">
+<h3>Archivos, multimedia y compresión</h3>
+<p><strong>Antes de empezar.</strong> Repasa bits, bytes y hexadecimal si tienes dudas sobre las unidades.</p>
+<p>Entiende cómo se representan los datos, cómo se comprimen y qué puedes comprobar al recuperar una copia.</p>
+<ol><li><a href="bytes-y-texto.html">Del texto a los bytes</a></li><li><a href="imagenes-digitales.html">Imágenes digitales</a></li><li><a href="audio-digital.html">Sonido digital</a></li><li><a href="video-digital.html">Vídeo digital</a></li><li><a href="compresion-de-datos.html">Compresión y RLE</a></li><li><a href="codificacion-huffman.html">Codificación de Huffman</a></li><li><a href="compresion-lz77.html">Ventana deslizante de LZ77</a></li><li><a href="formatos-compresion.html">ZIP, GZIP y TAR</a></li><li><a href="comprobacion-de-archivos.html">Comprobar archivos y copias</a></li></ol>
+
+</li>
+<li id="etapa-programacion">
+<h3>Primeros programas</h3>
+<p><strong>Antes de empezar.</strong> Repasa las condiciones de la etapa de lógica. Puedes empezar por las versiones interactivas en el navegador.</p>
+<p>Practica variables, condiciones, bucles y funciones con ejercicios en Visual Basic, C y Java.</p>
+<ol><li><a href="primeros-programas.html">Primeros programas en Visual Basic</a></li><li><a href="informatica-gestion-umh.html#programacion">Programación en C y Java</a></li></ol>
+<details><summary>Lecturas y prácticas de apoyo</summary><p><a href="https://docs.python.org/es/3/tutorial/">Tutorial oficial de Python</a> y <a href="https://cs50.harvard.edu/x/">Curso abierto CS50x</a>.</p></details>
+</li>
+<li id="etapa-web-datos">
+<h3>Web y bases de datos</h3>
+<p><strong>Antes de empezar.</strong> Conviene manejar variables y distinguir un archivo de código de los datos que procesa.</p>
+<p>Consulta tablas relacionadas en SQLite y pasa a un catálogo servido por Apache con MySQL.</p>
+<ol><li><a href="bases-datos-prestamos.html">Consultas SQL con SQLite</a></li><li><a href="apache-mysql.html">Apache y MySQL</a></li></ol>
+<details><summary>Lecturas y prácticas de apoyo</summary><p><a href="https://developer.mozilla.org/es/docs/Learn_web_development">HTML, CSS y JavaScript en MDN</a> y <a href="servidores-web.html">Servidores web</a>.</p></details>
+</li>
+<li id="etapa-sistemas-redes">
+<h3>Sistemas y redes</h3>
+<p><strong>Antes de empezar.</strong> Vuelve al binario antes de calcular máscaras IPv4. Para memoria virtual, repasa RAM y almacenamiento.</p>
+<p>Divide una red en subredes y sigue la decisión de encaminamiento de un paquete.</p>
+<ol><li><a href="vlsm.html">Subredes IPv4 y VLSM</a></li><li><a href="encaminamiento-ipv4.html">Encaminamiento IPv4</a></li></ol>
+<details><summary>Lecturas y prácticas de apoyo</summary><p><a href="informatica-gestion-umh.html#memoria-virtual">Memoria virtual</a>, <a href="informatica-gestion-umh.html#redes">prácticas de redes</a> y <a href="informatica-gestion-umh.html#antirrebote">sistemas embebidos</a>.</p></details>
+</li>
+<li id="etapa-seguridad">
+<h3>Ciberseguridad, forense y auditoría</h3>
+<p><strong>Antes de empezar.</strong> Conviene haber practicado con archivos y copias y entender los servicios de red básicos.</p>
+<p>Revisa cómo se documentan y verifican controles y termina con el caso sintético del TFM.</p>
+<ol><li><a href="cuaderno-ciberseguridad.html">Cuaderno de ciberseguridad y forense</a></li><li><a href="tfm-auditoria.html">Caso de auditoría del TFM</a></li></ol>
+
+</li>
 </ol>
 </section>
 <section id="historia">
@@ -46,6 +98,7 @@ form{padding:1rem;border:1px solid var(--line);background:var(--panel);border-ra
 <li><strong>1971 · Intel 4004.</strong> El microprocesador integró las funciones de la CPU en un chip. <a href="https://www.computerhistory.org/revolution/artifact/285/2285">Vídeo del Computer History Museum</a></li>
 <li><strong>1981 · IBM PC 5150.</strong> La unidad de sobremesa alojaba la placa, la fuente, las unidades y las tarjetas de expansión. Este modelo conecta la historia de la CPU con la evolución de las cajas. <a href="https://www.ibm.com/history/personal-computer">Historia del IBM PC</a></li>
 </ul>
+<nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="manual-informatica.html#etapa-historia">Ver esta etapa en el itinerario</a></li><li><a href="bits-y-sistemas-de-numeracion.html" rel="next">Siguiente · Bits y sistemas de numeración</a></li></ul></nav>
 </section>
 <section id="hardware"><h2>Hardware</h2><p><a href="hardware.html">Ir al árbol de componentes</a>. Cada capítulo tiene su propia dirección y sirve también como referencia para una consulta rápida.</p><details><summary>Enlaces a los capítulos de hardware</summary><ul><li id="placas-base"><a href="hardware-placas-base.html">Placas base</a></li><li id="cpu"><a href="hardware-cpu.html">Procesadores</a></li><li id="memoria-ram"><a href="hardware-memoria-ram.html">Memoria RAM</a></li><li id="discos-hdd"><a href="hardware-discos-hdd.html">Discos duros HDD</a></li><li id="unidades-ssd"><a href="hardware-unidades-ssd.html">Unidades SSD</a></li><li id="medios-extraibles"><a href="hardware-medios-extraibles.html">Medios extraíbles</a></li><li id="tarjetas-graficas"><a href="hardware-tarjetas-graficas.html">Tarjetas gráficas</a></li><li id="monitores"><a href="hardware-monitores.html">Monitores</a></li><li id="tarjetas-sonido"><a href="hardware-tarjetas-sonido.html">Sonido</a></li><li id="tarjetas-red"><a href="hardware-tarjetas-red.html">Tarjetas de red</a></li><li id="tarjetas-expansion"><a href="hardware-tarjetas-expansion.html">Tarjetas de expansión</a></li><li id="fuentes-alimentacion"><a href="hardware-fuentes-alimentacion.html">Fuentes de alimentación</a></li><li id="refrigeracion"><a href="hardware-refrigeracion.html">Refrigeración</a></li><li id="cajas"><a href="hardware-cajas.html">Cajas y chasis</a></li><li id="montaje-hardware"><a href="hardware-cajas.html">Montaje y cajas</a></li></ul></details></section>
 </main>
