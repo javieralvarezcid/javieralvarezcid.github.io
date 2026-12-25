@@ -34,6 +34,14 @@ footer { margin-top: 2rem; }
 .casos-defensivos dt { font-weight: 650; }
 .casos-defensivos dd { margin: 0 0 .4rem; overflow-wrap: anywhere; }
 .casos-defensivos p { margin: .45rem 0 0; }
+.incidente-form label { display: block; font-weight: 650; margin-top: .75rem; }
+.incidente-form select { width: 100%; }
+.incidente-form select, .incidente-form button { min-height: 2.75rem; font: inherit; padding: .4rem .65rem; border: 1px solid #124e7c; border-radius: .35rem; background: white; color: inherit; }
+.incidente-form button { cursor: pointer; }
+.incidente-form button[type="submit"] { background: #124e7c; color: white; }
+.incidente-form :focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.acciones-incidente { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
+#estado-incidente { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -49,6 +57,7 @@ footer { margin-top: 2rem; }
 <li><a href="#software">Seguridad del software</a></li>
 <li><a href="#blockchain">Sistemas de Blockchain</a></li>
 <li><a href="#forense">Análisis Forense Informático</a></li>
+<li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
@@ -235,6 +244,57 @@ footer { margin-top: 2rem; }
 <h3>Qué me llevo</h3><p>Dos eventos en el mismo segundo pueden orientar una hipótesis. Comprobar la secuencia real exige revisar relojes y contexto.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/analisis-forense">Abrir Análisis Forense Informático</a></p>
 </section>
+<section id="respuesta-incidentes" aria-labelledby="t-respuesta-incidentes">
+<h2 id="t-respuesta-incidentes">Respuesta a incidentes</h2>
+<p>Una alerta indica que algo merece revisión. Para decidir si ha ocurrido un incidente y qué hacer, separo los hechos, las hipótesis y las acciones. Así puedo contener el daño y conservar información suficiente para explicar después la decisión.</p>
+<h3>Caso ficticio · Una carpeta compartida deja de funcionar</h3>
+<p>La carpeta de administración contiene documentación de trabajo. Una estación tiene un permiso de escritura más amplio del necesario. Cada hora se conserva una copia con acceso separado. Las horas y los registros de este caso son sintéticos.</p>
+<ol>
+<li><strong>09:02 UTC.</strong> El monitor del servidor detecta cambios masivos de nombre. La alerta por sí sola puede corresponder a una tarea legítima.</li>
+<li><strong>09:04 UTC.</strong> El registro del servidor vincula los cambios con una estación. El responsable confirma que no había un proceso de renombrado previsto y que ya hay documentos ilegibles.</li>
+<li><strong>09:06 UTC.</strong> Los cambios continúan. El servidor guarda registros por separado y existe una copia anterior al primer cambio observado. Aún hay que probar si puede recuperarse.</li>
+</ol>
+<h3>Tomar y comprobar las decisiones</h3>
+<form id="form-incidente" class="incidente-form">
+<label for="incidente-evaluar">¿Qué sé a las 09:04?</label>
+<select id="incidente-evaluar" required>
+<option value="">Elige una interpretación</option>
+<option value="prematura" data-explicacion="Los registros identifican una estación y una sesión. Hace falta evidencia adicional para atribuir la acción a una persona o identificar la causa.">Puedo atribuir el incidente al titular de la cuenta.</option>
+<option value="justificada" data-explicacion="La alerta se corrobora con los registros y con los documentos ilegibles. Hay impacto observado en la carpeta y la causa sigue por investigar.">Hay un incidente en la carpeta. La causa sigue por investigar.</option>
+<option value="insuficiente" data-explicacion="Aunque la alerta inicial era ambigua, el registro y la confirmación del responsable aportan indicios adicionales y un impacto observado.">Solo tengo la alerta inicial.</option>
+</select>
+<label for="incidente-contener">¿Qué hago si siguen cambiando archivos?</label>
+<select id="incidente-contener" required>
+<option value="">Elige una medida de contención</option>
+<option value="justificada" data-explicacion="El acceso desde la estación es el alcance inicial que respaldan los registros. Compruebo si cesan los cambios y amplío la contención si encuentro otros equipos afectados.">Restringir el acceso de la estación afectada y verificar si cesan los cambios.</option>
+<option value="prematura" data-explicacion="Restaurar sobre una ruta con cambios activos puede exponer inmediatamente la copia recuperada.">Restaurar la carpeta mientras continúan los cambios.</option>
+<option value="insuficiente" data-explicacion="La adquisición de evidencia debe coordinarse con la contención. Aplazarla aquí permite que continúe el daño observado.">Esperar a que termine todo el análisis antes de contener.</option>
+</select>
+<label for="incidente-preservar">¿Qué guardo para reconstruir lo ocurrido?</label>
+<select id="incidente-preservar" required>
+<option value="">Elige cómo preservar la evidencia</option>
+<option value="insuficiente" data-explicacion="Una captura es una referencia visual. Los registros de origen y su contexto permiten volver a contrastar los hechos.">Guardar solo una captura del aviso del monitor.</option>
+<option value="prematura" data-explicacion="Un reinicio puede destruir información volátil y cambiar el estado que se quiere documentar. La adquisición depende del alcance y de la autorización.">Reiniciar la estación para recoger los datos después.</option>
+<option value="justificada" data-explicacion="Una copia compuesta de registros pertinentes, horas de origen y procedencia permite volver a la evidencia. La adquisición de fuentes adicionales se coordina sin retrasar la contención.">Conservar los registros pertinentes, sus horas y procedencia.</option>
+</select>
+<label for="incidente-recuperar">¿Cuándo recupero el servicio?</label>
+<select id="incidente-recuperar" required>
+<option value="">Elige una medida de recuperación</option>
+<option value="insuficiente" data-explicacion="La fecha de la copia aporta contexto. Hace falta comprobar su contenido y la capacidad de abrir los ficheros recuperados.">Dar por recuperable la copia porque su fecha es anterior.</option>
+<option value="justificada" data-explicacion="La restauración aislada permite verificar una muestra esperada. Antes de reabrir, corrijo el permiso excesivo, reviso el alcance y compruebo que los cambios no reaparecen.">Restaurar aparte, verificar los documentos y corregir los permisos antes de reabrir.</option>
+<option value="prematura" data-explicacion="Cerrar la alerta sin probar el servicio deja pendientes la recuperación y la comprobación de la causa o del alcance.">Cerrar la alerta en cuanto deje de aparecer.</option>
+</select>
+<div class="acciones-incidente"><button type="submit">Revisar decisiones</button><button type="reset">Reiniciar caso</button></div>
+</form>
+<noscript><p>El caso se puede leer sin JavaScript. Actívalo para contrastar tus decisiones con las explicaciones.</p></noscript>
+<p id="estado-incidente" role="status" aria-live="polite"></p>
+<ol id="explicaciones-incidente" aria-label="Explicación de las decisiones"></ol>
+<h3>Qué queda apuntado para después</h3>
+<p>Registro quién autorizó la contención, qué cambió y a qué hora. Para la recuperación comparo qué volvió y cuánto tardó. Para la mejora, reviso por qué la estación tenía ese permiso y compruebo con una cuenta de prueba que escribir fuera de su cometido queda denegado. En este caso, la causa inicial sigue abierta.</p>
+<p>La demo usa un supuesto cerrado. La preservación, la contención y la recuperación pueden solaparse en una respuesta real y dependen del impacto, el alcance y la autorización.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST · Respuesta a incidentes</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST · Planificación de contingencia</a>.</p>
+<p><a href="#forense">Volver a evidencia y cronología forense</a> · <a href="#sqlite">Ver el ensayo de restauración</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/cuaderno-ciberseguridad.html">Consultar el código en GitHub</a> · <a id="descargar-html" href="cuaderno-ciberseguridad.html" download="cuaderno-ciberseguridad.html">Descargar el cuaderno HTML</a><span id="estado-descarga" role="status"></span>.</p>
+</section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing</h2>
 <h3 id="cloud-temas">Temas y comprobaciones</h3>
@@ -329,4 +389,59 @@ footer { margin-top: 2rem; }
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="encaminamiento-ipv4.html" rel="prev">Anterior · Encaminamiento IPv4</a></li><li><a href="manual-informatica.html#etapa-seguridad">Ver esta etapa en el itinerario</a></li><li><a href="tfm-auditoria.html" rel="next">Siguiente · Caso de auditoría del TFM</a></li></ul></nav>
-</main></body></html>
+</main><script>
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+function iniciarRespuesta() {
+  const form = document.getElementById('form-incidente');
+  const estado = document.getElementById('estado-incidente');
+  const explicaciones = document.getElementById('explicaciones-incidente');
+  const pasos = [...form.querySelectorAll('select')];
+
+  function borrarResultado() {
+    estado.textContent = '';
+    explicaciones.replaceChildren();
+  }
+
+  form.addEventListener('change', borrarResultado);
+  form.addEventListener('reset', borrarResultado);
+  form.addEventListener('submit', evento => {
+    evento.preventDefault();
+    borrarResultado();
+    if (pasos.some(campo => !campo.value)) {
+      estado.textContent = 'Completa las cuatro decisiones.';
+      return;
+    }
+    const aciertos = pasos.filter(campo => campo.value === 'justificada').length;
+    estado.textContent = aciertos + ' de ' + pasos.length + ' decisiones respaldadas por la evidencia del caso.';
+    for (const campo of pasos) {
+      const eleccion = campo.selectedOptions[0];
+      const detalle = document.createElement('li');
+      detalle.textContent = campo.labels[0].textContent + ' — ' + eleccion.dataset.explicacion;
+      explicaciones.append(detalle);
+    }
+  });
+}
+iniciarRespuesta();
+
+// Descargo el HTML original para poder abrirlo después sin conexión.
+const enlaceHtml = document.getElementById('descargar-html');
+enlaceHtml.addEventListener('click', async evento => {
+    evento.preventDefault();
+    const estado = document.getElementById('estado-descarga');
+    estado.textContent = '';
+    try {
+        const respuesta = await fetch(enlaceHtml.href);
+        if (!respuesta.ok) throw new Error('No se pudo leer el archivo.');
+        const url = URL.createObjectURL(await respuesta.blob());
+        const archivo = document.createElement('a');
+        archivo.href = url;
+        archivo.download = enlaceHtml.download;
+        archivo.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+        estado.textContent = 'Para guardar esta copia, usa Guardar página en el navegador.';
+    }
+});
+</script>
+</body></html>
