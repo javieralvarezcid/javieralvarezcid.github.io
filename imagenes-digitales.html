@@ -9,17 +9,34 @@
 <link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
 <style>
 main{max-width:56rem}.taller{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;align-items:start;max-width:40rem}.pixeles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;max-width:18rem}.pixeles button{margin:0;aspect-ratio:1;min-height:44px;padding:0;border:1px solid #536a60}.muestra{display:block;width:9rem;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid #607c71;border-radius:.25rem}.datos{margin-top:.65rem;background:var(--panel);border-left:4px solid var(--green);padding:.55rem .75rem;max-width:42rem;overflow-wrap:anywhere}.datos span{display:block}.cajas-color{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;max-width:31rem}.cajas-color div{padding:.35rem .5rem;background:var(--panel);border:1px solid var(--line);border-radius:.3rem}.cajas-color dd{margin:0}.error{color:#8f2f24}input[type=color]{height:44px;padding:.2rem;width:5rem}.offline{font-size:.92rem}
+.comparador-imagenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}.comparador-imagenes[hidden]{display:none}.comparador-imagenes figure{margin:0;min-width:0}.comparador-imagenes img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.3rem;image-rendering:pixelated}.comparador-imagenes figcaption{margin-top:.45rem}.comparador-imagenes figcaption p{margin:.25rem 0}.ajustes-imagen{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:end}.ajustes-imagen button{margin:0}.ajustes-imagen select{width:100%}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="bytes-y-texto.html">Del texto a los bytes</a></li><li><a href="#editor">Editor de píxeles</a></li><li><a href="#calculo">Calculadora</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="bytes-y-texto.html">Del texto a los bytes</a></li><li><a href="#editor">Editor de píxeles</a></li><li><a href="#calculo">Calculadora</a></li><li><a href="#formatos">PNG y JPEG</a></li></ul></nav>
 <main id="contenido">
-<header><h1>Imágenes digitales</h1><p>Una imagen de mapa de bits es una cuadrícula de muestras de color. En este capítulo puedes pintar una cuadrícula de 4 × 4, exportarla como PNG y comparar los bytes de ese archivo con los que ocuparían sus colores sin comprimir.</p></header>
+<header><h1>Imágenes digitales</h1><p>Una imagen de mapa de bits es una cuadrícula de muestras de color. Pinta una cuadrícula de 4 × 4 para ver cómo se guardan sus colores. Después cambia la resolución y la calidad de exportación de una misma imagen y compara cuánto ocupan el PNG y el JPEG.</p></header>
 <section><h2>Qué hay dentro de un píxel</h2><p>La resolución cuenta cuántas muestras hay a lo ancho y a lo alto. Una imagen de 1920 × 1080 contiene 2&nbsp;073&nbsp;600 píxeles. En el modelo RGB, cada píxel tiene componentes roja, verde y azul. Con ocho bits por componente, cada valor va de 0 a 255 y entre las tres componentes se usan 24 bits por píxel.</p><figure class="esquema"><dl class="cajas-color"><div><dt>Rojo</dt><dd>255 · FF</dd></div><div><dt>Verde</dt><dd>128 · 80</dd></div><div><dt>Azul</dt><dd>0 · 00</dd></div></dl><figcaption><strong>Un píxel naranja, <code>#FF8000</code>.</strong> Cada par hexadecimal representa un byte. Rojo, verde y azul pueden combinarse de 256 × 256 × 256 maneras.</figcaption></figure><p>RGBA añade una cuarta componente, alfa. Con ocho bits para ella, 0 significa transparente y 255 opaco. Un valor intermedio deja ver parte del fondo. La cuadrícula del ejercicio pinta colores RGB opacos. El cálculo de más abajo también permite estimar una imagen con alfa.</p></section>
 <section id="editor"><h2>Pinta y guarda una imagen de 4 × 4</h2><p>Elige un color y pulsa una casilla. Su posición y sus tres valores RGB aparecen debajo. Puedes usar el teclado para recorrer las casillas y la barra espaciadora para pintar. La vista de la derecha amplía el resultado. El PNG guarda 4 × 4 píxeles.</p><div class="taller"><div><label for="color">Color para pintar</label><input id="color" type="color" value="#ff8000"><div class="pixeles" role="group" aria-label="Cuadrícula de 4 por 4"><button type="button" data-pixel="0" style="background:#264936" aria-label="Fila 1, columna 1, color #264936"></button><button type="button" data-pixel="1" style="background:#79bfa2" aria-label="Fila 1, columna 2, color #79BFA2"></button><button type="button" data-pixel="2" style="background:#79bfa2" aria-label="Fila 1, columna 3, color #79BFA2"></button><button type="button" data-pixel="3" style="background:#264936" aria-label="Fila 1, columna 4, color #264936"></button><button type="button" data-pixel="4" style="background:#79bfa2" aria-label="Fila 2, columna 1, color #79BFA2"></button><button type="button" data-pixel="5" style="background:#f6c463" aria-label="Fila 2, columna 2, color #F6C463"></button><button type="button" data-pixel="6" style="background:#f6c463" aria-label="Fila 2, columna 3, color #F6C463"></button><button type="button" data-pixel="7" style="background:#79bfa2" aria-label="Fila 2, columna 4, color #79BFA2"></button><button type="button" data-pixel="8" style="background:#79bfa2" aria-label="Fila 3, columna 1, color #79BFA2"></button><button type="button" data-pixel="9" style="background:#f6c463" aria-label="Fila 3, columna 2, color #F6C463"></button><button type="button" data-pixel="10" style="background:#f6c463" aria-label="Fila 3, columna 3, color #F6C463"></button><button type="button" data-pixel="11" style="background:#79bfa2" aria-label="Fila 3, columna 4, color #79BFA2"></button><button type="button" data-pixel="12" style="background:#264936" aria-label="Fila 4, columna 1, color #264936"></button><button type="button" data-pixel="13" style="background:#79bfa2" aria-label="Fila 4, columna 2, color #79BFA2"></button><button type="button" data-pixel="14" style="background:#79bfa2" aria-label="Fila 4, columna 3, color #79BFA2"></button><button type="button" data-pixel="15" style="background:#264936" aria-label="Fila 4, columna 4, color #264936"></button></div><output id="pixel-datos" aria-live="polite" class="datos">Selecciona una casilla.</output><button type="button" id="reiniciar">Restaurar el dibujo inicial</button></div><div><h3>Vista ampliada</h3><canvas id="muestra" width="4" height="4" class="muestra" role="img" aria-label="Vista ampliada del dibujo de 4 por 4 píxeles">Vista del dibujo.</canvas><p class="offline">Los colores se guardan en la resolución original.</p><p><a id="png" download="dibujo-4x4.png" hidden>Descargar PNG de 4 × 4</a></p><p id="peso-png"></p></div></div><noscript><p>Activa JavaScript para pintar y exportar el dibujo. Las explicaciones se pueden leer sin conexión.</p></noscript></section>
 <section id="calculo"><h2>Cuánto ocupa una imagen sin comprimir</h2><p>Multiplica ancho × alto × bits por píxel. Divide entre ocho para pasarlo a bytes. El cálculo supone píxeles empaquetados en un flujo continuo. Si la imagen tiene paleta, cabecera o relleno por fila, esos datos se cuentan aparte.</p><form id="tamano" novalidate><label for="ancho">Ancho en píxeles</label><input id="ancho" type="number" min="1" max="32768" step="1" value="1920"><label for="alto">Alto en píxeles</label><input id="alto" type="number" min="1" max="32768" step="1" value="1080"><label for="profundidad">Bits por píxel</label><select id="profundidad"><option value="1">1 · dos niveles</option><option value="8">8 · 256 niveles o índices</option><option value="24" selected>24 · RGB</option><option value="32">32 · RGBA</option></select><button>Calcular tamaño sin comprimir</button><p id="aviso" class="error" role="alert" hidden></p></form><output class="datos" id="peso" aria-live="polite"></output><details><summary>Repaso · ¿Qué pasa con el tamaño si duplicas ancho y alto?</summary><p>Con la misma profundidad, ocupas cuatro veces más. Si duplicas el ancho y conservas el alto, ocupas el doble.</p></details></section>
-<section><h2>Una imagen en memoria y su archivo</h2><p>Una imagen Full HD en RGB con ocho bits por componente necesita 6&nbsp;220&nbsp;800 bytes de color crudo. Un archivo PNG con esa resolución puede ocupar otra cantidad. PNG comprime sin perder información de la imagen codificada y añade su propia estructura. En un dibujo diminuto, como el de arriba, esa estructura puede hacer que el archivo supere los 48 bytes del RGB crudo.</p><p>JPEG suele reducir más el tamaño de las fotografías a cambio de información de la imagen. Si bajas mucho la calidad, pueden aparecer bloques o perderse detalles. PNG suele encajar bien con capturas, iconos y texto dibujado. Un SVG describe formas y trazos, y el navegador los rasteriza al mostrarlos. Por ello, su tamaño en disco no se calcula multiplicando píxeles.</p><p>Para comparar formatos, exporta la misma escena con dimensiones iguales. Mira el tamaño y amplía una zona con bordes o detalles finos. Pregúntate si tu prioridad es conservar esos bordes, representar transparencia o reducir el archivo.</p></section>
+<section id="formatos"><h2>Comparar PNG y JPEG con la misma imagen</h2>
+<p>Una imagen Full HD en RGB con ocho bits por componente necesita 6&nbsp;220&nbsp;800 bytes de color crudo. El archivo añade su propia estructura y puede comprimir esos datos. PNG conserva los valores de la imagen codificada. JPEG con pérdida aproxima parte de la información. Al bajar el ajuste de calidad, fíjate en el borde de las letras, las líneas finas y los cambios de color.</p>
+<p>Las dos vistas parten del mismo dibujo de prueba, con un degradado, franjas y letras. Cambia primero solo la calidad JPEG. Después cambia la resolución para ver qué ocurre al reducir la cantidad de píxeles de los dos archivos.</p>
+<form id="comparar-formatos" class="ajustes-imagen">
+<div><label for="resolucion-formatos">Resolución de las dos imágenes</label><select id="resolucion-formatos"><option value="320">320 × 192 píxeles</option><option value="160">160 × 96 píxeles</option></select></div>
+<div><label for="calidad-jpeg">Ajuste de calidad JPEG</label><select id="calidad-jpeg"><option value="0.92">Alto (0,92)</option><option value="0.55" selected>Medio (0,55)</option><option value="0.12">Bajo (0,12)</option></select></div>
+<button type="submit">Comparar archivos</button>
+</form>
+<output id="resultado-formatos" class="datos" aria-live="polite"></output>
+<div class="comparador-imagenes" id="vistas-formatos" hidden>
+<figure><img id="muestra-png" width="320" height="192" alt="Versión PNG del patrón con degradado, franjas y texto"><figcaption><strong>PNG</strong><p id="tamano-formato-png"></p><a id="descargar-patron-png" download="patron-imagen.png">Descargar PNG de prueba</a></figcaption></figure>
+<figure><img id="muestra-jpeg" width="320" height="192" alt="Versión JPEG del mismo patrón con degradado, franjas y texto"><figcaption><strong>JPEG</strong><p id="tamano-formato-jpeg"></p><a id="descargar-patron-jpeg" download="patron-imagen.jpg">Descargar JPEG de prueba</a></figcaption></figure>
+</div>
+<noscript><p>Activa JavaScript para generar y comparar los dos archivos.</p></noscript>
+<p>El ajuste de JPEG es un valor que recibe el codificador del navegador. Los bytes se miden en los archivos generados y pueden variar entre navegadores. Este patrón tiene zonas lisas y repetidas que PNG puede comprimir muy bien. Una fotografía con muchos detalles puede dar otra relación de tamaños.</p>
+<details><summary>¿Qué formato elegir para un icono, una foto o un logotipo?</summary><p>Para un icono con fondo transparente o una captura con texto, prueba PNG. Para una foto, compara JPEG a varias calidades y revisa cómo queda en el tamaño al que se verá. Para un logotipo hecho con formas, SVG guarda trazos y el navegador los rasteriza al mostrarlo. <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN · Cómo elegir formato de imagen</a></p></details>
+</section>
 <section><h2>Para ampliar</h2><p>Siguiente capítulo · <a href="audio-digital.html">Sonido digital y audio PCM</a>.</p><ul><li><a href="unidades-de-informacion.html">Unidades de información</a> para pasar de bytes a MB y MiB.</li><li><a href="hardware-tarjetas-graficas.html">Tarjetas gráficas</a> para ver cómo se prepara un fotograma.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN · formatos de imagen</a>.</li><li><a href="https://www.w3.org/TR/png/">W3C · especificación de PNG</a>.</li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/imagenes-digitales.html">Código de la práctica en GitHub</a>.</li></ul></section>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="bytes-y-texto.html" rel="prev">Anterior · Del texto a los bytes</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="audio-digital.html" rel="next">Siguiente · Sonido digital</a></li></ul></nav>
 </main>
@@ -92,6 +109,100 @@ function calcular() {
 el('tamano').addEventListener('submit', evento => { evento.preventDefault(); calcular(); });
 actualizarDibujo();
 calcular();
+
+// Generamos un patrón propio con una transición suave y bordes que dejan ver los artefactos.
+function crearPatron() {
+  const lienzo = document.createElement('canvas');
+  lienzo.width = 320;
+  lienzo.height = 192;
+  const ctx = lienzo.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = '#152e32';
+  ctx.fillRect(0, 0, 320, 192);
+  const degradado = ctx.createLinearGradient(13, 0, 307, 74);
+  degradado.addColorStop(0, '#0f6c91');
+  degradado.addColorStop(0.52, '#47bfa3');
+  degradado.addColorStop(1, '#facc79');
+  ctx.fillStyle = degradado;
+  ctx.fillRect(13, 13, 294, 80);
+
+  ctx.fillStyle = '#fff6db';
+  ctx.fillRect(13, 103, 140, 76);
+  ctx.fillStyle = '#172d29';
+  ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('Bordes', 23, 137);
+  ctx.font = '12px monospace';
+  ctx.fillText('RGB  255 128 0', 23, 161);
+
+  ctx.fillStyle = '#f64162';
+  ctx.fillRect(164, 103, 143, 76);
+  ctx.fillStyle = '#102b47';
+  for (let x = 170; x < 303; x += 4) {
+    ctx.fillRect(x, 109, 1, 62);
+  }
+  ctx.beginPath();
+  ctx.moveTo(167, 174);
+  ctx.lineTo(301, 110);
+  ctx.strokeStyle = '#fff6db';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  return lienzo;
+}
+
+const patron = crearPatron();
+
+function mostrarFormato(formato, url, ancho, alto) {
+  const vista = el('muestra-' + formato);
+  vista.width = ancho;
+  vista.height = alto;
+  vista.src = url;
+  const enlace = el('descargar-patron-' + formato);
+  // La vista usa base64. Para el tamaño y la descarga recuperamos los bytes del archivo.
+  const binario = atob(url.split(',')[1]);
+  const archivo = Uint8Array.from(binario, letra => letra.charCodeAt(0));
+  if (enlace.href.startsWith('blob:')) URL.revokeObjectURL(enlace.href);
+  enlace.href = URL.createObjectURL(new Blob([archivo], {type: 'image/' + formato}));
+  const bytes = archivo.length;
+  el('tamano-formato-' + formato).textContent = numero.format(bytes) + ' B de archivo';
+  return bytes;
+}
+
+function compararFormatos() {
+  const salida = el('resultado-formatos');
+  const vistas = el('vistas-formatos');
+  const ancho = Number(el('resolucion-formatos').value);
+  const alto = ancho * 3 / 5;
+  const calidad = Number(el('calidad-jpeg').value);
+  const lienzo = document.createElement('canvas');
+  lienzo.width = ancho;
+  lienzo.height = alto;
+  const ctx = lienzo.getContext('2d');
+  vistas.hidden = true;
+  if (!patron || !ctx) {
+    salida.textContent = 'Este navegador no puede generar el patrón de prueba.';
+    return;
+  }
+  // Las dos exportaciones salen del mismo lienzo y tienen exactamente la misma resolución.
+  ctx.drawImage(patron, 0, 0, ancho, alto);
+  const png = lienzo.toDataURL('image/png');
+  const jpeg = lienzo.toDataURL('image/jpeg', calidad);
+  if (!jpeg.startsWith('data:image/jpeg;')) {
+    salida.textContent = 'Este navegador no admite la exportación JPEG del comparador.';
+    return;
+  }
+  const bytesPNG = mostrarFormato('png', png, ancho, alto);
+  const bytesJPEG = mostrarFormato('jpeg', jpeg, ancho, alto);
+  const crudo = tamanoCrudo(ancho, alto, 24);
+  salida.textContent = ancho + ' × ' + alto + ' px en ambos archivos · PNG: ' + numero.format(bytesPNG) + ' B · JPEG: ' + numero.format(bytesJPEG) + ' B · RGB crudo: ' + numero.format(crudo.bytes) + ' B.';
+  vistas.hidden = false;
+}
+
+el('comparar-formatos').addEventListener('submit', evento => {
+  evento.preventDefault();
+  compararFormatos();
+});
+compararFormatos();
 </script>
 </body>
 </html>
