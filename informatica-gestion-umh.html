@@ -389,12 +389,29 @@ pre{overflow:auto;padding:.6rem;background:#efefe5}details{margin-top:.65rem}sum
 <p><a href="manuales-y-herramientas.html#c-cpp">C y C++: etapas de compilación, ensamblado y enlazado</a> · <a href="https://adoptium.net/temurin/releases/">Descargar un JDK gratuito para Java</a>.</p>
 <p>Fundamentos de Programación, Metodología de la Programación y Estructura de Datos me sirven de punto de partida. En C uso una estructura y un bucle para valorar existencias. En Java uso una clase que agrupa los datos y un método para calcular el importe. Son programas de terminal con un inventario pequeño.</p>
 <form id="valor"><label for="unidades">Unidades de cable</label><input id="unidades" type="number" value="8" min="0" max="1000" required><button>Calcular valor del inventario</button><output aria-live="polite"></output></form>
-<p>Prueba 8 cables a 3,50 € y 4 adaptadores a 6 €. Debes obtener 52 €. Descarga los programas y cambia las unidades dentro del código para repetir la operación.</p>
+<h3>Seguir el cálculo en los dos lenguajes</h3>
+<p>Con 8 cables a 3,50 € y 4 adaptadores a 6 €, los subtotales son 28 € y 24 €. La suma da 52 €. Los programas guardan 350 y 600 céntimos como números enteros y convierten el total a euros al mostrarlo.</p>
+<ol>
+<li><strong>C.</strong> Cada <code>struct Producto</code> reúne las unidades y el precio. El bucle recorre el array, multiplica los dos campos de cada fila y acumula el resultado.</li>
+<li><strong>Java.</strong> Cada objeto <code>Producto</code> reúne los mismos datos. Su método <code>valor()</code> hace la multiplicación y el bucle suma lo que devuelve cada objeto.</li>
+</ol>
+<h3>Compilar y ejecutar</h3>
+<p>Guarda los dos archivos y abre una terminal en la carpeta. La primera orden de C genera el ejecutable. En Java, <code>javac</code> genera los archivos <code>.class</code> y <code>java</code> inicia el programa.</p>
 <pre><code>cc -std=c99 -Wall -Wextra -o inventario inventario.c
 ./inventario
-java Inventario.java</code></pre>
+
+javac Inventario.java
+java Inventario</code></pre>
+<details><summary>Ver las cuatro etapas de C por separado</summary>
+<pre><code>cc -E inventario.c -o inventario.i
+cc -std=c99 -S inventario.i -o inventario.s
+cc -c inventario.s -o inventario.o
+cc inventario.o -o inventario</code></pre>
+<p>El preprocesador expande las directivas, el compilador produce ensamblador, el ensamblador escribe el objeto y el enlazador genera el ejecutable. GCC permite detenerse en cada etapa para examinar el archivo resultante. <a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html">Manual de etapas de GCC</a>.</p>
+</details>
+<p><strong>Prueba.</strong> Introduce 10 cables en la demo. Cambia también <code>{8, 350}</code> por <code>{10, 350}</code> en C y <code>new Producto(8, 350)</code> por <code>new Producto(10, 350)</code> en Java. Repite los comandos y comprueba que las tres versiones dan 59 €.</p>
 <nav aria-label="Herramientas de programación"><a href="https://gcc.gnu.org/onlinedocs/">GCC</a><a href="https://dev.java/learn/">JDK y guía de Java</a><button type="button" data-source="inventario.c">Descargar C</button><button type="button" data-source="Inventario.java">Descargar Java</button></nav>
-<p><strong>Límite.</strong> El HTML reproduce el cálculo en JavaScript. Los dos archivos descargables son los programas originales de esta reconstrucción. La orden de Java requiere JDK 11 o posterior.</p>
+<p><strong>Alcance.</strong> La demo calcula en JavaScript y permite variar las unidades de cable. Los archivos descargables ejecutan el ejemplo fijo en una terminal. Con un JDK 11 o posterior también puedes ejecutar <code>java Inventario.java</code> directamente. <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Guía del lanzador de Java</a>.</p>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="primeros-programas.html" rel="prev">Anterior · Primeros programas en Visual Basic</a></li><li><a href="manual-informatica.html#etapa-programacion">Ver esta etapa en el itinerario</a></li><li><a href="bases-datos-prestamos.html" rel="next">Siguiente · Consultas SQL con SQLite</a></li></ul></nav>
 </details>
 <details id="cliente-servidor"><summary>Programación cliente-servidor · Un catálogo por TCP en Java</summary>
