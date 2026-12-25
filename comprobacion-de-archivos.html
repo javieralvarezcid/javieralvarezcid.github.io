@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
 <style>
 main{max-width:56rem}.prueba{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf;border-radius:.75rem;background:var(--panel,#fffdf6)}.prueba fieldset{margin-inline:0;padding:.65rem .85rem}.prueba label{display:flex;align-items:center;gap:.45rem;min-height:44px;margin:0}.prueba label input{width:auto;margin:0}.prueba legend,.prueba dt{font-weight:bold}.prueba dd{margin:0 0 .6rem}.prueba button{min-height:44px}.prueba :focus-visible{outline:3px solid #2d725f;outline-offset:3px}
+#archivos-locales .archivo-copia{display:grid;gap:.25rem;justify-items:start;margin-bottom:.6rem}#archivos-locales input[type=file]{width:100%;min-width:0}#archivos-locales .acciones-copia{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}#archivos-locales button{margin:0}#resultado-local{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="formatos-compresion.html">ZIP, GZIP y TAR</a></li><li><a href="#prueba">Laboratorio</a></li></ul></nav>
+<nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="formatos-compresion.html">ZIP, GZIP y TAR</a></li><li><a href="#prueba">Pruebas GZIP</a></li><li><a href="#archivos-locales">Comparar archivos</a></li></ul></nav>
 <main id="contenido">
 <header><h1>Comprobar archivos y copias</h1><p>Al revisar una copia de respaldo, primero compruebo si el archivo se abre. Después compruebo si he recuperado el contenido que esperaba. Cada prueba responde a una pregunta distinta.</p></header>
 <section><h2>Qué comprueba cada prueba</h2>
@@ -38,12 +39,31 @@ main{max-width:56rem}.prueba{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9
 </div>
 <details><summary>Repaso · ¿Puede superarse la primera prueba y fallar la segunda?</summary><p>Sí. El GZIP de otro registro está bien formado y su contenido se recupera. Al compararlo con la referencia, cambia el último carácter.</p></details>
 </section>
+<section id="archivos-locales"><h2>Compara un original con su copia</h2>
+<p>Selecciona los dos archivos o carga un ejemplo. La comparación se hace en tu navegador al pulsar el botón. Los archivos se leen por bloques y el resultado muestra el primer byte que difiere, o dónde termina antes uno de los archivos.</p>
+<div class="prueba">
+<form id="form-comparar-local">
+<div class="archivo-copia"><label for="original-local">Archivo original o de referencia</label><input id="original-local" type="file" required></div>
+<div class="archivo-copia"><label for="copia-local">Archivo restaurado o copia</label><input id="copia-local" type="file" required></div>
+<div class="acciones-copia"><button type="submit" id="comparar-local" disabled>Comparar archivos locales</button><button type="button" id="cancelar-local" disabled>Cancelar comparación</button></div>
+</form>
+<div class="acciones-copia"><button type="button" class="ejemplo-local" data-ejemplo="iguales">Ejemplo con la misma copia</button><button type="button" class="ejemplo-local" data-ejemplo="distintos">Ejemplo con igual tamaño</button><button type="button" class="ejemplo-local" data-ejemplo="corta">Ejemplo con copia más corta</button></div>
+<p id="resultado-local" role="status" aria-atomic="true">Selecciona dos archivos o elige un ejemplo.</p>
+<noscript><p>Activa JavaScript para comparar archivos en el navegador. También puedes usar los comandos del apartado siguiente.</p></noscript>
+</div>
+<p>La posición mostrada empieza en 1 y cuenta bytes. Si un texto lleva tildes o emoji, la posición puede ser distinta de la que ves en el editor. <a href="bytes-y-texto.html">Repasar UTF-8</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob/slice">MDN · Lectura por bloques</a></p>
+</section>
+<section id="restauracion"><h2>Una prueba de restauración completa</h2>
+<ol><li>Elige la copia y registra su fecha, su versión y qué archivos esperas recuperar.</li><li>Restaura en una carpeta de prueba separada. Revisa que aparezcan los archivos y rutas esperados.</li><li>Abre alguna muestra con la aplicación habitual y compárala con el original de referencia si lo conservas. Para una base de datos o un servicio, prueba también una consulta o tarea real.</li><li>Anota cuánto tardó, qué recuperaste y qué quedó pendiente. Repite la prueba cuando cambien el formato, la herramienta o el destino de las copias.</li></ol>
+<p>Un archivo legible es solo una parte de la comprobación. La prueba completa confirma que recuperaste la versión prevista y que puedes usarla. <a href="https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf#page=3">CISA · Guía de copias y pruebas de restauración</a></p>
+</section>
 <section><h2>Comprueba una copia desde el terminal</h2>
 <p>Desde la carpeta con <code>ejemplo.txt.gz</code> y su original <code>ejemplo.txt</code>, puedes hacer las dos comprobaciones con Gzip y <code>cmp</code>. La última orden se ejecuta si las comprobaciones anteriores avanzan sin errores. Usa un nombre de salida libre.</p>
 <pre><code>gzip -t ejemplo.txt.gz &amp;&amp;
   gzip -dc ejemplo.txt.gz &gt; recuperado.txt &amp;&amp;
   cmp ejemplo.txt recuperado.txt</code></pre>
 <p>Si la última orden termina en silencio y con código de salida cero, los dos archivos contienen los mismos bytes. Una comprobación interna correcta solo habla del archivo que abriste. Para saber si abriste la copia esperada, necesitas una referencia independiente.</p>
+<p>Si ya tienes ambos archivos descomprimidos en Windows, ejecuta <code>fc.exe /b ejemplo.txt recuperado.txt</code> en PowerShell o en el símbolo del sistema. <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/fc">Microsoft Learn · Comparación binaria de archivos</a></p>
 </section>
 <section><h2>Para ampliar</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 · Cabecera y cierre GZIP</a></li><li><a href="https://www.gnu.org/software/gzip/manual/gzip.html">Manual público de GNU Gzip</a></li><li><a href="https://www.gnu.org/software/diffutils/manual/html_node/Invoking-cmp.html">Manual de GNU Diffutils · cmp</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/comprobacion-de-archivos.html">Consultar o descargar el código del laboratorio en GitHub</a></li></ul></section>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="formatos-compresion.html" rel="prev">Anterior · ZIP, GZIP y TAR</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="primeros-programas.html" rel="next">Siguiente · Primeros programas en Visual Basic</a></li></ul></nav>
@@ -123,6 +143,86 @@ if (typeof CompressionStream === 'function' && typeof DecompressionStream === 'f
 } else {
   estado.textContent = 'Este navegador no dispone de la función GZIP necesaria para el laboratorio.';
 }
+
+async function compararPorBloques(referencia, copia, signal, bloque = 1024 ** 2) {
+  const longitudComun = Math.min(referencia.size, copia.size);
+  for (let inicio = 0; inicio < longitudComun; inicio += bloque) {
+    signal.throwIfAborted();
+    const fin = Math.min(longitudComun, inicio + bloque);
+    // Leemos la misma zona de ambos archivos y descartamos el bloque tras compararlo.
+    const [a, b] = await Promise.all([
+      referencia.slice(inicio, fin).arrayBuffer(),
+      copia.slice(inicio, fin).arrayBuffer()
+    ]);
+    signal.throwIfAborted();
+    const original = new Uint8Array(a);
+    const restaurado = new Uint8Array(b);
+    const diferencia = diferenciaBytes(original, restaurado);
+    if (diferencia !== -1) return {tipo: 'byte', posicion: inicio + diferencia, original: original[diferencia], copia: restaurado[diferencia]};
+  }
+  signal.throwIfAborted();
+  if (referencia.size !== copia.size) return {tipo: 'longitud', posicion: longitudComun};
+  return {tipo: 'igual'};
+}
+
+const originalLocal = el('original-local');
+const copiaLocal = el('copia-local');
+const compararLocal = el('comparar-local');
+const cancelarLocal = el('cancelar-local');
+const resultadoLocal = el('resultado-local');
+const ejemplosLocales = [...document.querySelectorAll('.ejemplo-local')];
+let comparacionActiva;
+
+function actualizarControlesLocales() {
+  const ocupado = Boolean(comparacionActiva);
+  originalLocal.disabled = copiaLocal.disabled = ocupado;
+  compararLocal.disabled = ocupado || !originalLocal.files.length || !copiaLocal.files.length;
+  cancelarLocal.disabled = !ocupado;
+  for (const botonEjemplo of ejemplosLocales) botonEjemplo.disabled = ocupado;
+}
+
+async function mostrarComparacionLocal(referencia, copia, etiqueta) {
+  comparacionActiva = new AbortController();
+  actualizarControlesLocales();
+  resultadoLocal.textContent = 'Comparando por bloques…';
+  try {
+    const r = await compararPorBloques(referencia, copia, comparacionActiva.signal);
+    const numero = new Intl.NumberFormat('es-ES');
+    const tamanos = 'Original: ' + numero.format(referencia.size) + ' B. Copia: ' + numero.format(copia.size) + ' B. ';
+    const byte = valor => '0x' + valor.toString(16).padStart(2, '0').toUpperCase();
+    let mensaje = 'Coinciden byte a byte.';
+    if (r.tipo === 'byte') {
+      mensaje = 'Primera diferencia en el byte ' + numero.format(r.posicion + 1) + '. Original: ' + byte(r.original) + '. Copia: ' + byte(r.copia) + '.';
+    }
+    if (r.tipo === 'longitud') {
+      const menor = referencia.size < copia.size ? 'El original' : 'La copia';
+      mensaje = 'Coinciden hasta el fin del archivo más corto. ' + menor + ' termina antes del byte ' + numero.format(r.posicion + 1) + '.';
+    }
+    resultadoLocal.textContent = etiqueta + tamanos + mensaje;
+  } catch (error) {
+    resultadoLocal.textContent = error.name === 'AbortError' ? 'Comparación cancelada.' : 'No se pudo leer uno de los archivos.';
+  } finally {
+    comparacionActiva = undefined;
+    actualizarControlesLocales();
+  }
+}
+
+el('form-comparar-local').addEventListener('submit', evento => {
+  evento.preventDefault();
+  const referencia = originalLocal.files[0];
+  const copia = copiaLocal.files[0];
+  if (referencia && copia) mostrarComparacionLocal(referencia, copia, 'Archivos seleccionados. ');
+});
+for (const campo of [originalLocal, copiaLocal]) campo.addEventListener('change', () => {
+  actualizarControlesLocales();
+  resultadoLocal.textContent = 'Comprueba la selección y pulsa Comparar archivos locales.';
+});
+const copiasSinteticas = {iguales: 'lote=08', distintos: 'lote=09', corta: 'lote=0'};
+for (const ejemplo of ejemplosLocales) ejemplo.addEventListener('click', () => {
+  mostrarComparacionLocal(new Blob(['lote=08']), new Blob([copiasSinteticas[ejemplo.dataset.ejemplo]]), 'Ejemplo sintético. ');
+});
+cancelarLocal.addEventListener('click', () => comparacionActiva?.abort());
+actualizarControlesLocales();
 </script>
 </body>
 </html>
