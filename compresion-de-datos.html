@@ -21,15 +21,20 @@
     .rle-panel textarea { box-sizing: border-box; width: 100%; max-width: 36rem; padding: .6rem; color: #17362d; background: #fff; border: 1px solid #426459; }
     .rle-panel dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
     .rle-panel dt { font-weight: bold; }
+      .rle-panel .rle-actions { margin-top: .75rem; }
+    .rle-panel button:disabled { opacity: .6; cursor: default; }
+    .rle-panel output, .rle-panel [role="alert"] { display: block; overflow-wrap: anywhere; }
+    .rle-panel [hidden] { display: none; }
+    .rle-error { color: #8f2f24; }
   </style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="video-digital.html">Vídeo digital</a></li><li><a href="#simulador">Simulador</a></li></ul></nav>
+  <nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#itinerario">Manual desde cero</a></li><li><a href="video-digital.html">Vídeo digital</a></li><li><a href="#simulador">Comprimir</a></li><li><a href="#decodificador-rle">Descomprimir</a></li></ul></nav>
   <main id="contenido">
     <header>
       <h1>Compresión de datos</h1>
-      <p>Al comprimir un archivo, buscamos representar la información en menos espacio. Vamos a medir el ahorro byte a byte con un dibujo pequeño que puedes cambiar.</p>
+      <p>Al comprimir un archivo, buscamos representar la información en menos espacio. Prueba cuándo contar repeticiones ahorra bytes y cuándo los añade. Después reconstruye los datos y comprueba que coinciden.</p>
     </header>
     <section>
       <h2>Qué recupero al abrir el archivo</h2>
@@ -47,7 +52,7 @@
       <h2>Compara dos dibujos de 16 píxeles</h2>
       <p>Las dos muestras tienen ocho píxeles claros y ocho oscuros. El recuento lee cada fila de izquierda a derecha y sigue con la de abajo. Antes de probar los botones, intenta predecir cuál genera menos pares.</p>
       <div class="rle-panel">
-        <div class="rle-actions"><button type="button" id="franjas">Franjas horizontales</button><button type="button" id="columnas">Columnas alternas</button></div>
+        <div class="rle-actions"><button type="button" id="franjas">Franjas horizontales</button><button type="button" id="columnas">Columnas alternas</button><button type="button" id="racha-larga">256 bytes iguales</button></div>
         <div id="dibujo" hidden>
           <p>Activa un píxel para cambiar su valor. Cero representa claro y uno, oscuro.</p>
           <div class="rle-grid" id="pixeles" role="group" aria-label="Dibujo de cuatro filas y cuatro columnas"></div>
@@ -56,29 +61,47 @@
         <p><label for="entrada">Bytes en hexadecimal</label><textarea id="entrada" rows="3" spellcheck="false" maxlength="4096" aria-describedby="entrada-ayuda"></textarea><br><span id="entrada-ayuda">Hasta 512 bytes. Escribe dos dígitos por byte. Puedes separar los bytes con espacios.</span></p>
         <p id="resultado" role="status" aria-atomic="true"></p>
         <dl id="detalle" hidden><dt>Pares RLE en hexadecimal (cantidad y valor)</dt><dd><code id="pares"></code></dd><dt>Bytes recuperados</dt><dd><code id="recuperados"></code></dd></dl>
+        <div class="rle-actions"><button type="button" id="enviar-rle" disabled>Enviar pares al decodificador</button><button type="button" id="descargar-rle" disabled>Descargar pares RLE</button></div>
         <noscript><p>El simulador utiliza JavaScript. Puedes seguir el ejemplo manual de seis bytes de arriba.</p></noscript>
       </div>
       <p>Este ejemplo usa un byte por píxel y mide solo los datos del ejercicio. Si empaqueto los 16 píxeles usando un bit por píxel, los datos originales ocupan dos bytes. Un formato de archivo real también puede necesitar una cabecera con información como el ancho y el alto. Para comparar, mide el tamaño del archivo completo.</p>
     </section>
+    <section id="decodificador-rle">
+      <h2>Reconstruir los bytes a partir de los pares</h2>
+      <p>Escribe un par de bytes por racha. Primero va la cantidad, de <code>01</code> a <code>FF</code>, y después el valor. Aquí la cantidad <code>00</code> es inválida. El ejercicio permite reconstruir hasta 512 bytes.</p>
+      <div class="rle-panel">
+        <form id="form-rle">
+          <label for="entrada-rle">Pares RLE en hexadecimal</label>
+          <textarea id="entrada-rle" rows="3" maxlength="4096" spellcheck="false" aria-describedby="aviso-rle">04 00 02 01</textarea>
+          <div class="rle-actions"><button type="submit">Reconstruir bytes</button><button type="button" id="descargar-recuperados" disabled>Descargar bytes recuperados</button></div>
+          <p id="aviso-rle" class="rle-error" role="alert" hidden></p>
+        </form>
+        <output id="salida-rle" aria-live="polite"></output>
+      </div>
+      <p>La descarga RLE contiene los pares sin cabecera. Los bytes recuperados se guardan como un archivo binario. Puedes abrirlos con un visor hexadecimal como <a href="https://mh-nexus.de/en/hxd/">HxD para Windows</a> y comprobar el contenido byte a byte.</p>
+      <details><summary>¿Qué pasa cuando hay 256 bytes iguales?</summary><p>El contador de un byte solo admite 255. Para 256 copias de <code>7A</code> escribimos <code>FF 7A 01 7A</code>, dos rachas del mismo valor. Prueba ese ejemplo en el simulador y envíalo al decodificador.</p></details>
+      <details><summary>¿Por qué las columnas alternas ocupan el doble?</summary><p>Al recorrerlas por filas, cada píxel cambia de valor respecto al anterior. Resultan 16 rachas de longitud uno y hacen falta dos bytes por cada una. Con franjas horizontales, aparecen dos rachas de ocho y bastan cuatro bytes.</p></details>
+    </section>
     <section>
       <h2>Para ampliar</h2>
-      <p>Siguiente capítulo · <a href="codificacion-huffman.html">Codificación de Huffman</a>.</p>
       <ul>
         <li><a href="https://www.csfieldguide.org.nz/en/chapters/coding-compression/run-length-encoding/">Computer Science Field Guide · Ejemplos de RLE</a></li>
-        <li><a href="https://www.w3.org/TR/png/">W3C · Especificación pública de PNG</a></li>
+        <li>PNG usa DEFLATE, que combina LZ77 y Huffman. <a href="https://www.rfc-editor.org/rfc/rfc1951.html">RFC 1951 · Especificación pública de DEFLATE</a></li>
         <li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/compresion-de-datos.html">Consultar o descargar el código del simulador en GitHub</a></li>
       </ul>
     </section>
   <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="video-digital.html" rel="prev">Anterior · Vídeo digital</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="codificacion-huffman.html" rel="next">Siguiente · Codificación de Huffman</a></li></ul></nav>
 </main>
   <script>
-function leerHex(texto) {
+const maximoOriginal = 512;
+
+function leerHex(texto, maximo = maximoOriginal) {
   const limpio = texto.trim();
   if (!/^(?:[\da-f]{2})+(?:\s+(?:[\da-f]{2})+)*$/i.test(limpio)) {
     throw new Error('Escribe bytes completos en hexadecimal, como 00 01 FF.');
   }
   const octetos = limpio.replace(/\s/g, '').match(/../g);
-  if (octetos.length > 512) throw new Error('El ejemplo admite hasta 512 bytes.');
+  if (octetos.length > maximo) throw new Error('El campo admite hasta ' + maximo + ' bytes.');
   return Uint8Array.from(octetos, octeto => parseInt(octeto, 16));
 }
 
@@ -95,13 +118,23 @@ function comprimir(bytes) {
   return Uint8Array.from(pares);
 }
 
-function descomprimir(pares) {
-  const bytes = [];
-  // El primer byte dice cuántas veces hay que copiar el segundo.
+function descomprimir(pares, limite = maximoOriginal) {
+  if (pares.length % 2 !== 0) throw new Error('Al último par le falta el byte de valor.');
+  let longitud = 0;
+  // Primero contamos el tamaño que se obtendrá antes de reservar memoria para los datos.
   for (let i = 0; i < pares.length; i += 2) {
-    for (let n = 0; n < pares[i]; n++) bytes.push(pares[i + 1]);
+    if (pares[i] === 0) throw new Error('La cantidad de un par debe estar entre 01 y FF.');
+    longitud += pares[i];
   }
-  return Uint8Array.from(bytes);
+  if (longitud > limite) throw new Error('La reconstrucción supera el límite de ' + limite + ' bytes.');
+  const bytes = new Uint8Array(longitud);
+  let inicio = 0;
+  for (let i = 0; i < pares.length; i += 2) {
+    const fin = inicio + pares[i];
+    bytes.fill(pares[i + 1], inicio, fin);
+    inicio = fin;
+  }
+  return bytes;
 }
 
 function hex(bytes) {
@@ -115,6 +148,8 @@ const aviso = porId('dibujo-aviso');
 const detalle = porId('detalle');
 const resultado = porId('resultado');
 let actuales;
+let paresActuales;
+let bytesReconstruidos;
 
 const celdas = Array.from({ length: 16 }, (_, i) => {
   const boton = document.createElement('button');
@@ -133,6 +168,8 @@ function actualizar() {
   try {
     actuales = leerHex(entrada.value);
   } catch (error) {
+    paresActuales = undefined;
+    porId('enviar-rle').disabled = porId('descargar-rle').disabled = true;
     entrada.setAttribute('aria-invalid', 'true');
     dibujo.hidden = aviso.hidden = detalle.hidden = true;
     resultado.textContent = error.message;
@@ -147,6 +184,8 @@ function actualizar() {
     boton.setAttribute('aria-pressed', actuales[i] === 1);
   });
   const pares = comprimir(actuales);
+  paresActuales = pares;
+  porId('enviar-rle').disabled = porId('descargar-rle').disabled = false;
   const recuperados = descomprimir(pares);
   const coincidencia = hex(recuperados) === hex(actuales);
   const bloques = [];
@@ -166,6 +205,63 @@ entrada.addEventListener('input', actualizar);
 porId('franjas').addEventListener('click', () => mostrarPatron(i => Number(i >= 8)));
 porId('columnas').addEventListener('click', () => mostrarPatron(i => i % 2));
 mostrarPatron(i => Number(i >= 8));
+
+function actualizarDecodificador() {
+  const campo = porId('entrada-rle');
+  const avisoRle = porId('aviso-rle');
+  const salidaRle = porId('salida-rle');
+  try {
+    // En el peor caso, cada byte original ocupa un par de dos bytes.
+    const pares = leerHex(campo.value, maximoOriginal * 2);
+    bytesReconstruidos = descomprimir(pares);
+    salidaRle.textContent = pares.length + ' B de pares → ' + bytesReconstruidos.length + ' B reconstruidos: ' + hex(bytesReconstruidos);
+    campo.removeAttribute('aria-invalid');
+    avisoRle.hidden = true;
+    avisoRle.textContent = '';
+    porId('descargar-recuperados').disabled = false;
+  } catch (error) {
+    bytesReconstruidos = undefined;
+    salidaRle.textContent = '';
+    campo.setAttribute('aria-invalid', 'true');
+    avisoRle.hidden = false;
+    avisoRle.textContent = error.message;
+    porId('descargar-recuperados').disabled = true;
+  }
+}
+
+function descargarBytes(bytes, nombre) {
+  const url = URL.createObjectURL(new Blob([bytes], {type:'application/octet-stream'}));
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = nombre;
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+porId('racha-larga').addEventListener('click', () => {
+  entrada.value = hex(new Uint8Array(256).fill(0x7a));
+  actualizar();
+});
+porId('enviar-rle').addEventListener('click', () => {
+  const campo = porId('entrada-rle');
+  campo.value = hex(paresActuales);
+  actualizarDecodificador();
+  campo.focus();
+});
+porId('form-rle').addEventListener('submit', evento => {
+  evento.preventDefault();
+  actualizarDecodificador();
+});
+porId('entrada-rle').addEventListener('input', () => {
+  bytesReconstruidos = undefined;
+  porId('salida-rle').textContent = '';
+  porId('aviso-rle').hidden = true;
+  porId('entrada-rle').removeAttribute('aria-invalid');
+  porId('descargar-recuperados').disabled = true;
+});
+porId('descargar-rle').addEventListener('click', () => descargarBytes(paresActuales, 'pares.rle'));
+porId('descargar-recuperados').addEventListener('click', () => descargarBytes(bytesReconstruidos, 'recuperados.bin'));
+actualizarDecodificador();
   </script>
 </body>
 </html>
