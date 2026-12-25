@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
 <style>
 main{max-width:56rem}.laboratorio{padding:clamp(1rem,3vw,2rem);border:1px solid #b9c9bf;border-radius:.75rem;background:var(--panel,#fffdf6)}.laboratorio label{display:block;font-weight:bold}.laboratorio textarea{box-sizing:border-box;width:100%;max-width:38rem;font:inherit}.laboratorio button,.laboratorio select{min-height:44px}.laboratorio button{margin:0}.acciones{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}.laboratorio :focus-visible{outline:3px solid #2d725f;outline-offset:3px}.laboratorio pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.6em}.laboratorio li{overflow-wrap:anywhere}.laboratorio li[aria-current="step"]{font-weight:bold;border-inline-start:3px solid #2d725f;padding-inline-start:.5rem}.laboratorio summary{cursor:pointer}
+.bytes-ventana{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}.bytes-ventana li{border:1px solid #9db1a4;border-radius:.3rem;padding:.25rem .4rem}.bytes-ventana li.origen{border:2px solid #34614f;background:#e4efe5}.bytes-ventana small{display:block}.traza-copia{overflow-x:auto}.traza-copia table{width:100%;text-align:left}.traza-copia caption{text-align:left;font-weight:bold}.laboratorio #bits-ficha{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -23,19 +24,27 @@ main{max-width:56rem}.laboratorio{padding:clamp(1rem,3vw,2rem);border:1px solid 
 <section id="simulador"><h2>Reconstruye un mensaje ficha a ficha</h2><p>Cambia la ventana de 32 a 2 bytes con la primera muestra. Observa qué le ocurre a la copia. Después prueba una racha de A para ver una referencia que se apoya en bytes recién copiados.</p>
 <div class="laboratorio">
 <label for="entrada">Mensaje original</label><textarea id="entrada" rows="3" maxlength="160" aria-describedby="ayuda">ABCABCABC</textarea><p id="ayuda">Hasta 160 unidades de texto del navegador. La ventana y las copias cuentan bytes UTF-8, por lo que una letra acentuada o un emoji puede ocupar varios bytes.</p>
-<div class="acciones"><button type="button" data-muestra="ABCABCABC">Fragmento repetido</button><button type="button" data-muestra="ABCDEFGHI">Sin repetición</button><button type="button" data-muestra="AAAAAAAAAA">Racha de A</button></div>
+<div class="acciones"><button type="button" data-muestra="ABCABCABC">Fragmento repetido</button><button type="button" data-muestra="ABCDEFGHI">Sin repetición</button><button type="button" data-muestra="AAAAAAAAAA">Racha de A</button><button type="button" data-muestra="ABC123456789ABC">Repetición distante</button><button type="button" data-muestra="añaaña">Repetición con ñ</button></div>
 <label for="ventana">Ventana de búsqueda</label><select id="ventana"><option value="2">2 bytes</option><option value="8">8 bytes</option><option value="32" selected>32 bytes</option></select>
 <p id="cuenta" role="status" aria-atomic="true"></p>
 <div id="traza" hidden>
 <div class="acciones"><button type="button" id="volver">Paso anterior</button><button type="button" id="avanzar">Paso siguiente</button><button type="button" id="final">Reconstruir todo</button></div>
 <p id="paso" role="status" aria-atomic="true"></p>
 <h3>Texto recuperado hasta este paso</h3><pre id="salida"></pre>
+<section id="detalle-ventana" hidden>
+<h3>Qué había en la ventana antes de esta ficha</h3>
+<p id="rango-ventana"></p><ul id="bytes-ventana" class="bytes-ventana" aria-label="Bytes disponibles antes de procesar la ficha"></ul>
+<p>Bits de la ficha en el modelo: <code id="bits-ficha"></code>.</p>
+<div class="traza-copia" id="tabla-copia" hidden><table><caption>Cómo se construye esta copia, en orden</caption><thead><tr><th scope="col">Destino</th><th scope="col">Origen</th><th scope="col">Valor hexadecimal</th><th scope="col">Cuándo estaba disponible</th></tr></thead><tbody id="filas-copia"></tbody></table></div>
+</section>
+
 <details><summary>Ver todas las fichas y sus posiciones</summary><ol id="fichas"></ol></details>
 </div><noscript><p>El simulador utiliza JavaScript. Puedes reconstruir el primer ejemplo a mano siguiendo los pasos de arriba.</p></noscript>
 </div></section>
 <section><h2>Qué está contando el simulador</h2><p>El modelo usa un bit para distinguir literal y copia. A un literal le suma ocho bits por su valor. A una copia le suma los bits para elegir una distancia dentro de la ventana y cuatro bits para elegir una longitud entre 3 y 18. Con ventana de 32, el ejemplo de <code>ABCABCABC</code> usa 3 × 9 + 10 = 37 bits frente a 72 bits crudos. Si todos los bytes se guardan como literales, el bit de cada ficha aumenta el tamaño.</p>
-<p>Es una estimación didáctica antes de cabeceras y relleno. El simulador dibuja fichas. Un compresor real también debe empaquetarlas y comunicar al lector dónde termina el mensaje. DEFLATE, por ejemplo, combina literales, pares de longitud y distancia y códigos de Huffman.</p></section>
-<section><h2>Para ampliar</h2><p>Siguiente capítulo · <a href="formatos-compresion.html">ZIP, GZIP y TAR</a>.</p><ul><li><a href="https://mathworld.wolfram.com/LZ77.html">Wolfram MathWorld · Ventana y copias solapadas</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3">RFC 1951 · Formato de bloques DEFLATE</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/compresion-lz77.html">Consultar o descargar el código del simulador en GitHub</a></li></ul></section>
+<p>Este modelo usa <code>0</code> seguido del byte literal, o <code>1</code> seguido de la distancia menos uno y de la longitud menos tres. Así, con ventana de 32, «distancia 3, longitud 6» se muestra como <code>1 00010 0011</code>. La estimación redondeada a bytes cuenta solo las fichas. Un archivo real necesita comunicar parámetros y el final del mensaje.</p>
+<p>Prueba «Repetición distante». El segundo <code>ABC</code> empieza doce bytes después del primero. Con una ventana de 8 queda fuera. Con 32 se recupera mediante una referencia, aunque el coste de sus campos reduce el ahorro. DEFLATE usa su propio formato para los literales y las copias y aplica códigos de Huffman. <a href="https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3">RFC 1951 · Referencias solapadas en DEFLATE</a></p></section>
+<section><h2>Para ampliar</h2><ul><li><a href="https://mathworld.wolfram.com/LZ77.html">Wolfram MathWorld · Ventana y copias solapadas</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3">RFC 1951 · Formato de bloques DEFLATE</a></li><li><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/compresion-lz77.html">Consultar o descargar el código del simulador en GitHub</a></li></ul></section>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="codificacion-huffman.html" rel="prev">Anterior · Codificación de Huffman</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="formatos-compresion.html" rel="next">Siguiente · ZIP, GZIP y TAR</a></li></ul></nav>
 </main>
 <script>
@@ -95,9 +104,63 @@ const lector = new TextDecoder('utf-8', { ignoreBOM: true });
 let fichas = [];
 let paso = 0;
 let filas = [];
+function byteHex(byte) {
+  return '0x' + byte.toString(16).padStart(2, '0').toUpperCase();
+}
+function bitsFicha(ficha, ancho) {
+  const binario = (valor, cantidad) => valor.toString(2).padStart(cantidad, '0');
+  if (ficha.literal !== undefined) return '0 ' + binario(ficha.literal, 8);
+  return '1 ' + binario(ficha.distancia - 1, Math.log2(ancho)) + ' ' + binario(ficha.longitud - 3, 4);
+}
+function mostrarVentana(ficha, salida) {
+  el('detalle-ventana').hidden = !ficha;
+  if (!ficha) return;
+  const ancho = Number(ventana.value);
+  const inicio = Math.max(0, ficha.posicion - ancho);
+  const esCopia = ficha.literal === undefined;
+  const origen = esCopia ? ficha.posicion - ficha.distancia : 0;
+  const finOrigenPrevio = esCopia ? Math.min(ficha.posicion, origen + ficha.longitud) : 0;
+  let descripcion = 'Ventana vacía. Todavía no hay bytes disponibles para copiar.';
+  if (ficha.posicion > inicio) {
+    descripcion = 'Ventana de ' + ancho + ' bytes. Antes de esta ficha estaban disponibles las posiciones ' + (inicio + 1) + ' a ' + ficha.posicion + '.';
+  }
+  el('rango-ventana').textContent = descripcion;
+  const previos = [];
+  for (let i = inicio; i < ficha.posicion; i++) {
+    const item = document.createElement('li');
+    const numero = document.createElement('small');
+    numero.textContent = 'Byte ' + (i + 1);
+    item.append(numero, byteHex(salida[i]));
+    if (i >= origen && i < finOrigenPrevio) {
+      item.className = 'origen';
+      const marca = document.createElement('small');
+      marca.textContent = 'Origen';
+      item.append(marca);
+    }
+    previos.push(item);
+  }
+  el('bytes-ventana').replaceChildren(...previos);
+  el('bits-ficha').textContent = bitsFicha(ficha, ancho);
+  el('tabla-copia').hidden = !esCopia;
+  if (!esCopia) return;
+  const filasCopia = [];
+  for (let i = 0; i < ficha.longitud; i++) {
+    // La distancia sigue siendo la misma aunque el siguiente byte de origen se acabe de escribir.
+    const destino = ficha.posicion + i;
+    const desde = destino - ficha.distancia;
+    const fila = document.createElement('tr');
+    for (const valor of [destino + 1, desde + 1, byteHex(salida[destino]), desde < ficha.posicion ? 'Ya estaba en la ventana' : 'Copiado en esta ficha']) {
+      const celda = document.createElement('td');
+      celda.textContent = valor;
+      fila.append(celda);
+    }
+    filasCopia.push(fila);
+  }
+  el('filas-copia').replaceChildren(...filasCopia);
+}
 function etiqueta(ficha) {
   if (ficha.literal !== undefined) {
-    const byte = '0x' + ficha.literal.toString(16).padStart(2, '0').toUpperCase();
+    const byte = byteHex(ficha.literal);
     const letra = ficha.literal >= 33 && ficha.literal <= 126 ? ' «' + String.fromCharCode(ficha.literal) + '»' : '';
     return 'Literal ' + byte + letra;
   }
@@ -116,6 +179,7 @@ function mostrarPaso() {
   const texto = lector.decode(parcial, { stream: paso < fichas.length });
   lector.decode();
   el('salida').textContent = texto;
+  mostrarVentana(fichas[paso - 1], parcial);
   const ultima = paso ? ' ' + etiqueta(fichas[paso - 1]) + '.' : '';
   const cierre = paso === fichas.length ? (texto === entrada.value ? ' Texto recuperado sin cambios.' : ' El texto recuperado difiere.') : '';
   el('paso').textContent = 'Paso ' + paso + ' de ' + fichas.length + ' · ' + parcial.length + ' bytes recuperados.' + ultima + cierre;
@@ -136,7 +200,8 @@ function recalcular() {
     return item;
   });
   el('fichas').replaceChildren(...filas);
-  el('cuenta').textContent = datos.length * 8 + ' bits crudos · ' + costeVentana(fichas, ancho) + ' bits estimados con las fichas.';
+  const coste = costeVentana(fichas, ancho);
+  el('cuenta').textContent = datos.length * 8 + ' bits crudos · ' + coste + ' bits estimados con las fichas · ' + Math.ceil(coste / 8) + ' bytes al empaquetarlas, sin cabecera.';
   mostrarPaso();
 }
 entrada.addEventListener('input', recalcular);
