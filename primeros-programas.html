@@ -4,9 +4,10 @@
 <title>Mis primeros programas en Visual Basic | Javier Álvarez Cid</title><meta name="description" content="Los primeros ejercicios de programación de Javier Álvarez Cid en el Bachillerato Tecnológico y su reconstrucción interactiva.">
 <style>
 :root{color:#172e28;background:#f4f3e9;font:1rem/1.6 system-ui,sans-serif;--accent:#165645;--line:#c9d0c4;--panel:#fffdf6}*{box-sizing:border-box}body{margin:0}main{width:min(72rem,100% - 2rem);margin:2rem auto 4rem}a{color:var(--accent);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;max-width:15ch}h2,h3{line-height:1.2}.lead{max-width:66ch}header{margin-bottom:2rem}.secciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.2rem}.grupo{margin-block:2rem}.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:1rem}.tarjeta{border:1px solid var(--line);border-radius:.7rem;background:var(--panel);padding:1rem;min-width:0}.tarjeta h3{margin-top:0}.detalle{max-width:70ch}.tarjeta label{display:block;font-weight:650;margin-top:.35rem}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #6b837a;border-radius:.35rem;background:#fff;padding:.35rem .55rem;max-width:100%}input[type=range],textarea,input[type=text]{width:100%}textarea{resize:vertical;min-height:6rem}button{background:var(--accent);color:white;border-color:var(--accent);cursor:pointer}button.secundario{background:#fff;color:var(--accent)}.acciones{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}output{display:block;font-weight:650;min-height:1.5rem;margin-top:.4rem}.muestra{height:3.3rem;border:1px solid var(--line);margin-top:.7rem;border-radius:.4rem}#imagen-elegida{max-width:100%;max-height:13rem;object-fit:contain}#luces{display:flex;gap:.55rem}#luces span{width:2.2rem;height:2.2rem;border-radius:100%;background:#c9cdc8;border:1px solid #718478}#luces .roja.activa{background:#bd392d}#luces .verde.activa{background:#20855b}#luces .ambar.activa{background:#d7951c}#lienzo{width:100%;max-width:420px;display:block;border:1px solid var(--line);background:#fff;border-radius:.3rem;touch-action:pan-y}#dado,#cronometro{font-size:1.7rem}#marcador{font-weight:650}:focus-visible{outline:3px solid #b04f31;outline-offset:3px}
-</style></head><body><main>
+.detalle pre{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:.75rem}.detalle code{font-size:.95em}.detalle li+li{margin-top:.35rem}
+</style><link rel="canonical" href="https://javieralvarezcid.github.io/primeros-programas.html"></head><body><main>
 <nav aria-label="Portfolio"><a href="index.html#origen">Volver a mi trayectoria</a></nav>
-<header><p>Bachillerato Tecnológico</p><h1>Mis primeros programas en Visual Basic</h1><p class="lead">En el IES El Palmeral de Orihuela empecé a programar con botones, cajas de texto, temporizadores y archivos. Ver que podía convertir una idea sencilla en un programa que respondía a lo que hacía el usuario fue lo que me animó a empezar Ingeniería Informática.</p><p class="lead">He reconstruido hoy aquellos tipos de ejercicio para que se puedan probar en el navegador y volver a leer el código con calma. <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic">Ver el proyecto de escritorio en Visual Basic</a>.</p><nav class="secciones" aria-label="Navegación de la página"><a href="#usar">Probar y descargar</a><a href="#calculos">Cálculos</a><a href="#archivos">Colores y archivos</a><a href="#tiempo">Temporizadores</a><a href="#juegos">Juegos</a></nav></header>
+<header><p>Bachillerato Tecnológico</p><h1>Mis primeros programas en Visual Basic</h1><p class="lead">En el IES El Palmeral de Orihuela empecé a programar con botones, cajas de texto, temporizadores y archivos. Ver que podía convertir una idea sencilla en un programa que respondía a lo que hacía el usuario fue lo que me animó a empezar Ingeniería Informática.</p><p class="lead">He reconstruido hoy aquellos tipos de ejercicio para que se puedan probar en el navegador y volver a leer el código con calma. <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic">Ver el proyecto de escritorio en Visual Basic</a>.</p><nav class="secciones" aria-label="Navegación de la página"><a href="#usar">Probar y descargar</a><a href="#primer-ejercicio">Primer ejercicio</a><a href="#compilar-vb">Compilar en Windows</a><a href="#calculos">Cálculos</a><a href="#archivos">Colores y archivos</a><a href="#tiempo">Temporizadores</a><a href="#juegos">Juegos</a></nav></header>
 <section class="grupo" id="usar" aria-labelledby="titulo-usar">
   <h2 id="titulo-usar">Probar y descargar</h2><p><a href="manuales-y-herramientas.html#visual-basic">Manuales y herramientas para la versión web y Visual Basic .NET</a>.</p>
   <div class="tarjetas">
@@ -16,14 +17,15 @@
       <p>Descarga el HTML y ábrelo en tu navegador, incluso sin conexión. Puedes editarlo con cualquier editor de texto.</p>
       <nav class="secciones" aria-label="Versión web">
         <a href="#calculos">Probar los ejercicios</a>
-        <a href="primeros-programas.html" download="primeros-programas.html">Descargar HTML</a>
+        <a id="descargar-html-vb" href="primeros-programas.html?descarga=1" download="primeros-programas.html">Descargar HTML</a>
         <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/primeros-programas.html">Ver código en GitHub</a>
       </nav>
+      <p id="estado-html-vb" role="status" hidden></p>
     </article>
     <article class="tarjeta">
       <h3>En Visual Basic</h3>
       <p>Los mismos ejercicios en una aplicación de escritorio para explorar formularios y eventos. La interfaz requiere Windows y .NET 8.</p>
-      <p>Descomprime el ZIP e instala Visual Studio Community con <em>Desarrollo de escritorio de .NET</em>. Abre <code>PrimerosProgramas.vbproj</code> y pulsa F5.</p>
+      <p>Descarga y extrae el ZIP. El archivo <code>PrimerosProgramas.vbproj</code> abre el proyecto de Windows Forms. Sigue los <a href="#compilar-vb">pasos para compilar y localizar el ejecutable</a>.</p>
       <nav class="secciones" aria-label="Versión de escritorio">
         <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic/-/archive/main/primeros-programas-visual-basic-main.zip">Descargar código VB (.zip)</a>
         <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Community</a>
@@ -32,6 +34,27 @@
       </nav>
     </article>
   </div>
+</section>
+<section class="grupo detalle" id="primer-ejercicio"><h2>Del botón al resultado</h2>
+<p>Empieza por el conversor. La caja de texto recoge las pesetas. Al pulsar el botón, la aplicación comprueba que la entrada sea un número, llama a la función que hace la división y actualiza la salida. Esta es la función que usa el proyecto de escritorio.</p>
+<pre><code>Private Const PesetasPorEuro As Decimal = 166.386D
+
+Public Function AEuros(pesetas As Decimal) As Decimal
+    Return Decimal.Round(pesetas / PesetasPorEuro, 2, MidpointRounding.AwayFromZero)
+End Function</code></pre>
+<p><code>Decimal</code> permite hacer el cálculo con decimales. La función devuelve dos decimales. En la versión web, el cálculo y la presentación en euros se hacen en pasos separados. Puedes leer el resto de la lógica en <a href="https://gitlab.com/javieralvarezcid/primeros-programas-visual-basic/-/blob/main/Program.vb?ref_type=heads">Program.vb</a>.</p>
+<div class="acciones"><button type="button" id="probar-conversion">Probar con 166386 pesetas</button><button type="button" id="probar-division-cero">Probar una división entre cero</button></div>
+<p>Después puedes seguir con <a href="#archivos">colores y archivos</a> para ver cómo un cambio de valor actualiza la interfaz, o con <a href="#tiempo">el semáforo</a> para distinguir un clic de un evento que se repite con <code>Timer.Tick</code>.</p>
+</section>
+<section class="grupo detalle" id="compilar-vb"><h2>Cómo generar y ejecutar el EXE</h2>
+<ol>
+<li>En Windows, instala <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Community</a> con la carga de trabajo <em>Desarrollo de escritorio de .NET</em> y el SDK de .NET 8.</li>
+<li>Descomprime el ZIP y abre <code>PrimerosProgramas.vbproj</code>. Pulsa <kbd>F5</kbd> para probar la aplicación o <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>B</kbd> para compilar desde el menú <em>Compilar</em>.</li>
+<li>Con la configuración <em>Debug</em> del proyecto, busca <code>PrimerosProgramas.exe</code> en <code>bin\Debug\net8.0-windows\</code>. Si usas <em>Release</em>, la carpeta es <code>bin\Release\net8.0-windows\</code>.</li>
+</ol>
+<p>También puedes compilar desde una terminal de Windows, dentro de la carpeta que contiene el proyecto.</p>
+<pre><code>dotnet build PrimerosProgramas.vbproj -c Release</code></pre>
+<p>Si vas a llevarlo a otro ordenador con Windows, conserva el ejecutable junto a los demás archivos que genera la compilación. La compilación normal necesita el entorno de ejecución de escritorio de .NET 8. Para distribuir la aplicación con el entorno incluido, usa la opción de <a href="https://learn.microsoft.com/es-es/dotnet/core/tools/dotnet-publish">publicación autocontenida</a> y elige la arquitectura del equipo de destino. <a href="https://learn.microsoft.com/es-es/visualstudio/ide/create-a-visual-basic-winform-in-visual-studio?view=visualstudio">Microsoft Learn · Windows Forms con Visual Basic</a></p>
 </section>
 <section class="grupo" id="calculos"><h2>Cálculos</h2><div class="tarjetas">
 <form class="tarjeta" id="pesetas"><h3>Conversor de pesetas</h3><label for="cantidad">Pesetas</label><input id="cantidad" type="text" inputmode="decimal" value="1000"><div class="acciones"><button>Convertir a euros</button></div><output aria-live="polite"></output></form>
@@ -106,6 +129,18 @@ function montarAulaVisual() {
   alEnviar('pesetas',()=>dinero.format(euros(decimal('cantidad'))));
   alEnviar('calculadora',()=>numero.format(calcular(decimal('numero-a'),el('operacion').value,decimal('numero-b'))));
   alEnviar('notas',()=>{const promedio=media(['nota-a','nota-b','nota-c'].map(decimal));return `${numero.format(promedio)} · ${promedio>=5?'aprobado':'suspenso'}`;});
+  el('probar-conversion').addEventListener('click',()=>{
+    el('cantidad').value='166386';
+    el('pesetas').requestSubmit();
+    el('cantidad').focus();
+  });
+  el('probar-division-cero').addEventListener('click',()=>{
+    el('numero-a').value='8';
+    el('operacion').value='÷';
+    el('numero-b').value='0';
+    el('calculadora').requestSubmit();
+    el('numero-b').focus();
+  });
   function pintarColor(){
     const rgb=['rojo','verde','azul'].map(id=>Number(el(id).value));
     for(const [i,id] of ['rojo','verde','azul'].entries())texto('valor-'+id,rgb[i]);
@@ -139,14 +174,34 @@ function montarAulaVisual() {
     catch{if(revision===revisionNota)texto('estado-nota','No se pudo abrir la nota.');}
     finally{el('archivo-nota').value='';}
   });
-  el('guardar-nota').addEventListener('click',()=>{
+  function descargarArchivo(blob,nombre){
     const enlace=document.createElement('a');
-    const url=URL.createObjectURL(new Blob([el('texto-nota').value],{type:'text/plain;charset=utf-8'}));
+    const url=URL.createObjectURL(blob);
     enlace.href=url;
-    enlace.download='mi-nota.txt';
+    enlace.download=nombre;
     enlace.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  el('guardar-nota').addEventListener('click',()=>{
+    descargarArchivo(new Blob([el('texto-nota').value],{type:'text/plain;charset=utf-8'}),'mi-nota.txt');
     texto('estado-nota','Nota preparada para descargar.');
+  });
+  el('descargar-html-vb').addEventListener('click',async evento=>{
+    // Al abrir una copia local mantenemos el enlace normal, sin pedir el archivo a Internet.
+    if(location.protocol==='file:'||evento.ctrlKey||evento.metaKey||evento.shiftKey||evento.altKey)return;
+    evento.preventDefault();
+    const enlace=evento.currentTarget;
+    const estado=el('estado-html-vb');
+    estado.hidden=true;
+    try{
+      const respuesta=await fetch(enlace.href);
+      if(!respuesta.ok)throw new Error('No se pudo leer el archivo HTML.');
+      const contenido=await respuesta.arrayBuffer();
+      descargarArchivo(new Blob([contenido],{type:'application/octet-stream'}),enlace.download);
+    }catch{
+      estado.textContent='No se pudo descargar el HTML. Puedes obtenerlo desde el enlace a GitHub.';
+      estado.hidden=false;
+    }
   });
   let fase=0, semaforo=0;
   const fases=['Rojo','Verde','Ámbar'];
