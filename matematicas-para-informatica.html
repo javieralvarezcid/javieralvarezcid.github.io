@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemáticas para empezar en informática | Jardín digital</title><meta name="description" content="Aprende a leer unidades, contar combinaciones y despejar una incógnita con ejemplos de memoria y transferencia.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/matematicas-para-informatica.html"><link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.practica{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:clamp(.8rem,3vw,1.65rem)}.practica label{font-weight:bold;display:block}.practica input,.practica select,.practica button{min-height:44px}.practica input[type=checkbox]{min-height:0;width:1.15rem;height:1.15rem}.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem 1rem}.campos input,.campos select{width:100%;margin:0}.tabla{overflow-x:auto}.tabla th,.tabla td{text-align:center}.tabla tr[aria-current=true]{outline:2px solid var(--green);outline-offset:-2px;font-weight:bold}.interruptores{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.interruptores label{display:flex;align-items:center;gap:.4rem;min-height:44px;margin:0}.practica output{display:block;font-weight:bold}
+</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a><nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#etapa-fundamentos">Etapa de fundamentos</a></li><li><a href="#practica">Práctica</a></li></ul></nav>
+<main id="contenido"><header><h1>Matemáticas para empezar en informática</h1><p>Aprende a leer unidades, contar combinaciones y despejar una incógnita con ejemplos de memoria y transferencia.</p></header>
+<section><h2>Una cifra cambia de sentido con la unidad</h2><p>Un bit puede valer 0 o 1. Un byte (B) reúne 8 bits. Una conexión de 80 Mbit/s puede mover como máximo 10 MB por segundo en el modelo ideal, porque 80 ÷ 8 = 10. Conservar las unidades en el cálculo ayuda a detectar errores.</p>
+<div class="tabla"><table><caption>Unidades decimales y binarias</caption><thead><tr><th scope="col">Unidad</th><th scope="col">Bytes</th><th scope="col">Potencia</th></tr></thead><tbody><tr><th scope="row">kB</th><td>1000</td><td>10³</td></tr><tr><th scope="row">KiB</th><td>1024</td><td>2¹⁰</td></tr><tr><th scope="row">MB</th><td>1 000 000</td><td>10⁶</td></tr><tr><th scope="row">MiB</th><td>1 048 576</td><td>2²⁰</td></tr></tbody></table></div></section>
+<section><h2>Potencias de dos</h2><p>Con un bit hay 2 opciones. Al añadir otro, cada opción anterior se puede combinar con un 0 o un 1. Así aparecen 2 × 2 = 4 opciones. El exponente de 2 indica cuántas veces multiplicamos por 2.</p><div class="practica"><label for="bits">Número de bits</label><input id="bits" type="range" min="0" max="64" value="8" aria-describedby="potencia"><output id="potencia" for="bits" aria-live="polite">8 bits → 256 combinaciones.</output></div><p>Con cero bits hay una sola combinación, la secuencia vacía. Con 8 bits hay 256 combinaciones. Si las numeramos desde cero, la última es 255.</p></section>
+<section id="practica"><h2>Despejar el tiempo de una transferencia</h2><p>Si <var>D</var> es el tamaño en bits, <var>R</var> el ritmo en bits por segundo y <var>t</var> el tiempo en segundos, se cumple <var>D</var> = <var>R</var> × <var>t</var>. Divido ambos lados por <var>R</var> y queda <var>t</var> = <var>D</var> ÷ <var>R</var>. Si conozco el tiempo y busco el ritmo, despejo <var>R</var> = <var>D</var> ÷ <var>t</var>.</p><div class="practica"><form id="transferencia" novalidate><div class="campos"><div><label for="tamano">Tamaño</label><input id="tamano" type="text" inputmode="decimal" maxlength="16" value="100"></div><div><label for="unidad">Unidad del tamaño</label><select id="unidad"><option>MB</option><option>MiB</option></select></div><div><label for="tasa">Velocidad en Mbit/s</label><input id="tasa" type="text" inputmode="decimal" maxlength="16" value="20"></div></div><button>Calcular</button><output id="tiempo" aria-live="polite">40 segundos en condiciones ideales.</output></form></div><p>La estimación supone velocidad constante y deja fuera cabeceras, esperas y retransmisiones.</p><details><summary>Repaso · ¿Qué velocidad necesito para mover 60 MB en 24 s?</summary><p>60 × 8 = 480 Mbit. Divido 480 entre 24 y obtengo 20 Mbit/s.</p></details></section>
+<section><h2>Libros y referencias de acceso gratuito</h2><ul><li><a href="https://openstax.org/details/books/prealgebra-2e">OpenStax · Prealgebra 2e</a> (fracciones, unidades y potencias, en inglés).</li><li><a href="https://openstax.org/details/books/elementary-algebra-2e">OpenStax · Elementary Algebra 2e</a> (despejar ecuaciones, en inglés).</li><li><a href="https://pml.nist.gov/cuu/Units/binary.html">NIST · Prefijos binarios y ejemplos</a>.</li></ul></section>
+<p><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/matematicas-para-informatica.html">Consultar o descargar el código en GitHub</a></p>
+<nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul><li><a href="manual-informatica.html#historia" rel="prev">Anterior · De la sala de ordenadores al PC</a></li><li><a href="manual-informatica.html#etapa-fundamentos">Ver esta etapa en el itinerario</a></li><li><a href="bits-y-sistemas-de-numeracion.html" rel="next">Siguiente · Bits y sistemas de numeración</a></li></ul></nav>
+</main><script>
+function tiempoTransferencia(tamano, unidad, tasa) {
+  // Paso todo a bits y a bits por segundo. La división deja el tiempo en segundos.
+  const bytesPorUnidad = { MB: 1000000, MiB: 1048576 }[unidad];
+  return tamano * bytesPorUnidad * 8 / (tasa * 1000000);
+}
+
+function combinaciones(bits) {
+  return 2n ** BigInt(bits);
+}
+
+const el = id => document.getElementById(id);
+const formato = new Intl.NumberFormat('es-ES', { maximumSignificantDigits: 9 });
+const entero = new Intl.NumberFormat('es-ES');
+function mostrarPotencia() {
+  const n = Number(el('bits').value);
+  el('potencia').textContent = n + ' bits → ' + entero.format(combinaciones(n)) + ' combinaciones.';
+}
+function decimal(valor) {
+  const texto = valor.trim();
+  if (!/^\d+(?:[.,]\d+)?$/.test(texto)) return NaN;
+  return Number(texto.replace(',', '.'));
+}
+function mostrarTiempo() {
+  const tamano = decimal(el('tamano').value);
+  const tasa = decimal(el('tasa').value);
+  el('tamano').setAttribute('aria-invalid', String(!Number.isFinite(tamano)));
+  el('tasa').setAttribute('aria-invalid', String(!Number.isFinite(tasa) || tasa <= 0));
+  if (!Number.isFinite(tamano) || !Number.isFinite(tasa) || tasa <= 0) {
+    el('tiempo').textContent = 'Escribe un tamaño igual o mayor que cero y una velocidad mayor que cero. Usa coma o punto para los decimales.';
+    return;
+  }
+  const t = tiempoTransferencia(tamano, el('unidad').value, tasa);
+  el('tiempo').textContent = formato.format(t) + ' s en condiciones ideales.';
+}
+el('bits').addEventListener('input', mostrarPotencia);
+el('transferencia').addEventListener('submit', evento => { evento.preventDefault(); mostrarTiempo(); });
+mostrarPotencia();
+mostrarTiempo();
+</script></body></html>
