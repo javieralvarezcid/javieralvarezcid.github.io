@@ -31,14 +31,25 @@ docker compose exec web httpd -t -c "Include conf/extra/lab.conf"
 curl --noproxy "*" --resolve catalogo.test:8080:127.0.0.1 http://catalogo.test:8080/
 curl --noproxy "*" --resolve soporte.test:8080:127.0.0.1 http://soporte.test:8080/</code></pre>
 <p>La primera respuesta contiene «Catálogo» y la segunda «Soporte». Los nombres se resuelven para cada comando de prueba. Puedes repetir la consulta sin editar el archivo <code>hosts</code>.</p>
-<p><a href="https://httpd.apache.org/docs/2.4/vhosts/examples.html">Ejemplos de VirtualHost de Apache</a></p>
+<h3>Probar la cabecera Host</h3>
+<label for="host-lab">Nombre enviado en la petición</label>
+<select id="host-lab">
+<option value="catalogo.test">catalogo.test</option>
+<option value="soporte.test">soporte.test</option>
+<option value="otro.test">otro.test</option>
+</select>
+<pre><code id="peticion-host"></code></pre>
+<p><output id="respuesta-host" for="host-lab" aria-live="polite"></output></p>
+<p>La demo reproduce la decisión para <code>GET /</code>. En el contenedor, un nombre desconocido como <code>otro.test</code> recibe la página del primer sitio virtual configurado. Compruébalo con el comando generado.</p>
+<p><a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html">Cómo elige Apache un sitio por nombre</a> · <a href="https://httpd.apache.org/docs/2.4/vhosts/examples.html">Ejemplos de VirtualHost</a>.</p>
 </section>
 <section>
 <h2>Consultar el catálogo en MySQL</h2>
 <p>La base contiene dos categorías y tres productos ficticios. La consulta enlaza los productos con su categoría y selecciona las referencias con unidades disponibles.</p>
 <pre><code>docker compose exec db sh -lc 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT p.nombre, c.nombre AS categoria, p.stock FROM producto p JOIN categoria c ON c.id=p.categoria_id WHERE p.stock &gt; 0 ORDER BY p.id"'</code></pre>
 <p>El resultado esperado es Cable de red con 8 unidades y Adaptador USB con 4. La referencia sin existencias queda fuera. Apache sirve páginas estáticas y la consulta se ejecuta en el cliente de MySQL.</p>
-<p><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-batch-commands.html">Consultas desde el cliente de MySQL</a></p>
+<p><strong>Sigue la consulta.</strong> <code>JOIN</code> busca la categoría cuyo <code>id</code> coincide con <code>producto.categoria_id</code>. Después, <code>WHERE</code> conserva los productos con stock. Ejecuta la misma consulta sin <code>WHERE p.stock &gt; 0</code> y aparecerá también Conector con 0 unidades.</p>
+<p><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html">Manual de JOIN en MySQL</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-batch-commands.html">Consultas desde el cliente de MySQL</a>.</p>
 </section>
 <section>
 <h2>Alcance del laboratorio</h2>
@@ -130,6 +141,18 @@ volumes:
 <script>
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
+const hostLab = document.getElementById('host-lab');
+function mostrarSitio() {
+    // Con la misma IP y el mismo puerto, Apache consulta el nombre de la petición.
+    const host = hostLab.value;
+    const sitio = host === 'soporte.test' ? 'Soporte' : 'Catálogo';
+    document.getElementById('peticion-host').textContent =
+        'curl --noproxy "*" --resolve ' + host + ':8080:127.0.0.1 http://' + host + ':8080/';
+    document.getElementById('respuesta-host').textContent =
+        sitio + (host === 'otro.test' ? ' · Primer sitio de la configuración' : ' · Coincidencia por nombre');
+}
+hostLab.addEventListener('change', mostrarSitio);
+mostrarSitio();
 document.getElementById('descargar').addEventListener('click', () => {
     const archivo = document.getElementById('manifest').textContent.trimStart();
     const url = URL.createObjectURL(new Blob([archivo], {type:'text/yaml;charset=utf-8'}));
