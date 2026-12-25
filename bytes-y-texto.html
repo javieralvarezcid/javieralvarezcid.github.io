@@ -12,14 +12,14 @@ main{width:min(63rem,100% - 2rem);margin:2rem auto 4rem}a{color:#165645;text-und
 h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);max-width:22ch}p{max-width:72ch}
 nav,.acciones{display:flex;flex-wrap:wrap;gap:.45rem 1rem}section{margin:1rem 0;padding:1.15rem;background:#fffdf6;border:1px solid #c9d0c4;border-radius:.7rem}
 label{display:block;font-weight:650}textarea,button{font:inherit;padding:.35rem .55rem;max-width:100%;border:1px solid #607c71;border-radius:.3rem}
-button{color:white;background:#165645;cursor:pointer}textarea{width:100%;display:block}output{display:block;font-weight:650;margin-top:.5rem}
+button{color:white;background:#165645;cursor:pointer}textarea{width:100%;display:block}output,#salida-hex{display:block;font-weight:650;margin-top:.5rem}
 pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 :focus-visible{outline:3px solid #a3492b;outline-offset:3px}
-.tabla{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;font-weight:650}th,td{padding:.35rem .5rem;border-bottom:1px solid #c9d0c4}.error{color:#8f2f24}#form-hex button{margin-top:.55rem}#salida-hex{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.acciones{margin:.5rem 0}
+.tabla{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;font-weight:650}th,td{padding:.35rem .5rem;border-bottom:1px solid #c9d0c4}.error{color:#8f2f24}#form-hex button{margin-top:.55rem}#salida-hex{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}#puntos-hex{overflow-wrap:anywhere}.opcion-bom{font-weight:500;margin:.65rem 0}.opcion-bom input{margin-inline-end:.4rem}details{margin:.65rem 0}summary{cursor:pointer;font-weight:650}.acciones{margin:.5rem 0}
 </style>
 </head>
 <body><main>
-<nav aria-label="Navegación principal"><a href="manual-informatica.html#itinerario">Manual desde cero</a><a href="unidades-de-informacion.html">Unidades de información</a><a href="#inspector">Inspector</a><a href="#decodificar">Decodificador</a></nav>
+<nav aria-label="Navegación principal"><a href="manual-informatica.html#itinerario">Manual desde cero</a><a href="unidades-de-informacion.html">Unidades de información</a><a href="#inspector">Inspector</a><a href="#decodificar">Decodificador</a><a href="#detalles-archivo">BOM y saltos de línea</a></nav>
 <header>
 <h1>Del texto a los bytes</h1>
 <p>Representación de la información · Unicode y UTF-8</p>
@@ -34,12 +34,32 @@ pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 <section id="inspector">
 <h2>Inspeccionar un texto</h2>
 <label for="entrada">Texto de ejemplo</label><textarea id="entrada" rows="3" maxlength="120" spellcheck="false">café</textarea>
-<div class="acciones"><button type="button" id="compuesto">Cargar café compuesto</button><button type="button" id="descompuesto">Cargar café descompuesto</button><button type="button" id="emoji">Cargar símbolo</button><button type="button" id="emoji-unido">Cargar emoji compuesto</button><button type="button" id="guardar">Descargar texto original</button></div>
+<div class="acciones"><button type="button" id="compuesto">Cargar café compuesto</button><button type="button" id="descompuesto">Cargar café descompuesto</button><button type="button" id="emoji">Cargar símbolo</button><button type="button" id="emoji-unido">Cargar emoji compuesto</button><button type="button" id="enviar-hex">Enviar bytes originales al decodificador</button><button type="button" id="guardar">Descargar texto original</button></div>
 <output id="estado" aria-live="polite"></output>
 <h3>Original</h3><pre id="original"></pre>
 <h3>Versión normalizada en NFC</h3><pre id="normalizado"></pre>
 </section>
-<section id="decodificar"><h2>De bytes a texto</h2><p>Pega una secuencia de hasta 512 bytes, con dos cifras hexadecimales por byte. Puedes separar los bytes con espacios o pegarlos juntos. Prueba <code>63 61 66 C3 A9</code> y luego borra <code>A9</code>. El último byte queda incompleto y el decodificador avisa.</p><form id="form-hex" novalidate><label for="entrada-hex">Bytes hexadecimales</label><textarea id="entrada-hex" rows="2" maxlength="4096" spellcheck="false" aria-describedby="aviso-hex">63 61 66 C3 A9</textarea><button type="submit">Decodificar UTF-8</button><p id="aviso-hex" class="error" role="alert" hidden></p></form><output id="salida-hex" aria-live="polite"></output></section>
+<section id="decodificar">
+<h2>De bytes a texto</h2>
+<p>Introduce hasta 512 bytes, con dos cifras hexadecimales por byte. Puedes separar los pares con espacios o pegarlos juntos. Los ejemplos dejan ver bytes que suelen pasar desapercibidos al abrir un archivo en un editor.</p>
+<div class="acciones" aria-label="Ejemplos de bytes">
+<button type="button" class="ejemplo-hex" data-hex="41 0A 42">Salto LF</button>
+<button type="button" class="ejemplo-hex" data-hex="41 0D 0A 42">Salto CRLF</button>
+<button type="button" class="ejemplo-hex" data-hex="EF BB BF 63 61 66 C3 A9">Café con marca BOM</button>
+<button type="button" class="ejemplo-hex" data-hex="63 61 66 C3">Secuencia incompleta</button>
+</div>
+<form id="form-hex" novalidate>
+<label for="entrada-hex">Bytes hexadecimales</label><textarea id="entrada-hex" rows="2" maxlength="4096" spellcheck="false" aria-describedby="aviso-hex">63 61 66 C3 A9</textarea>
+<label class="opcion-bom"><input type="checkbox" id="conservar-bom" checked>Conservar el punto de código de la marca BOM inicial</label>
+<button type="submit">Decodificar UTF-8</button><p id="aviso-hex" class="error" role="alert" hidden></p>
+</form>
+<div aria-live="polite"><p id="salida-hex"></p><p id="resumen-hex" hidden></p><p id="puntos-hex" hidden></p></div>
+</section>
+<section id="detalles-archivo"><h2>Qué cambia aunque el texto se vea igual</h2>
+<details><summary>¿Por qué dos archivos de dos líneas pueden medir 3 y 4 bytes?</summary><p>En el primer ejemplo, <code>41 0A 42</code> guarda A, un salto LF y B. En el segundo, <code>41 0D 0A 42</code> usa CR y LF juntos para el salto. Al abrirlos, muestran dos líneas. Sus bytes, tamaño y cualquier verificación de integridad basada en esos bytes pueden ser distintos.</p></details>
+<details><summary>¿Qué son los tres bytes EF BB BF al principio de un archivo?</summary><p>Son la representación UTF-8 de U+FEFF. Al principio pueden usarse como marca de codificación (BOM). Algunos lectores la consumen al abrir el archivo y otros la conservan como punto de código. Usa la casilla para comparar ambos comportamientos. Los bytes de entrada se conservan en el campo hexadecimal. <a href="https://www.unicode.org/faq/utf_bom.html">Unicode Consortium · UTF-8 y BOM</a></p></details>
+<details><summary>¿Qué diferencia hay entre una secuencia incompleta y «cafÃ©»?</summary><p>Si falta un byte de continuación, el decodificador estricto para y avisa. En cambio, «cafÃ©» puede ser el resultado de interpretar bytes UTF-8 con otra codificación. Vuelve a abrir el archivo original usando la codificación correcta. <a href="https://www.rfc-editor.org/rfc/rfc3629.html">RFC 3629 · Secuencias UTF-8 válidas</a></p></details>
+</section>
 <section>
 <h2>Qué conviene recordar</h2>
 <ul>
@@ -47,9 +67,8 @@ pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 <li>Una secuencia puede verse igual y tener bytes distintos. NFC permite comparar representaciones canónicamente equivalentes. Conserva los bytes originales cuando lo que importa es la integridad del archivo.</li>
 <li>🙂 ocupa un punto de código y cuatro bytes. En cambio, 👩‍💻 agrupa tres puntos de código en un grafema y ocupa once bytes. En JavaScript, <code>.length</code> cuenta unidades UTF-16. En el caso de 🙂 da dos.</li>
 </ul>
-<p>Si aparece «cafÃ©», una causa posible es que los bytes de «é» en UTF-8 se hayan leído con otra codificación. Revisa cómo se guardó y cómo se abrió el archivo. Normalizar con NFC ayuda a comparar secuencias canónicamente equivalentes. Para corregir una lectura errónea hay que aplicar la codificación adecuada a los bytes.</p><p><a href="https://www.unicode.org/reports/tr29/">Unicode · límites de grafemas</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/TextDecoder">MDN · decodificación UTF-8</a></p><p>La práctica analiza texto del navegador. La descarga guarda los bytes UTF-8 mostrados para el texto original. Puedes usar el HTML sin conexión y leer el código comentado.</p>
+<p>Si aparece «cafÃ©», una causa posible es que los bytes de «é» en UTF-8 se hayan leído con otra codificación. Revisa cómo se guardó y cómo se abrió el archivo. Normalizar con NFC ayuda a comparar secuencias canónicamente equivalentes. Para corregir una lectura errónea hay que aplicar la codificación adecuada a los bytes.</p><p><a href="https://www.unicode.org/reports/tr29/">Unicode · límites de grafemas</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/TextDecoder">MDN · decodificación UTF-8</a></p><p>El laboratorio funciona en el navegador y puede usarse sin conexión al descargar el HTML. La descarga de texto genera los bytes UTF-8 del campo de texto actual. Para estudiar una secuencia exacta de bytes con CRLF o BOM, usa el campo hexadecimal.</p>
 </section>
-<p>Siguiente capítulo · <a href="imagenes-digitales.html">Imágenes digitales</a>.</p>
 <footer><p>Código bajo <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></footer>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="montaje.html" rel="prev">Anterior · Montaje de un PC desde cero</a></li><li><a href="manual-informatica.html#etapa-informacion">Ver esta etapa en el itinerario</a></li><li><a href="imagenes-digitales.html" rel="next">Siguiente · Imágenes digitales</a></li></ul></nav>
 </main>
@@ -63,7 +82,7 @@ function contarGrafemas(texto, segmentador) {
   if (!segmentador) return null;
   return Array.from(segmentador.segment(texto)).length;
 }
-function decodificarHex(entrada) {
+function decodificarHex(entrada, conservarBOM = true) {
   const texto = entrada.trim();
   if (!texto) throw new Error('Introduce al menos un byte hexadecimal.');
   // Admitimos pares separados por espacios o una secuencia continua de pares.
@@ -72,9 +91,11 @@ function decodificarHex(entrada) {
     throw new Error('Usa hasta 512 bytes, con dos cifras hexadecimales por byte.');
   }
   const bytes = Uint8Array.from(pares, par => Number.parseInt(par, 16));
+  const tieneBOM = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
   try {
-    // Conservamos un posible U+FEFF inicial y rechazamos secuencias inválidas.
-    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    // ignoreBOM omite el tratamiento especial, así que true conserva U+FEFF en la salida.
+    const decodificador = new TextDecoder('utf-8', { fatal: true, ignoreBOM: conservarBOM });
+    return { texto: decodificador.decode(bytes), cantidad: bytes.length, tieneBOM };
   } catch {
     throw new Error('La secuencia de bytes no es UTF-8 válido o está incompleta.');
   }
@@ -121,18 +142,46 @@ id('emoji-unido').addEventListener('click', () => cargar('👩‍💻'));
 function actualizarHex() {
     const aviso = id('aviso-hex');
     const campo = id('entrada-hex');
+    const resumen = id('resumen-hex');
+    const puntos = id('puntos-hex');
+    const conservarBOM = id('conservar-bom').checked;
     try {
-        id('salida-hex').textContent = 'Texto decodificado: ' + decodificarHex(campo.value);
+        const resultado = decodificarHex(campo.value, conservarBOM);
+        id('salida-hex').textContent = 'Texto decodificado: ' + resultado.texto;
+        let marca = 'Sin marca BOM inicial.';
+        if (resultado.tieneBOM) {
+            marca = conservarBOM ? 'Marca BOM inicial conservada.' : 'Marca BOM inicial omitida del texto.';
+        }
+        resumen.textContent = resultado.cantidad + (resultado.cantidad === 1 ? ' byte de entrada. ' : ' bytes de entrada. ') + marca;
+        puntos.textContent = 'Puntos de código obtenidos: ' + (inspeccionar(resultado.texto).puntos.join(' ') || 'ninguno');
+        resumen.hidden = false;
+        puntos.hidden = false;
         campo.removeAttribute('aria-invalid');
         aviso.hidden = true;
         aviso.textContent = '';
     } catch (error) {
         id('salida-hex').textContent = '';
+        resumen.hidden = true;
+        puntos.hidden = true;
         campo.setAttribute('aria-invalid', 'true');
         aviso.hidden = false;
         aviso.textContent = error.message;
     }
 }
+function cargarHex(bytes) {
+    id('entrada-hex').value = bytes;
+    actualizarHex();
+}
+for (const boton of document.querySelectorAll('.ejemplo-hex')) {
+    boton.addEventListener('click', () => cargarHex(boton.dataset.hex));
+}
+id('enviar-hex').addEventListener('click', () => {
+    // El decodificador recibe los bytes originales, sin aplicar NFC.
+    const bytes = codificador.encode(id('entrada').value);
+    cargarHex(Array.from(bytes, byte => hex(byte, 2)).join(' '));
+    id('entrada-hex').focus();
+});
+id('conservar-bom').addEventListener('change', actualizarHex);
 id('form-hex').addEventListener('submit', evento => { evento.preventDefault(); actualizarHex(); });
 actualizarHex();
 id('guardar').addEventListener('click', () => {
