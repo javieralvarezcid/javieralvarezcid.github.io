@@ -7,16 +7,16 @@
 <style>
 :root{font:1rem/1.65 system-ui,sans-serif;background:#f4f3e9;color:#172e28;--green:#165645;--line:#c9d0c4;--panel:#fffdf6}*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:.2em}:focus-visible{outline:3px solid #ad451b;outline-offset:3px}.wrap{width:min(70rem,100% - 2rem);margin-inline:auto}header,footer{border-block:1px solid var(--line);padding:.8rem 0}nav{display:flex;align-items:center;justify-content:space-between;gap:.55rem 1rem;flex-wrap:wrap}.hero{padding:clamp(2rem,7vw,5rem) 0 2rem}.hero p{max-width:65ch}h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.03em;margin:0 0 .45em}h1{font-size:clamp(2.6rem,6.8vw,5.7rem);max-width:20ch}h2{font-size:clamp(1.7rem,3.8vw,2.7rem)}h3{margin:0}section{border-top:1px solid var(--line);padding:1.8rem 0}.meta{color:var(--green);font-weight:750}.lead{font-size:1.15rem}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.9rem;padding:0;list-style-position:inside}.pasos li,.resultado{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1.2rem}.pasos h3{display:inline}.pasos p:last-child{margin-bottom:0}.tabla{overflow:auto}table{width:100%;min-width:42rem;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:.7rem;text-align:left;vertical-align:top}caption{text-align:left;font-weight:700;margin-bottom:.3rem}.resultado pre{overflow:auto;padding:.85rem;border-radius:.3rem;background:#e8eee6}.skip{position:absolute;background:white;padding:.5rem}.skip:not(:focus){clip-path:inset(50%)}
 
-.cierre-form label{display:block;font-weight:650;margin-top:.7rem}.cierre-form select,.cierre-form button,.cierre-form textarea{font:inherit;border:1px solid var(--green);border-radius:.35rem;padding:.45rem .65rem;background:var(--panel);color:inherit;max-width:100%}.cierre-form textarea{display:block;width:100%;margin-top:.35rem;font-family:ui-monospace,monospace;resize:vertical}.cierre-form button{cursor:pointer;background:var(--green);color:white}.cierre-form button[type=button]{color:var(--green);background:var(--panel)}.cierre-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}#estado-cierre{font-weight:650}
+.cierre-form label{display:block;font-weight:650;margin-top:.7rem}.cierre-form select,.cierre-form button,.cierre-form textarea{font:inherit;border:1px solid var(--green);border-radius:.35rem;padding:.45rem .65rem;background:var(--panel);color:inherit;max-width:100%}.cierre-form textarea{display:block;width:100%;margin-top:.35rem;font-family:ui-monospace,monospace;resize:vertical}.cierre-form button{cursor:pointer;background:var(--green);color:white}.cierre-form button[type=button]{color:var(--green);background:var(--panel)}.cierre-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}#estado-cierre{font-weight:650}.cierre-form button:disabled{opacity:.55;cursor:default}#acta-cierre{margin-block:1rem}
 </style></head><body>
-<a class="skip" href="#contenido">Saltar al contenido</a><header><nav class="wrap" aria-label="Principal"><a href="index.html#proyectos">Volver a proyectos</a></nav><p><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST · evaluación de controles</a> · <a href="manuales-y-herramientas.html#ciberseguridad">Manuales y herramientas</a></p>
+<a class="skip" href="#contenido">Saltar al contenido</a><header><nav class="wrap" aria-label="Principal"><a href="index.html#proyectos">Volver a proyectos</a><a href="cuaderno-ciberseguridad.html#tfm">Cuaderno de ciberseguridad</a></nav>
 </header>
-<section aria-labelledby="usar"><h2 id="usar">Probar y descargar</h2>
-<p><strong>Qué aporta.</strong> Me ayuda a decidir qué evidencia pedir antes de cerrar un hallazgo. <strong>Límite.</strong> Comprueba un informe ficticio. En una auditoría real hay que contrastar su origen y su contenido.</p>
-<p><a href="#cierre">Probar la demo</a> · <a href="tfm-auditoria.html" download="tfm-auditoria.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/tfm-auditoria.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p>
-</section>
 <main class="wrap" id="contenido">
 <div class="hero"><p class="meta">Máster Universitario en Ciberseguridad y Privacidad · UOC · 2025</p><h1>Auditoría de ciberseguridad y privacidad</h1><p class="lead">Mi TFM abordó una auditoría en un entorno real. Combiné el análisis técnico y forense con la revisión de la gestión de datos personales, la valoración de riesgos y la formulación de recomendaciones.</p><p>El caso de abajo aplica esa metodología a una organización ficticia. Los activos, responsables, referencias de evidencia y resultados de las pruebas son sintéticos.</p><a href="#demostracion">Ver la demostración reproducible</a></div>
+<section aria-labelledby="usar"><h2 id="usar">Probar y descargar</h2>
+<p><strong>Qué aporta.</strong> Me ayuda a decidir qué evidencia pedir antes de cerrar un hallazgo. <strong>Límite.</strong> Comprueba un informe ficticio. En una auditoría real hay que contrastar su origen y su contenido.</p>
+<p><a href="#cierre">Probar la demo</a> · <a id="descargar-html" href="tfm-auditoria.html" download="tfm-auditoria.html">Descargar HTML</a><span id="estado-descarga" role="status"></span> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/tfm-auditoria.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p><p><a href="manuales-y-herramientas.html#ciberseguridad">Consultar manuales y herramientas de ciberseguridad</a>.</p>
+</section>
 <section aria-labelledby="metodo"><h2 id="metodo">Cómo estructuré el TFM</h2><ol class="pasos">
 <li><h3>Definir el estudio</h3><p>Delimitar sistemas, procesos y datos. Formular objetivos y decidir qué observación permitiría evaluar cada control.</p></li>
 <li><h3>Recoger y analizar evidencias</h3><p>Examinar dispositivos y tráfico de red desde una perspectiva forense. Interpretar las observaciones técnicas y vincularlas a los controles revisados.</p></li>
@@ -26,11 +26,16 @@
 </ol><p>La memoria plantea un enfoque híbrido. Organiza el análisis técnico por fases y aplica principios ágiles para desarrollar las recomendaciones.</p></section>
 <section aria-labelledby="demostracion"><h2 id="demostracion">Del hallazgo a una comprobación</h2><p>Una organización ficticia usa una agenda y equipos compartidos. Cada fila identifica el estado del control y lo que permitiría comprobarlo. La prioridad del ejemplo usa una escala didáctica de 1 a 3 para probabilidad e impacto.</p>
 <div class="tabla" role="region" aria-label="Registro desplazable de controles" tabindex="0"><table><caption>Tres controles con datos sintéticos</caption><thead><tr><th scope="col">Control</th><th scope="col">Estado y evidencia</th><th scope="col">Prioridad</th><th scope="col">Acción y criterio de cierre</th></tr></thead><tbody>
-<tr><th scope="row">C01 · Restauración</th><td>No conforme. La copia existe y falta demostrar la recuperación. EV-FICT-01.</td><td>9 (3 × 3)</td><td>Operaciones restaura una copia en una base aislada. El cierre exige verificar el estado recuperado y registrar el resultado.</td></tr>
+<tr><th scope="row">C01 · Restauración</th><td>No conforme con el requisito de ensayar la recuperación. La revisión del registro de pruebas confirma que el ensayo programado quedó sin ejecutar. EV-FICT-01.</td><td>9 (3 × 3)</td><td>Operaciones restaura una copia en una base aislada. El cierre exige verificar el estado recuperado y registrar el resultado.</td></tr>
 <tr><th scope="row">C02 · Bloqueo de sesión</th><td>Pendiente. Falta observar el equipo con una sesión abierta.</td><td>4 (2 × 2)</td><td>Soporte comprueba y registra si el equipo se bloquea después del tiempo configurado.</td></tr>
 <tr><th scope="row">C03 · Segundo factor</th><td>Conforme en la cuenta de prueba. EV-FICT-03.</td><td>Sin acción pendiente</td><td>Registrar el resultado y repetir la comprobación si cambia la configuración.</td></tr>
 </tbody></table></div>
 <p>En C01, la recomendación se convierte en un ensayo reproducible. Se genera una copia, se simula el borrado de un registro y se restaura en una base independiente. La comprobación compara los registros recuperados con el estado esperado y ejecuta la verificación de integridad de SQLite.</p>
+<h3>Qué puede fallar y cómo se corrige</h3>
+<p><strong>Riesgo.</strong> Tras un borrado o una avería, una copia sin ensayar puede dejar la agenda inutilizable o devolver datos incompletos. El hallazgo C01 se refiere al ensayo omitido. El estado de la copia queda por comprobar mediante la restauración.</p>
+<p><strong>Corrección.</strong> Operaciones crea una copia coherente con la API de SQLite, simula la pérdida de un registro y restaura en otra base. Compara los registros de la restauración con los esperados y ejecuta <code>PRAGMA integrity_check</code> para revisar la estructura. El resultado pasa al expediente ficticio como EV-FICT-04.</p>
+<p><strong>Alcance.</strong> El ensayo cubre una base y dos registros ficticios. En un servicio real también comprobaría las dependencias, cuánto tiempo tarda en volver (RTO) y hasta qué punto pudo recuperarse la información (RPO), según los objetivos acordados.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST · Evaluar controles</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST · Planificación de contingencia</a> · <a href="https://sqlite.org/backup.html">SQLite · Copia en línea</a> · <a href="https://sqlite.org/pragma.html#pragma_integrity_check">SQLite · Comprobación estructural</a>.</p>
 <div class="resultado"><h3>Resultado del laboratorio sintético</h3><pre><code>{"estado": "restaurado", "registros_verificados": 2, "integrity_check": "ok"}</code></pre><a href="https://gitlab.com/javieralvarezcid/backup-sqlite/-/jobs/18641003878">Consultar la ejecución Docker en GitLab CI</a></div></section>
 <section aria-labelledby="cierre"><h2 id="cierre">¿Cuándo puedo cerrar el hallazgo de la copia?</h2>
 <p>En el caso ficticio, Operaciones demuestra la recuperación con un ensayo aislado. Para el cierre compruebo que se ejecutó la restauración, que se recuperaron los dos registros de prueba y que la revisión de la base terminó correctamente.</p>
@@ -39,6 +44,13 @@
 <label for="informe-cierre">Resultado del ensayo en JSON</label><textarea id="informe-cierre" name="informe" rows="6" spellcheck="false" required></textarea><div class="cierre-actions"><button type="submit">Evaluar informe</button></div></form>
 <noscript><p>Activa JavaScript para evaluar el informe en el navegador.</p></noscript><p id="estado-cierre" role="status" aria-live="polite"></p>
 <div id="resultado-cierre" hidden><div class="tabla" role="region" aria-label="Tabla de criterios de cierre" tabindex="0"><table><caption>Criterios del caso ficticio</caption><thead><tr><th scope="col">Comprobación</th><th scope="col">Esperado</th><th scope="col">Observado</th><th scope="col">Evaluación</th></tr></thead><tbody></tbody></table></div></div>
+<div class="resultado cierre-form" id="acta-cierre">
+<h3>Registrar la revisión del ensayo</h3>
+<p>Cuando el informe cumpla los tres criterios, compáralo con la salida del laboratorio. El acta registra tu confirmación y los resultados del ejemplo. La hora registrada corresponde a la exportación.</p>
+<label><input id="revisado-cierre" type="checkbox" disabled> He contrastado el informe con la salida del laboratorio ficticio.</label>
+<div class="cierre-actions"><button id="descargar-acta" type="button" disabled>Descargar acta JSON</button></div>
+<p id="estado-acta" role="status"></p>
+</div>
 <h3>Cómo lo comprobaría</h3><ol><li>Empiezo por el informe incompleto e identifico qué evidencia falta.</li><li>Cargo la restauración comprobada y contrasto los tres campos con la ejecución del laboratorio.</li><li>Cargo el informe que recupera un solo registro y dejo abierto el hallazgo.</li></ol>
 <h3>Qué me llevo</h3><p>El objetivo de la auditoría es poder justificar cada decisión. Si una prueba falla o falta evidencia, dejo registrada la próxima comprobación antes de dar el control por cerrado.</p>
 </section>
@@ -48,7 +60,8 @@
 <li><a href="cuaderno-ciberseguridad.html#controles">Registro de controles</a>. Vinculo la observación con el riesgo, la acción correctiva y un criterio de cierre.</li>
 <li><a href="cuaderno-ciberseguridad.html#sqlite">Ensayo de restauración</a>. Repito la comprobación y guardo un resultado que otra persona pueda revisar.</li>
 </ol></section>
-<section aria-labelledby="codigo"><h2 id="codigo">Código para reproducir el ejemplo</h2><ul><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Registro de controles</a>. Ejecuta <code>python3 auditoria.py ejemplo.csv</code> desde su carpeta. El ejemplo devuelve tres controles, uno conforme y dos acciones, con prioridades 9 y 4.</li><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Integridad de evidencias con SHA-256</a>. Comprueba archivos o carpetas contra una huella o un manifiesto de referencia.</li><li><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Laboratorio de restauración SQLite</a>. Incluye el ensayo sintético, pruebas automatizadas y el Dockerfile.</li></ul></section>
+<section aria-labelledby="codigo"><h2 id="codigo">Código para reproducir el ejemplo</h2><p>Descarga el laboratorio de GitLab y, en su carpeta, ejecuta las pruebas y genera el informe. Puedes pegar su JSON en el evaluador de esta página.</p><div class="resultado"><pre><code>python3 -m unittest -v
+python3 ensayo.py &gt; informe-restauracion.json</code></pre></div><ul><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Registro de controles</a>. Ejecuta <code>python3 auditoria.py ejemplo.csv</code> desde su carpeta. El ejemplo devuelve tres controles, uno conforme y dos acciones, con prioridades 9 y 4.</li><li><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Integridad de evidencias con SHA-256</a>. Comprueba archivos o carpetas contra una huella o un manifiesto de referencia.</li><li><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Laboratorio de restauración SQLite</a>. Incluye el ensayo sintético, pruebas automatizadas y el Dockerfile.</li></ul></section>
 <p><a href="cuaderno-ciberseguridad.html#tfm">Leer el propósito y la conclusión en mi cuaderno</a></p>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="cuaderno-ciberseguridad.html" rel="prev">Anterior · Cuaderno de ciberseguridad y forense</a></li><li><a href="manual-informatica.html#etapa-seguridad">Ver esta etapa en el itinerario</a></li><li><a href="index.html">Volver al mapa de informática</a></li></ul></nav>
 </main><footer><div class="wrap"><a href="index.html">Cuaderno de informática</a></div></footer><script>
@@ -100,17 +113,53 @@ function reviewRestore(report, criteria){
   return {checks,state};
 }
 
+function prepararActa(report, confirmado, fecha) {
+  const revision = reviewRestore(report, criteria);
+  if (!confirmado || !revision.checks.every(check => check.result === 'Coincide')) {
+    throw new Error('Para exportar el acta, evalúa un informe conforme y confirma su revisión.');
+  }
+  return {
+    tipo: 'acta_de_practica',
+    caso: 'Organización ficticia',
+    control: 'C01',
+    evidencia: 'EV-FICT-04',
+    fecha_registro_utc: fecha,
+    revision_declarada: true,
+    resultado: 'criterios_del_ensayo_satisfechos',
+    comprobaciones: revision.checks.map(({label,expected,actual}) => ({
+      comprobacion: label, esperado: expected, observado: actual
+    }))
+  };
+}
+
 function runRestoreReview(){
   const form=document.querySelector('#prueba-cierre');
   const input=form.elements.informe;
   const status=document.querySelector('#estado-cierre');
   const results=document.querySelector('#resultado-cierre');
   const body=results.querySelector('tbody');
+  const revisado=document.querySelector('#revisado-cierre');
+  const descarga=document.querySelector('#descargar-acta');
+  const estadoActa=document.querySelector('#estado-acta');
+  let informeEvaluado=null;
+  function reiniciarActa(){
+    informeEvaluado=null;
+    revisado.checked=false;
+    revisado.disabled=true;
+    descarga.disabled=true;
+    estadoActa.textContent='';
+  }
   function show(){
+    reiniciarActa();
     body.replaceChildren();
     results.hidden=true;
     try{
-      const report=reviewRestore(JSON.parse(input.value),criteria);
+      const datos=JSON.parse(input.value);
+      const report=reviewRestore(datos,criteria);
+      if(report.checks.every(check=>check.result==='Coincide')){
+        informeEvaluado=datos;
+        revisado.disabled=false;
+      }
       for(const check of report.checks){
         const row=body.insertRow();
         const label=document.createElement('th');
@@ -126,7 +175,23 @@ function runRestoreReview(){
     }
   }
   form.addEventListener('submit',event=>{event.preventDefault();show();});
+  revisado.addEventListener('change',()=>{
+    descarga.disabled=!revisado.checked;
+    estadoActa.textContent='';
+  });
+  descarga.addEventListener('click',()=>{
+    // Solo se exportan los criterios evaluados y la confirmación de revisión.
+    const acta=prepararActa(informeEvaluado,revisado.checked,new Date().toISOString());
+    const url=URL.createObjectURL(new Blob([JSON.stringify(acta,null,2)+'\n'],{type:'application/json'}));
+    const enlace=document.createElement('a');
+    enlace.href=url;
+    enlace.download='acta-restauracion-c01.json';
+    enlace.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    estadoActa.textContent='Acta de práctica generada.';
+  });
   form.addEventListener('input',()=>{
+    reiniciarActa();
     results.hidden=true;
     status.textContent='Informe modificado. Pulsa Evaluar informe.';
   });
@@ -139,5 +204,25 @@ function runRestoreReview(){
   show();
 }
 runRestoreReview();
+
+// Descargo el HTML original para poder abrirlo después sin conexión.
+const enlaceHtml = document.getElementById('descargar-html');
+enlaceHtml.addEventListener('click', async evento => {
+    evento.preventDefault();
+    const estado = document.getElementById('estado-descarga');
+    estado.textContent = '';
+    try {
+        const respuesta = await fetch(enlaceHtml.href);
+        if (!respuesta.ok) throw new Error('No se pudo leer el archivo.');
+        const url = URL.createObjectURL(await respuesta.blob());
+        const archivo = document.createElement('a');
+        archivo.href = url;
+        archivo.download = enlaceHtml.download;
+        archivo.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+        estado.textContent = 'Para guardar esta copia, usa Guardar página en el navegador.';
+    }
+});
 </script>
 </body></html>
