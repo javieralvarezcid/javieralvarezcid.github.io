@@ -24,7 +24,8 @@ pre{overflow:auto;background:#efefe5;padding:.75rem;line-height:1.45}
 <h1>Del texto a los bytes</h1>
 <p>Representación de la información · Unicode y UTF-8</p>
 <p>Me sirve para recordar qué guardamos cuando escribimos texto. Distingo lo que vemos en pantalla, los puntos de código de Unicode y los bytes que se escribirían en un archivo UTF-8.</p>
-<nav aria-label="Descargas y documentación"><a href="bytes-y-texto.html?descarga=1" download="bytes-y-texto.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/bytes-y-texto.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc3629.html">UTF-8</a><a href="https://www.unicode.org/reports/tr15/">Normalización Unicode</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder">Manual de TextEncoder</a></nav>
+<nav aria-label="Descargas y documentación"><a id="guardar-html" href="bytes-y-texto.html?descarga=1" download="bytes-y-texto.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/bytes-y-texto.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc3629.html">UTF-8</a><a href="https://www.unicode.org/reports/tr15/">Normalización Unicode</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder">Manual de TextEncoder</a></nav>
+<p id="aviso-descarga" role="status" hidden></p>
 </header>
 <section aria-labelledby="niveles"><h2 id="niveles">Lo que ves y lo que se guarda</h2>
 <p><strong>Unicode</strong> asigna números llamados puntos de código, como U+00E9 para «é». <strong>UTF-8</strong> indica cómo escribir esos números en bytes. Un <strong>grafema</strong> es la unidad que suele percibirse como un carácter. Puede reunir varios puntos de código, como una letra y su tilde o una secuencia emoji.</p>
@@ -184,14 +185,33 @@ id('enviar-hex').addEventListener('click', () => {
 id('conservar-bom').addEventListener('change', actualizarHex);
 id('form-hex').addEventListener('submit', evento => { evento.preventDefault(); actualizarHex(); });
 actualizarHex();
-id('guardar').addEventListener('click', () => {
-    const bytes = inspeccionar(id('entrada').value).bytes;
-    const url = URL.createObjectURL(new Blob([bytes], {type:'text/plain;charset=utf-8'}));
+function descargarArchivo(contenido, nombre, tipo) {
+    const url = URL.createObjectURL(new Blob([contenido], {type: tipo}));
     const enlace = document.createElement('a');
     enlace.href = url;
-    enlace.download = 'texto-original.txt';
+    enlace.download = nombre;
     enlace.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+id('guardar').addEventListener('click', () => {
+    const bytes = inspeccionar(id('entrada').value).bytes;
+    descargarArchivo(bytes, 'texto-original.txt', 'text/plain;charset=utf-8');
+});
+id('guardar-html').addEventListener('click', async evento => {
+    if (location.protocol === 'file:' || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+    evento.preventDefault();
+    const enlace = evento.currentTarget;
+    const aviso = id('aviso-descarga');
+    aviso.hidden = true;
+    try {
+        // Descargamos el archivo servido para que la copia conserve el código del laboratorio.
+        const respuesta = await fetch(enlace.href);
+        if (!respuesta.ok) throw new Error('No se pudo leer el HTML.');
+        descargarArchivo(await respuesta.arrayBuffer(), enlace.download, 'application/octet-stream');
+    } catch {
+        aviso.textContent = 'No se pudo descargar el HTML. Usa el enlace al código en GitHub para obtener el archivo.';
+        aviso.hidden = false;
+    }
 });
 actualizar();
 </script>
