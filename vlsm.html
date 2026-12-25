@@ -34,7 +34,7 @@ Impresoras, 6</textarea>
 </div>
 <section class="panel nota" id="detalle" aria-labelledby="asignacion" hidden><h2 id="asignacion">Asignación</h2><div class="tabla" role="region" aria-label="Tabla desplazable de subredes" tabindex="0"><table><caption>Subredes de mayor a menor tamaño</caption><thead><tr><th scope="col">Red</th><th scope="col">Hosts pedidos</th><th scope="col">Hosts útiles</th><th scope="col">Hosts libres</th><th scope="col">Direcciones del bloque</th><th scope="col">Red y prefijo</th><th scope="col">Máscara</th><th scope="col">Primer host</th><th scope="col">Último host</th><th scope="col">Difusión</th></tr></thead><tbody id="filas"></tbody></table></div></section>
 <section class="nota"><h2>Cómo se calcula</h2><p>El prefijo indica cuántos de los 32 bits identifican la red. Un <code>/26</code> deja 6 bits para direcciones dentro del bloque. Eso da 64 direcciones, de las que 62 pueden asignarse a hosts en una subred convencional.</p><ol><li>Suma dos direcciones a los hosts pedidos, una para la red y otra para difusión.</li><li>Redondea al siguiente tamaño que sea potencia de dos. Para 28 hosts, 28 + 2 = 30 y el bloque mínimo es de 32 direcciones.</li><li>Resta a 32 el número de bits que necesitas para ese bloque. Con 32 direcciones son 5 bits y resulta un <code>/27</code>.</li></ol><p>El espacio libre dentro de una subred sirve para ampliar esa red. El espacio sin asignar del bloque general puede emplearse para otras subredes.</p><p><a href="https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1">Prefijos y tamaños de bloques en RFC 4632</a>.</p><p>Se reserva un bloque de potencia de dos para cada red, sumando dos direcciones a los hosts pedidos para red y difusión. Se asignan primero los bloques grandes. Esta práctica usa subredes convencionales hasta /30.</p><p><strong>Reto.</strong> Carga el bloque /26. La suma de hosts solicitados parece caber. Explica por qué la asignación falla y encuentra el bloque menor que la admite.</p></section>
-<nav aria-label="Código y práctica"><a href="vlsm.html" download="vlsm.html">Descargar planificador HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/vlsm.html">Ver código en GitHub</a><a href="informatica-gestion-umh.html#sistemas">Más prácticas de esta área</a></nav>
+<nav aria-label="Código y práctica"><a id="descargar-html" href="vlsm.html" download="vlsm.html">Descargar planificador HTML</a><span id="estado-descarga" role="status"></span><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/vlsm.html">Ver código en GitHub</a><a href="informatica-gestion-umh.html#sistemas">Más prácticas de esta área</a></nav>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="apache-mysql.html" rel="prev">Anterior · Apache y MySQL</a></li><li><a href="manual-informatica.html#etapa-sistemas-redes">Ver esta etapa en el itinerario</a></li><li><a href="encaminamiento-ipv4.html" rel="next">Siguiente · Encaminamiento IPv4</a></li></ul></nav>
 </main><footer><div class="wrap"><a href="index.html">Cuaderno de informática</a></div></footer>
 <script>
@@ -136,6 +136,26 @@ field("plan").addEventListener("submit",event=>{
     field("estado").className = "error";
     field("estado").textContent = error.message;
   }
+});
+
+// Descargo el HTML original para poder abrirlo después sin conexión.
+const enlaceHtml = document.getElementById('descargar-html');
+enlaceHtml.addEventListener('click', async evento => {
+    evento.preventDefault();
+    const estado = document.getElementById('estado-descarga');
+    estado.textContent = '';
+    try {
+        const respuesta = await fetch(enlaceHtml.href);
+        if (!respuesta.ok) throw new Error('No se pudo leer el archivo.');
+        const url = URL.createObjectURL(await respuesta.blob());
+        const archivo = document.createElement('a');
+        archivo.href = url;
+        archivo.download = enlaceHtml.download;
+        archivo.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+        estado.textContent = 'Para guardar esta copia, usa Guardar página en el navegador.';
+    }
 });
 </script>
 </body>
