@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puertas lógicas y sumador | Jardín digital</title><meta name="description" content="Pasa de una tabla de verdad a un circuito que suma bits. Cambia las entradas y sigue cómo se calcula el acarreo.">
+<link rel="canonical" href="https://javieralvarezcid.github.io/puertas-logicas-y-sumador.html"><link rel="stylesheet" href="hardware-manual.css?v=fotos-20261222">
+<style>
+main{max-width:56rem}.practica{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:clamp(.8rem,3vw,1.65rem)}.practica label{font-weight:bold;display:block}.practica input,.practica select,.practica button{min-height:44px}.practica input[type=checkbox]{min-height:0;width:1.15rem;height:1.15rem}.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem 1rem}.campos input,.campos select{width:100%;margin:0}.tabla{overflow-x:auto}.tabla th,.tabla td{text-align:center}.tabla tr[aria-current=true]{outline:2px solid var(--green);outline-offset:-2px;font-weight:bold}.interruptores{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.interruptores label{display:flex;align-items:center;gap:.4rem;min-height:44px;margin:0}.practica output{display:block;font-weight:bold}
+</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a><nav aria-label="Navegación principal"><ul><li><a href="index.html">Jardín digital</a></li><li><a href="manual-informatica.html#etapa-fundamentos">Etapa de fundamentos</a></li><li><a href="#practica">Práctica</a></li></ul></nav>
+<main id="contenido"><header><h1>Puertas lógicas y sumador</h1><p>Pasa de una tabla de verdad a un circuito que suma bits. Cambia las entradas y sigue cómo se calcula el acarreo.</p></header>
+<section><h2>De lo verdadero y falso a las señales</h2><p>En un circuito digital interpretamos dos rangos de tensión como 0 y 1. Los rangos concretos dependen del componente. Una puerta toma uno o más valores de entrada y devuelve el resultado que marca su tabla de verdad.</p><dl><dt><strong>NOT</strong></dt><dd>Invierte su entrada.</dd><dt><strong>AND</strong></dt><dd>Da 1 cuando las dos entradas valen 1.</dd><dt><strong>OR</strong></dt><dd>Da 1 cuando al menos una entrada vale 1.</dd><dt><strong>XOR</strong></dt><dd>Da 1 cuando las dos entradas son distintas.</dd></dl></section>
+<section id="practica"><h2>Prueba el sumador de un bit</h2><p>Empieza con el acarreo de entrada a cero. Si A y B valen 1, <code>1 + 1 = 10</code> en binario. XOR da el bit de suma (0) y AND indica el acarreo (1). Ese es un semisumador. El sumador completo también recibe el acarreo de la columna anterior.</p>
+<div class="practica"><fieldset><legend>Entradas · Selecciona para poner el valor a 1</legend><div class="interruptores"><label><input type="checkbox" id="a" checked> Bit A</label><label><input type="checkbox" id="b" checked> Bit B</label><label><input type="checkbox" id="c"> Acarreo de entrada</label></div></fieldset><output id="total" for="a b c" aria-live="polite"></output><ol><li>XOR de A y B · <strong id="xor"></strong></li><li>AND de A y B · <strong id="and"></strong></li><li>AND entre el primer XOR y el acarreo de entrada · <strong id="and-c"></strong></li><li>La suma hace XOR entre el primer resultado y el acarreo de entrada. El acarreo de salida combina los dos AND con OR.</li></ol><div class="tabla"><table><caption>Tabla de verdad del sumador completo</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Acarreo de entrada</th><th scope="col">Suma</th><th scope="col">Acarreo de salida</th></tr></thead><tbody id="filas"></tbody></table></div><noscript><p>El simulador necesita JavaScript. Como ejemplo, con las tres entradas en 1, salen un 1 de suma y un 1 de acarreo, que juntos forman 11 en binario.</p></noscript></div>
+<details><summary>Repaso · ¿Qué sale con A = 0, B = 1 y acarreo de entrada = 1?</summary><p>La suma vuelve a ser 10 en binario. Sale un 0 en esta columna y se pasa un 1 a la siguiente.</p></details></section>
+<section><h2>De uno a ocho bits</h2><p>Conecta el acarreo de salida de una columna a la entrada de la siguiente. La primera columna, la de menor peso, comienza con acarreo cero. Puedes seguirlo en el <a href="estructura-computadores.html#sumador">sumador de ocho bits de la CPU</a>.</p><ul><li><a href="https://www.nand2tetris.org/project01">Nand2Tetris · Puertas lógicas y simulador</a>.</li><li><a href="https://www.nand2tetris.org/project02">Nand2Tetris · Sumadores y ALU</a>.</li></ul></section>
+<p><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/puertas-logicas-y-sumador.html">Consultar o descargar el código en GitHub</a></p>
+<nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul><li><a href="logica-proposicional.html" rel="prev">Anterior · Tablas de verdad</a></li><li><a href="manual-informatica.html#etapa-fundamentos">Ver esta etapa en el itinerario</a></li><li><a href="estructura-computadores.html" rel="next">Siguiente · De las puertas lógicas a una CPU</a></li></ul></nav>
+</main><script>
+function sumarBits(a,b,entrada) {
+  // XOR identifica dos bits distintos. El acarreo sale si hay al menos dos unos.
+  const distinto = a ^ b;
+  const llevanAB = a & b;
+  const llevanEntrada = distinto & entrada;
+  return { distinto, llevanAB, llevanEntrada, suma: distinto ^ entrada, acarreo: llevanAB | llevanEntrada };
+}
+
+const el = id => document.getElementById(id);
+const entradas = ['a', 'b', 'c'].map(el);
+const filas = [];
+for (let i = 0; i < 8; i++) {
+  const a = i >> 2, b = (i >> 1) & 1, c = i & 1;
+  const { suma, acarreo } = sumarBits(a,b,c);
+  const fila = document.createElement('tr');
+  for (const valor of [a,b,c,suma,acarreo]) {
+    const celda = document.createElement('td');
+    celda.textContent = valor;
+    fila.append(celda);
+  }
+  el('filas').append(fila);
+  filas.push(fila);
+}
+function actualizar() {
+  const [a,b,c] = entradas.map(casilla => Number(casilla.checked));
+  const { distinto, llevanAB, llevanEntrada, suma, acarreo } = sumarBits(a,b,c);
+  el('xor').textContent = distinto;
+  el('and').textContent = llevanAB;
+  el('and-c').textContent = llevanEntrada;
+  el('total').textContent = 'Suma ' + suma + ' · Acarreo de salida ' + acarreo + ' · Resultado binario ' + acarreo + suma;
+  filas.forEach((fila,i) => fila.setAttribute('aria-current', String(i === a * 4 + b * 2 + c)));
+}
+entradas.forEach(casilla => casilla.addEventListener('change', actualizar));
+actualizar();
+</script></body></html>
