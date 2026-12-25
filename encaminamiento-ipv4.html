@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse}.tabla{overflow-x:auto;margin-top:1rem
 <h1>Encaminamiento IPv4</h1>
 <p>Redes de Computadores, UMH y UA</p>
 <p>En el primer ejercicio decidía cuándo usar la puerta de enlace. Aquí miro qué hace esa puerta de enlace cuando recibe un paquete. Comparo la IP de destino con su tabla de rutas y sigo únicamente el siguiente salto.</p>
-<nav aria-label="Descargas y documentación"><a href="encaminamiento-ipv4.html" download="encaminamiento-ipv4.html">Descargar laboratorio HTML</a><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/encaminamiento-ipv4.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3">Selección del siguiente salto</a><a href="https://www.rfc-editor.org/rfc/rfc4632.html">Prefijos CIDR</a><a href="https://beej.us/guide/bgnet/">Libro abierto de programación de redes</a></nav>
+<nav aria-label="Descargas y documentación"><a id="descargar-html" href="encaminamiento-ipv4.html" download="encaminamiento-ipv4.html">Descargar laboratorio HTML</a><span id="estado-descarga" role="status"></span><a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/encaminamiento-ipv4.html">Ver código en GitHub</a><a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3">Selección del siguiente salto</a><a href="https://www.rfc-editor.org/rfc/rfc4632.html">Prefijos CIDR</a><a href="https://beej.us/guide/bgnet/">Libro abierto de programación de redes</a></nav>
 </header>
 <section>
 <h2>Elige una ruta</h2>
@@ -33,6 +33,11 @@ table{width:100%;border-collapse:collapse}.tabla{overflow-x:auto;margin-top:1rem
 <label><input id="ruta-defecto" type="checkbox" checked> Incluir la ruta por defecto</label>
 <button>Consultar tabla</button>
 </form>
+<div class="acciones" aria-label="Destinos de ejemplo">
+<button type="button" data-destino="10.20.30.127">Probar .127</button>
+<button type="button" data-destino="10.20.30.128">Probar .128</button>
+<button type="button" data-destino="198.51.100.8">Probar destino externo</button>
+</div>
 <output id="eleccion" aria-live="polite"></output>
 <div class="tabla" tabindex="0" role="region" aria-label="Tabla de rutas y resultados"><table>
 <thead><tr><th scope="col">Prefijo</th><th scope="col">Siguiente salto</th><th scope="col">Métrica</th><th scope="col">Resultado</th></tr></thead>
@@ -44,6 +49,7 @@ table{width:100%;border-collapse:collapse}.tabla{overflow-x:auto;margin-top:1rem
 <ul>
 <li><strong>10.20.30.50</strong>. Coincide con /8 y /24. Comprueba qué ruta /24 gana y por qué.</li>
 <li><strong>10.20.30.140</strong>. Coincide también con /25. Comprueba por qué esta ruta gana aunque su métrica sea mayor.</li>
+<li><strong>10.20.30.127 y 10.20.30.128</strong>. Son consecutivas. El bloque <code>10.20.30.128/25</code> empieza en .128, así que solo la segunda coincide con él. Aquí comparo destinos con una tabla, sin asignar direcciones a equipos.</li>
 <li><strong>10.20.4.1</strong>. Comprueba cuándo basta la ruta /8.</li>
 <li><strong>198.51.100.8</strong>. Consulta con y sin ruta por defecto.</li>
 </ul>
@@ -83,6 +89,14 @@ function elegir(numero, disponibles) {
         .sort((a, b) => b.bits - a.bits || a.metrica - b.metrica)[0];
 }
 
+function explicarRuta(numero, ruta, seleccion) {
+    if (numero === null) return 'Sin evaluar';
+    if (!coincide(numero, ruta)) return 'El destino queda fuera del prefijo';
+    if (ruta === seleccion) return 'Elegida';
+    // La métrica solo desempata entre las rutas coincidentes de igual longitud.
+    return ruta.bits < seleccion.bits ? 'Coincide · Prefijo menos específico' : 'Coincide · Métrica mayor';
+}
+
 function consultar() {
     const numero = numeroIPv4(id('destino').value);
     const disponibles = rutas.filter(ruta => ruta.bits !== 0 || id('ruta-defecto').checked);
@@ -94,7 +108,7 @@ function consultar() {
         const tr = document.createElement('tr');
         const ganadora = ruta === seleccion;
         if (ganadora) tr.className = 'elegida';
-        const estado = numero === null ? 'Sin evaluar' : ganadora ? 'Elegida' : coincide(numero, ruta) ? 'Coincide' : 'No coincide';
+        const estado = explicarRuta(numero, ruta, seleccion);
         for (const valor of [ruta.red + '/' + ruta.bits, ruta.salto, ruta.metrica, estado]) {
             const td = document.createElement('td');
             td.textContent = valor;
@@ -106,6 +120,33 @@ function consultar() {
 
 id('consulta').addEventListener('submit', evento => { evento.preventDefault(); consultar(); });
 id('ruta-defecto').addEventListener('change', consultar);
+// Los ejemplos cambian el destino y conservan la opción de ruta por defecto.
+document.querySelectorAll('[data-destino]').forEach(boton => {
+    boton.addEventListener('click', () => {
+        id('destino').value = boton.dataset.destino;
+        consultar();
+    });
+});
 consultar();
+
+// Descargo el HTML original para poder abrirlo después sin conexión.
+const enlaceHtml = document.getElementById('descargar-html');
+enlaceHtml.addEventListener('click', async evento => {
+    evento.preventDefault();
+    const estado = document.getElementById('estado-descarga');
+    estado.textContent = '';
+    try {
+        const respuesta = await fetch(enlaceHtml.href);
+        if (!respuesta.ok) throw new Error('No se pudo leer el archivo.');
+        const url = URL.createObjectURL(await respuesta.blob());
+        const archivo = document.createElement('a');
+        archivo.href = url;
+        archivo.download = enlaceHtml.download;
+        archivo.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+        estado.textContent = 'Para guardar esta copia, usa Guardar página en el navegador.';
+    }
+});
 </script>
 </body></html>
