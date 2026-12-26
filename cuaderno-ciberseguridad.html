@@ -61,6 +61,8 @@ footer { margin-top: 2rem; }
 .iam-tabla:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
 .iam-tabla table { min-width: 39rem; }
 .iam-diferencia { background: #fff3e3; }
+#devsecops-ci pre { overflow: auto; }
+#ci-resultado { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -83,6 +85,7 @@ footer { margin-top: 2rem; }
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#permisos-cloud">Permisos mínimos en la nube</a></li>
 <li><a href="#auditoria-cloud">Registro y alertas en la nube</a></li>
+<li><a href="#devsecops-ci">Verificación de entregas en CI</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
@@ -462,6 +465,37 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 <p><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS · Eventos de datos en CloudTrail</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html">AWS · Eventos de Amazon S3</a> · <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/monitor-cloudtrail-log-files-with-cloudwatch-logs.html">AWS · Supervisión con CloudWatch Logs</a>.</p>
 <p><a href="#permisos-cloud">Volver a permisos mínimos</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
+<section id="devsecops-ci" aria-labelledby="t-devsecops-ci">
+<h2 id="t-devsecops-ci">DevSecOps · Verificar antes de entregar</h2>
+<p>En el <a href="#auditoria-cloud">caso de auditoría en la nube</a>, comprobar la configuración y conservar el resultado eran tareas distintas. Aquí llevo esa idea a CI. Antes de entregar una versión, quiero evidencia de que pasaron sus pruebas y la auditoría prevista para el cambio.</p>
+<p><strong>Fallo ficticio.</strong> El trabajo de auditoría no entrega su informe. Si se toma ese silencio como «cero hallazgos», la entrega podría avanzar sin la comprobación. El control de este ejemplo exige los tres valores del informe y usa un código de salida para decidir si el trabajo puede continuar.</p>
+<div class="incidente-form">
+<label for="ci-caso">Informe sintético</label>
+<select id="ci-caso"><option value="incompleto">Falta la auditoría</option><option value="bloqueado">Existe un hallazgo bloqueante</option><option value="aprobado">Todas las comprobaciones superadas</option></select>
+<div class="acciones-incidente"><button type="button" id="ci-descargar-informe">Descargar informe JSON</button><button type="button" id="ci-descargar-python">Descargar verificador Python</button></div>
+</div>
+<pre id="ci-informe"></pre>
+<p id="ci-resultado" role="status" aria-live="polite"></p>
+<noscript><p>El selector y las descargas del ejercicio requieren JavaScript.</p></noscript>
+<h3>Repetir la verificación</h3>
+<p>Guarda ambos archivos en una carpeta y ejecuta el comando con <a href="https://www.python.org/downloads/">Python 3</a>. <code>pruebas</code> y <code>auditoria</code> son resultados booleanos. <code>bloqueantes</code> es el número de hallazgos que la política ficticia considera impeditivos.</p>
+<pre><code>python3 verificar_entrega.py informe.json</code></pre>
+<ul><li><strong>0.</strong> Las comprobaciones del ejemplo se han satisfecho.</li><li><strong>1.</strong> Hay una comprobación fallida o un hallazgo bloqueante.</li><li><strong>2.</strong> El informe no está disponible, es inválido o carece de campos obligatorios.</li></ul>
+<details class="casos-defensivos"><summary>Ver el trabajo de ejemplo para GitLab CI</summary>
+<p>Puedes probar este fragmento en un repositorio de demostración con los dos archivos descargados. En un flujo real, los trabajos anteriores deben generar el informe de la misma revisión de código. Este ejemplo conserva la decisión en <code>resultado.json</code> incluso cuando la comprobación falla.</p>
+<pre><code>verificar_entrega:
+  image: python:3.12
+  script:
+    - python3 verificar_entrega.py informe.json &gt; resultado.json
+  allow_failure: false
+  artifacts:
+    when: always
+    paths:
+      - resultado.json</code></pre></details>
+<h3>Qué evidencia reviso</h3>
+<p>Compruebo que los casos con fallo y sin informe devuelven un código distinto de cero, y que una entrega conforme devuelve cero. El script valida un resumen sintético. En un flujo real también verificaría qué trabajo produjo el informe y a qué revisión pertenece.</p>
+<p><a href="https://docs.gitlab.com/ci/yaml/#allow_failure">GitLab · Tratamiento de trabajos fallidos</a> · <a href="https://docs.gitlab.com/ci/jobs/job_artifacts/">GitLab · Artefactos de trabajos</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST · Desarrollo seguro</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
 <h2 id="t-fortificacion">Fortificación y verificación de sistemas</h2>
 <h3 id="fortificacion-temas">Temas y comprobaciones</h3>
@@ -533,7 +567,48 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="encaminamiento-ipv4.html" rel="prev">Anterior · Encaminamiento IPv4</a></li><li><a href="manual-informatica.html#etapa-seguridad">Ver esta etapa en el itinerario</a></li><li><a href="tfm-auditoria.html" rel="next">Siguiente · Caso de auditoría del TFM</a></li></ul></nav>
-</main><script>
+</main><script type="text/plain" id="ci-fuente-python">
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Evalúa un informe sintético y devuelve un código de salida para CI."""
+import argparse
+import json
+from pathlib import Path
+
+
+def evaluar(informe):
+    # Cada campo debe existir y tener el tipo esperado. Cero hallazgos es un valor.
+    campos = ("pruebas", "auditoria", "bloqueantes")
+    if not isinstance(informe, dict) or any(campo not in informe for campo in campos):
+        return 2, "Informe incompleto: faltan campos obligatorios."
+    if (type(informe["pruebas"]) is not bool
+        or type(informe["auditoria"]) is not bool
+        or type(informe["bloqueantes"]) is not int
+        or informe["bloqueantes"] < 0):
+        return 2, "Informe inválido: comprueba los tipos y el número de hallazgos."
+    if not (informe["pruebas"] and informe["auditoria"]) or informe["bloqueantes"] > 0:
+        return 1, "Entrega bloqueada: hay comprobaciones fallidas o hallazgos bloqueantes."
+    return 0, "Criterios del ejemplo satisfechos."
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("informe", type=Path)
+    ruta = parser.parse_args().informe
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        codigo, mensaje = 2, "Informe ausente, ilegible o con JSON inválido."
+    else:
+        codigo, mensaje = evaluar(datos)
+    print(json.dumps({"codigo": codigo, "mensaje": mensaje}, ensure_ascii=False))
+    return codigo
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</script>
+<script>
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
 function iniciarRespuesta() {
@@ -795,6 +870,39 @@ function mostrarAuditoriaNube() {
   actualizar();
 }
 mostrarAuditoriaNube();
+
+function mostrarControlEntrega() {
+  const id = nombre => document.getElementById('ci-' + nombre);
+  const selector = id('caso');
+  const informes = {
+    incompleto: { pruebas: true, bloqueantes: 0 },
+    bloqueado: { pruebas: true, auditoria: true, bloqueantes: 1 },
+    aprobado: { pruebas: true, auditoria: true, bloqueantes: 0 }
+  };
+  function actualizar() {
+    // Los informes de ejemplo pasan por los mismos criterios que el script descargable.
+    const datos = informes[selector.value];
+    const incompleto = !Object.hasOwn(datos, 'auditoria');
+    const bloqueado = !datos.pruebas || !datos.auditoria || datos.bloqueantes > 0;
+    const codigo = incompleto ? 2 : bloqueado ? 1 : 0;
+    const mensajes = ['Criterios del ejemplo satisfechos.', 'Entrega bloqueada: hay comprobaciones fallidas o hallazgos bloqueantes.', 'Informe incompleto: faltan campos obligatorios.'];
+    id('informe').textContent = JSON.stringify(datos, null, 2);
+    id('resultado').textContent = 'Código de salida ' + codigo + '. ' + mensajes[codigo];
+  }
+  function descargar(nombre, contenido, tipo) {
+    const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  selector.addEventListener('change', actualizar);
+  id('descargar-informe').addEventListener('click', () => descargar('informe.json', id('informe').textContent + '\n', 'application/json'));
+  id('descargar-python').addEventListener('click', () => descargar('verificar_entrega.py', id('fuente-python').textContent.trimStart(), 'text/plain;charset=utf-8'));
+  actualizar();
+}
+mostrarControlEntrega();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
