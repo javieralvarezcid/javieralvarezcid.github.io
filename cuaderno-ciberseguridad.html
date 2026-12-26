@@ -615,6 +615,23 @@ python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json</code></pr
 
 <h3>Cómo funciona el código</h3><p>El ensayo crea datos ficticios, toma una copia, simula un borrado y restaura en otra base. Compara los registros recuperados y ejecuta la comprobación de integridad de SQLite. La comparación comprueba el contenido y SQLite revisa la estructura de la base.</p>
 <h3>Qué me llevo</h3><p>Compruebo tanto que la base se puede leer como que vuelven los registros que esperaba recuperar.</p>
+<h3 id="recuperacion-objetivos">Medir la recuperación con RPO y RTO</h3>
+<p>En el caso ficticio de la agenda, el servicio se interrumpe a las <strong>09:00 UTC</strong>. Hay copias de las 08:40 y 08:55. El equipo quiere recuperar un estado de datos con una antigüedad máxima de <strong>10 minutos (RPO)</strong> y volver a prestar el servicio en un máximo de <strong>25 minutos (RTO)</strong>.</p>
+<dl><dt><strong>RPO · Objetivo de punto de recuperación</strong></dt><dd>Cuánto historial de cambios acepta perder el servicio, expresado en tiempo. Comparo la hora de la interrupción con el último estado de datos que pude recuperar y verificar.</dd>
+<dt><strong>RTO · Objetivo de tiempo de recuperación</strong></dt><dd>Cuánto tiempo puede estar interrumpido el servicio. En este ejemplo mido desde la interrupción hasta que la agenda pasa las pruebas y vuelve a estar disponible.</dd></dl>
+<div class="incidente-form" id="recuperacion-selector">
+<label for="recuperacion-copia">Copia utilizada en el ensayo</label>
+<select id="recuperacion-copia"><option value="535">08:55 UTC · Copia más reciente</option><option value="520">08:40 UTC · Copia anterior</option></select>
+<label for="recuperacion-reapertura">Resultado de la restauración</label>
+<select id="recuperacion-reapertura"><option value="558">Agenda verificada y disponible a las 09:18 UTC</option><option value="574">Agenda verificada y disponible a las 09:34 UTC</option><option value="fallo">La revisión de contenido falla y la agenda sigue cerrada</option></select>
+</div>
+<div class="custodia-huellas" role="status" aria-live="polite" aria-atomic="true"><p id="recuperacion-rpo"></p><p id="recuperacion-rto"></p></div>
+<noscript><p>El cálculo interactivo requiere JavaScript.</p></noscript>
+<h3>Qué evidencia permite darlo por bueno</h3>
+<p>Primero restauro en una base aislada. <code>PRAGMA integrity_check</code> comprueba la estructura. Luego comparo los registros esperados con los recuperados y pruebo la función de la agenda. Una base legible puede contener una versión anterior o incompleta. Si la validación falla, dejo el momento de recuperación sin confirmar y conservo el resultado de la prueba.</p>
+<p><strong>Cómo corrijo un resultado fuera de objetivo.</strong> Si la copia verificada es demasiado antigua, reviso la frecuencia y conservación de las copias. Si se tarda demasiado en reabrir, separo los tiempos de restauración y verificación para localizar el retraso. Repito el ensayo tras el cambio y registro el nuevo resultado junto al anterior.</p>
+<p>El laboratorio descargable verifica datos sintéticos con la API de respaldo de SQLite. Las horas y los objetivos de esta demo pertenecen al supuesto y se usan para practicar la valoración.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST · Planificación de contingencia</a> · <a href="https://sqlite.org/backup.html">SQLite · API de copia</a> · <a href="https://sqlite.org/pragma.html#pragma_integrity_check">SQLite · Comprobación estructural</a> · <a href="tfm-auditoria.html#cierre">Ver el acta de cierre del TFM</a>.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/backup-sqlite">Abrir Restauración de SQLite</a></p>
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
@@ -1063,6 +1080,36 @@ function mostrarRegistro() {
   actualizar();
 }
 mostrarRegistro();
+
+const objetivosRecuperacion = { rpo: 10, rto: 25 };
+function medirRecuperacion(interrupcion, punto, reapertura, objetivos) {
+  // Sin validación funcional, la copia sigue siendo candidata y no se confirma la recuperación.
+  if (reapertura === null) return { perdida: null, espera: null, cumpleRpo: null, cumpleRto: null };
+  const perdida = interrupcion - punto;
+  const espera = reapertura - interrupcion;
+  return { perdida, espera, cumpleRpo: perdida <= objetivos.rpo, cumpleRto: espera <= objetivos.rto };
+}
+
+function mostrarRecuperacion() {
+  const id = nombre => document.getElementById('recuperacion-' + nombre);
+  function actualizar() {
+    const punto = Number(id('copia').value);
+    const resultado = id('reapertura').value;
+    const reapertura = resultado === 'fallo' ? null : Number(resultado);
+    const datos = medirRecuperacion(540, punto, reapertura, objetivosRecuperacion);
+    if (reapertura === null) {
+      id('rpo').textContent = 'RPO: el punto recuperado queda sin verificar.';
+      id('rto').textContent = 'RTO: la agenda sigue cerrada y el tiempo de recuperación queda sin confirmar.';
+      return;
+    }
+    const veredicto = cumple => cumple ? 'Dentro del objetivo.' : 'Fuera del objetivo.';
+    id('rpo').textContent = 'RPO: ' + datos.perdida + ' min de cambios potencialmente perdidos (objetivo: ' + objetivosRecuperacion.rpo + ' min). ' + veredicto(datos.cumpleRpo);
+    id('rto').textContent = 'RTO: ' + datos.espera + ' min hasta reabrir (objetivo: ' + objetivosRecuperacion.rto + ' min). ' + veredicto(datos.cumpleRto);
+  }
+  id('selector').addEventListener('change', actualizar);
+  actualizar();
+}
+mostrarRecuperacion();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
