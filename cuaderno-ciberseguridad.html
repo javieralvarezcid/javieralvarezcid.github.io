@@ -42,6 +42,14 @@ footer { margin-top: 2rem; }
 .incidente-form :focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
 .acciones-incidente { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
 #estado-incidente { font-weight: 650; }
+#custodia-caso { display: block; max-width: 100%; padding: .45rem; font: inherit; margin-block: .35rem .85rem; }
+#custodia-caso:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.custodia-tabla { width: 100%; border-collapse: collapse; }
+.custodia-tabla caption { text-align: left; font-weight: 650; }
+.custodia-tabla th, .custodia-tabla td { text-align: left; padding: .35rem .25rem; border-bottom: 1px solid #ccdae8; overflow-wrap: anywhere; }
+.custodia-huellas dt { font-weight: 650; }
+.custodia-huellas dd { margin: 0 0 .45rem; overflow-wrap: anywhere; }
+#cadena-custodia pre { overflow: auto; }
 </style>
 </head>
 <body><main id="inicio">
@@ -58,6 +66,7 @@ footer { margin-top: 2rem; }
 <li><a href="#blockchain">Sistemas de Blockchain</a></li>
 <li><a href="#forense">Análisis Forense Informático</a></li>
 <li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
+<li><a href="#cadena-custodia">Cadena de custodia</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
@@ -295,6 +304,28 @@ footer { margin-top: 2rem; }
 <p><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST · Respuesta a incidentes</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST · Planificación de contingencia</a>.</p>
 <p><a href="#forense">Volver a evidencia y cronología forense</a> · <a href="#sqlite">Ver el ensayo de restauración</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/cuaderno-ciberseguridad.html">Consultar el código en GitHub</a> · <a id="descargar-html" href="cuaderno-ciberseguridad.html" download="cuaderno-ciberseguridad.html">Descargar el cuaderno HTML</a><span id="estado-descarga" role="status"></span>.</p>
 </section>
+<section id="cadena-custodia" aria-labelledby="t-cadena-custodia">
+<h2 id="t-cadena-custodia">Cadena de custodia de una evidencia digital</h2>
+<p>En el <a href="#respuesta-incidentes">incidente de la carpeta compartida</a>, Soporte preserva una copia del registro del servidor para investigarlo. Compruebo dos cosas por separado. La huella me permite comparar el contenido recibido con la referencia de adquisición. El registro de custodia documenta quién tuvo la copia, cuándo la entregó y con qué finalidad.</p>
+<p>A las 09:10 UTC se adquiere la copia ficticia <strong>EV-DEMO-01</strong>. El registro de adquisición anota origen, hora, método, responsable y huella SHA-256. A las 10:00 UTC, Análisis recibe la copia. Revisa las entregas documentadas y la huella observada al recibirla.</p>
+<label for="custodia-caso"><strong>Escenario de revisión</strong></label>
+<select id="custodia-caso">
+<option value="completo">Entregas documentadas</option>
+<option value="hueco">Falta una entrega en el registro</option>
+<option value="diferente">Copia con contenido distinto</option>
+</select>
+<table class="custodia-tabla"><caption>Entregas registradas de EV-DEMO-01</caption><thead><tr><th scope="col">Hora UTC</th><th scope="col">Entrega</th><th scope="col">Recibe</th><th scope="col">Finalidad</th></tr></thead><tbody id="custodia-entregas"></tbody></table>
+<dl class="custodia-huellas"><dt>SHA-256 de referencia</dt><dd><code id="custodia-referencia"></code></dd><dt>SHA-256 al recibir</dt><dd><code id="custodia-observada"></code></dd></dl>
+<div id="custodia-resultado" role="status" aria-live="polite" aria-atomic="true"><p id="custodia-integridad"></p><p id="custodia-continuidad"></p></div>
+<noscript><p>El selector y la comparación requieren JavaScript. Puedes leer el caso y reproducir las dos huellas con los comandos siguientes.</p></noscript>
+<h3>Cómo corregir y verificar</h3>
+<p><strong>Si falta una entrega</strong>, conservo la anotación original y busco confirmación en una fuente independiente, como un recibo o el registro de accesos al depósito. Documento la rectificación, con su fecha, responsable y justificación. Si el tramo sigue sin respaldo, queda registrado como pendiente.</p>
+<p><strong>Si cambia la huella</strong>, preservo la copia recibida, reviso el identificador de evidencia y repito la verificación. Si procede y tengo autorización, obtengo otra copia desde el origen preservado y registro el nuevo resultado. En un caso real, revisaría también identidades, permisos, almacenamiento y documentación de cada transferencia.</p>
+<details class="casos-defensivos"><summary>Reproducir las dos huellas de ejemplo</summary><p>Estos comandos de GNU Coreutils envían dos textos ficticios distintos a SHA-256. El salto de línea forma parte de ambos textos. El navegador compara las huellas precalculadas y las entregas del supuesto.</p><pre><code>printf '%s\n' 'registro de prueba' | sha256sum
+printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="https://swgde.org/wp-content/uploads/2025/09/2025-08-05-Best-Practices-for-Computer-Forensic-Acquisitions-17-F-002-2.1.pdf#page=12">SWGDE · Documentación de la adquisición y custodia</a>.</p>
+<p><a href="#integridad">Herramientas para verificar archivos y manifiestos</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing</h2>
 <h3 id="cloud-temas">Temas y comprobaciones</h3>
@@ -423,6 +454,52 @@ function iniciarRespuesta() {
   });
 }
 iniciarRespuesta();
+
+function revisarCustodia(referencia, observada, movimientos, tenedorFinal) {
+  // Cada entrega debe salir de quien tenía la copia según la anotación anterior.
+  const huecos = [];
+  let tenedor = 'Adquisición';
+  let anterior = '09:10';
+  for (const [hora, entrega, recibe] of movimientos) {
+    if (entrega !== tenedor || hora < anterior) huecos.push(hora + ' UTC');
+    tenedor = recibe;
+    anterior = hora;
+  }
+  if (tenedor !== tenedorFinal) huecos.push('recepción final');
+  return { coincide: referencia === observada, huecos };
+}
+
+function mostrarCustodia() {
+  const id = nombre => document.getElementById('custodia-' + nombre);
+  const selector = id('caso');
+  const referencia = 'c497df0609817ecb73f17a242e5f39b47940b6507df527de6ce5b1d04f0cfc2e';
+  const modificada = 'ed678ed67094b9ab2e0782e60ad4d14de215f9b6804f1b1a6c5bd88f29d7bf0f';
+  const entregas = [
+    ['09:20', 'Adquisición', 'Depósito', 'Preservación'],
+    ['10:00', 'Depósito', 'Análisis', 'Revisión forense']
+  ];
+  function actualizar() {
+    const movimientos = selector.value === 'hueco' ? entregas.slice(1) : entregas;
+    const observada = selector.value === 'diferente' ? modificada : referencia;
+    const resultado = revisarCustodia(referencia, observada, movimientos, 'Análisis');
+    id('referencia').textContent = referencia;
+    id('observada').textContent = observada;
+    id('entregas').replaceChildren(...movimientos.map(movimiento => {
+      const fila = document.createElement('tr');
+      for (const dato of movimiento) fila.insertCell().textContent = dato;
+      return fila;
+    }));
+    id('integridad').textContent = resultado.coincide
+      ? 'Integridad: la huella coincide con la referencia.'
+      : 'Integridad: la huella difiere. Preserva la copia recibida y verifica su origen.';
+    id('continuidad').textContent = resultado.huecos.length
+      ? 'Custodia: falta justificar la procedencia en ' + resultado.huecos.join(', ') + '.'
+      : 'Custodia: las entregas del ejemplo enlazan desde Adquisición hasta Análisis.';
+  }
+  selector.addEventListener('change', actualizar);
+  actualizar();
+}
+mostrarCustodia();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
