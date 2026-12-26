@@ -68,6 +68,9 @@ footer { margin-top: 2rem; }
 #registro-estado { font-weight: 650; }
 #autorizacion-software pre { overflow: auto; }
 #politica-resultado { font-weight: 650; }
+#datos-sql-seguros input { width: 100%; min-height: 2.75rem; font: inherit; padding: .4rem .65rem; border: 1px solid #124e7c; border-radius: .35rem; }
+#datos-sql-seguros pre { overflow: auto; }
+#sql-seguro-estado { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -82,6 +85,7 @@ footer { margin-top: 2rem; }
 <li><a href="#privacidad">Privacidad</a></li>
 <li><a href="#software">Seguridad del software</a></li>
 <li><a href="#autorizacion-software">Autorizar el acceso a expedientes</a></li>
+<li><a href="#datos-sql-seguros">Validación y parámetros SQL</a></li>
 <li><a href="#blockchain">Sistemas de Blockchain</a></li>
 <li><a href="#forense">Análisis Forense Informático</a></li>
 <li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
@@ -257,6 +261,26 @@ footer { margin-top: 2rem; }
 <pre><code>python3 autorizacion.py solicitud.json
 python3 autorizacion.py --probar</code></pre>
 <p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Autorización en aplicaciones</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/seguridad-software/autorizacion.py">Consultar el código Python</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
+<section id="datos-sql-seguros" aria-labelledby="t-datos-sql-seguros">
+<h2 id="t-datos-sql-seguros">Validar datos y usar parámetros en SQL</h2>
+<p>En un inventario ficticio de material, el nombre puede contener acentos y apóstrofos. Las unidades deben ser un entero entre 0 y 999. La validación decide qué dato tiene sentido. Los parámetros mantienen los valores separados de la instrucción SQL.</p>
+<p><strong>Fallo ficticio.</strong> Al construir la consulta pegando el nombre al texto SQL, un nombre válido como «Adaptador d'Àlex» puede romper una implementación que use comillas simples sin separación. Además, una cantidad fuera del rango puede acabar en el inventario si nadie comprueba la regla. La corrección es validar los datos, vincularlos como parámetros y respaldar las reglas de almacenamiento con restricciones de la base.</p>
+<form id="sql-seguro-form" class="incidente-form" novalidate>
+<label for="sql-seguro-nombre">Nombre del material</label>
+<input id="sql-seguro-nombre" type="text" value="Adaptador d'Àlex" autocomplete="off">
+<label for="sql-seguro-unidades">Unidades</label>
+<input id="sql-seguro-unidades" type="text" inputmode="numeric" value="8" autocomplete="off">
+<div class="acciones-incidente"><button type="submit">Validar valores</button><button type="button" id="sql-seguro-descargar">Descargar script Python</button></div>
+</form>
+<p id="sql-seguro-estado" role="status" aria-live="polite"></p>
+<pre id="sql-seguro-vista" hidden></pre>
+<noscript><p>La vista previa y la descarga de esta práctica requieren JavaScript.</p></noscript>
+<h3>Cómo compruebo la corrección</h3>
+<p>Prueba el nombre inicial con 8 unidades. El apóstrofo se conserva en los valores y la instrucción mantiene sus dos marcadores <code>?</code>. Luego prueba 0 y 999, que son válidos, y 1000 o 1,5, que se rechazan. El navegador muestra la consulta y los valores que se vincularían. El script descargable inserta y lee el registro en una base SQLite temporal en memoria.</p>
+<pre><code>python3 inventario_seguro.py --nombre "Adaptador d'Àlex" --unidades 8</code></pre>
+<p>En una aplicación real aplicaría estas comprobaciones en el servidor junto con la <a href="#autorizacion-software">autorización de la operación</a>. Los parámetros sirven para valores. Los identificadores dinámicos, como nombres de tablas o columnas, necesitan una selección de opciones permitidas.</p>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP · Validación de entradas</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP · Consultas parametrizadas</a> · <a href="https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python · Marcadores de parámetros en SQLite</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
 <section id="blockchain" aria-labelledby="t-blockchain">
 <h2 id="t-blockchain">Sistemas de Blockchain</h2>
@@ -664,7 +688,59 @@ python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json</code></pr
 </section>
 <footer><a href="#inicio">Volver al índice</a></footer>
 <nav class="pasos-manual" aria-label="Pasos del manual" style="border-top:1px solid var(--line,#bec9bc);margin-block:1.75rem .5rem;padding-block:1rem"><ul style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:0"><li><a href="encaminamiento-ipv4.html" rel="prev">Anterior · Encaminamiento IPv4</a></li><li><a href="manual-informatica.html#etapa-seguridad">Ver esta etapa en el itinerario</a></li><li><a href="tfm-auditoria.html" rel="next">Siguiente · Caso de auditoría del TFM</a></li></ul></nav>
-</main><script type="text/plain" id="ci-fuente-python">
+</main><script type="text/plain" id="sql-seguro-fuente">
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Valida un registro de inventario y lo guarda en SQLite en memoria."""
+import argparse
+import json
+import re
+import sqlite3
+from contextlib import closing
+
+INSERTAR = "INSERT INTO inventario (nombre, unidades) VALUES (?, ?)"
+
+
+def validar(nombre, unidades):
+    # Quitamos espacios exteriores. Los apóstrofos y las letras acentuadas son datos válidos.
+    nombre = nombre.strip(" ")
+    if not 1 <= len(nombre) <= 60 or re.search(r"[\x00-\x1f\x7f]", nombre):
+        raise ValueError("El nombre debe tener de 1 a 60 caracteres imprimibles.")
+    if not re.fullmatch(r"[0-9]{1,3}", unidades):
+        raise ValueError("Las unidades deben ser un entero de 0 a 999.")
+    return nombre, int(unidades)
+
+
+def guardar(nombre, unidades):
+    valores = validar(nombre, unidades)
+    with closing(sqlite3.connect(":memory:")) as db, db:
+        db.execute("""CREATE TABLE inventario (
+            id INTEGER PRIMARY KEY,
+            nombre TEXT NOT NULL CHECK (length(nombre) BETWEEN 1 AND 60),
+            unidades INTEGER NOT NULL CHECK (unidades BETWEEN 0 AND 999)
+        )""")
+        fila = db.execute(INSERTAR, valores)
+        # El identificador se vincula como dato, igual que los valores de la inserción.
+        registro = db.execute("SELECT nombre, unidades FROM inventario WHERE id = ?", (fila.lastrowid,)).fetchone()
+    return dict(zip(("nombre", "unidades"), registro))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nombre", required=True)
+    parser.add_argument("--unidades", required=True)
+    args = parser.parse_args()
+    try:
+        registro = guardar(args.nombre, args.unidades)
+    except ValueError as error:
+        parser.error(str(error))
+    print(json.dumps(registro, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
+</script>
+<script type="text/plain" id="ci-fuente-python">
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Evalúa un informe sintético y devuelve un código de salida para CI."""
@@ -1191,6 +1267,47 @@ function mostrarAutorizacion() {
   actualizar();
 }
 mostrarAutorizacion();
+
+function mostrarValidacionSql() {
+  const id = nombre => document.getElementById('sql-seguro-' + nombre);
+  const estado = id('estado');
+  const vista = id('vista');
+  const sentencia = 'INSERT INTO inventario (nombre, unidades) VALUES (?, ?)';
+  function validar() {
+    // La vista previa nunca concatena el nombre ni las unidades a la consulta.
+    const nombre = id('nombre').value.replace(/^ +| +$/g, '');
+    const unidades = id('unidades').value;
+    vista.hidden = true;
+    vista.textContent = '';
+    if (!nombre || [...nombre].length > 60 || /[\x00-\x1f\x7f]/.test(nombre)) {
+      estado.textContent = 'El nombre debe tener de 1 a 60 caracteres imprimibles.';
+      return;
+    }
+    if (!/^[0-9]{1,3}$/.test(unidades)) {
+      estado.textContent = 'Las unidades deben ser un entero de 0 a 999.';
+      return;
+    }
+    estado.textContent = 'Valores válidos. Consulta y parámetros listos para el script.';
+    vista.textContent = sentencia + '\nParámetros: ' + JSON.stringify([nombre, Number(unidades)]);
+    vista.hidden = false;
+  }
+  id('form').addEventListener('submit', evento => { evento.preventDefault(); validar(); });
+  id('form').addEventListener('input', () => {
+    vista.hidden = true;
+    vista.textContent = '';
+    estado.textContent = 'Valores modificados. Pulsa Validar valores.';
+  });
+  id('descargar').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([id('fuente').textContent.trimStart()], {type:'text/plain;charset=utf-8'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'inventario_seguro.py';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  validar();
+}
+mostrarValidacionSql();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
