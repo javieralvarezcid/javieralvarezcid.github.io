@@ -42,14 +42,14 @@ footer { margin-top: 2rem; }
 .incidente-form :focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
 .acciones-incidente { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
 #estado-incidente { font-weight: 650; }
-#custodia-caso { display: block; max-width: 100%; padding: .45rem; font: inherit; margin-block: .35rem .85rem; }
-#custodia-caso:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+#custodia-caso, #cronologia-calibracion { display: block; max-width: 100%; padding: .45rem; font: inherit; margin-block: .35rem .85rem; }
+#custodia-caso:focus-visible, #cronologia-calibracion:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
 .custodia-tabla { width: 100%; border-collapse: collapse; }
 .custodia-tabla caption { text-align: left; font-weight: 650; }
 .custodia-tabla th, .custodia-tabla td { text-align: left; padding: .35rem .25rem; border-bottom: 1px solid #ccdae8; overflow-wrap: anywhere; }
 .custodia-huellas dt { font-weight: 650; }
 .custodia-huellas dd { margin: 0 0 .45rem; overflow-wrap: anywhere; }
-#cadena-custodia pre { overflow: auto; }
+#cadena-custodia pre, #cronologia-forense pre { overflow: auto; }
 </style>
 </head>
 <body><main id="inicio">
@@ -67,6 +67,7 @@ footer { margin-top: 2rem; }
 <li><a href="#forense">Análisis Forense Informático</a></li>
 <li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
 <li><a href="#cadena-custodia">Cadena de custodia</a></li>
+<li><a href="#cronologia-forense">Cronología forense</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
@@ -326,6 +327,39 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 <p><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="https://swgde.org/wp-content/uploads/2025/09/2025-08-05-Best-Practices-for-Computer-Forensic-Acquisitions-17-F-002-2.1.pdf#page=12">SWGDE · Documentación de la adquisición y custodia</a>.</p>
 <p><a href="#integridad">Herramientas para verificar archivos y manifiestos</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
+<section id="cronologia-forense" aria-labelledby="t-cronologia-forense">
+<h2 id="t-cronologia-forense">Cronología forense y relojes desajustados</h2>
+<p>En el <a href="#respuesta-incidentes">incidente de la carpeta compartida</a>, el servidor registró la alerta a las 09:02 UTC. La estación anotó un inicio de sesión cercano a esa hora. Quiero saber qué orden respaldan los registros que preservé en la <a href="#cadena-custodia">cadena de custodia</a>.</p>
+<dl class="custodia-huellas">
+<dt>Servidor · Alerta de cambios masivos</dt><dd><code>2025-01-15T09:02:00Z</code> · <code>servidor.csv</code>, línea 2</dd>
+<dt>Estación · Inicio de sesión</dt><dd><code>2025-01-15T10:02:05+01:00</code> · <code>estacion.csv</code>, línea 2</dd>
+</dl>
+<h3>Pasar a UTC y comprobar el reloj</h3>
+<p>El <code>+01:00</code> de la estación indica su diferencia horaria respecto a UTC. Al restar una hora, su marca se lee como 09:02:05 UTC. Todavía debo evaluar si el reloj de la estación estaba adelantado o atrasado en el momento del evento.</p>
+<label for="cronologia-calibracion"><strong>Medición ficticia del reloj de la estación</strong></label>
+<select id="cronologia-calibracion">
+<option value="sin-medicion">No hay medición del desfase</option>
+<option value="amplia">Adelantado 8 s, margen de ±4 s</option>
+<option value="estrecha">Adelantado 8 s, margen de ±2 s</option>
+<option value="alineado">Desfase medido de 0 s, margen de ±1 s</option>
+</select>
+<div id="cronologia-resultado" role="status" aria-live="polite" aria-atomic="true"><p id="cronologia-estimacion"></p><p id="cronologia-conclusion"></p></div>
+<noscript><p>El selector requiere JavaScript. Puedes reproducir la normalización con los CSV de abajo.</p></noscript>
+<p>Con un adelanto de 8 segundos, la estimación central del inicio de sesión es 09:01:57. Un margen de ±4 segundos incluye las 09:02:00 y deja el orden abierto. Con ±2 segundos, todo el intervalo es anterior a la alerta. El ejemplo toma la hora del servidor como referencia. Si también fuera incierta, compararía ambos intervalos.</p>
+<h3>Qué puedo afirmar en el informe</h3>
+<p>El riesgo de ordenar solo por la hora mostrada es confundir el orden de los hechos y atribuir el incidente a la sesión sin evidencia suficiente. Conservo la marca original y documento de dónde sale cualquier corrección, a qué intervalo de tiempo se aplica y con qué margen. Aunque el inicio de sesión sea anterior, su relación con los cambios requiere otras pruebas, como eventos de acceso al recurso o coincidencia de identificadores de sesión.</p>
+<details class="casos-defensivos"><summary>Reproducir la normalización con Python</summary>
+<p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">Descargar el código ZIP</a> · <a href="https://www.python.org/downloads/">Descargar Python</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/analisis-forense/cronologia.py">Ver cronologia.py</a>.</p>
+<p>En la carpeta <code>analisis-forense</code>, guarda los dos CSV en UTF-8 y ejecuta el comando.</p>
+<p><strong>estacion.csv</strong></p><pre><code>marca_temporal,tipo,detalle
+2025-01-15T10:02:05+01:00,estacion,Inicio de sesión de prueba</code></pre>
+<p><strong>servidor.csv</strong></p><pre><code>marca_temporal,tipo,detalle
+2025-01-15T09:02:00Z,servidor,Alerta de cambios masivos</code></pre>
+<pre><code>python3 cronologia.py estacion.csv servidor.csv</code></pre>
+<p>La utilidad conserva la marca original, la línea de cada evento y la huella de cada fichero. Ordena por las marcas convertidas a UTC. El intervalo de incertidumbre se calcula en la demo con la medición ficticia seleccionada.</p>
+</details>
+<p><a href="https://www.rfc-editor.org/rfc/rfc3339.html#section-4.2">IETF · Desplazamientos respecto a UTC</a> · <a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST · Gestión de registros</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Análisis forense</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing</h2>
 <h3 id="cloud-temas">Temas y comprobaciones</h3>
@@ -500,6 +534,42 @@ function mostrarCustodia() {
   actualizar();
 }
 mostrarCustodia();
+
+function estimarOrden(marca, referencia, ajuste) {
+  const utc = Date.parse(marca);
+  const objetivo = Date.parse(referencia);
+  if (!ajuste) return { utc, orden: 'sin-medicion' };
+  const centro = utc - ajuste.adelanto * 1000;
+  const inicio = centro - ajuste.margen * 1000;
+  const fin = centro + ajuste.margen * 1000;
+  // Solo afirmo qué ocurrió primero si los intervalos quedan separados.
+  const orden = fin < objetivo ? 'antes' : inicio > objetivo ? 'despues' : 'solapamiento';
+  return { utc, centro, inicio, fin, orden };
+}
+
+function mostrarCronologia() {
+  const selector = document.getElementById('cronologia-calibracion');
+  const estimacion = document.getElementById('cronologia-estimacion');
+  const conclusion = document.getElementById('cronologia-conclusion');
+  const mediciones = { amplia: { adelanto: 8, margen: 4 }, estrecha: { adelanto: 8, margen: 2 }, alineado: { adelanto: 0, margen: 1 } };
+  const conclusiones = {
+    'sin-medicion': 'Falta una medición aplicable del reloj de la estación. El orden queda sin confirmar.',
+    solapamiento: 'El intervalo contiene la hora de la alerta. El orden queda sin confirmar.',
+    antes: 'Bajo esta medición, el inicio de sesión fue anterior a la alerta.',
+    despues: 'Bajo esta medición, el inicio de sesión fue posterior a la alerta.'
+  };
+  const hora = milisegundos => new Date(milisegundos).toISOString().slice(11, 19);
+  function actualizar() {
+    const ajuste = mediciones[selector.value];
+    const resultado = estimarOrden('2025-01-15T10:02:05+01:00', '2025-01-15T09:02:00Z', ajuste);
+    estimacion.textContent = 'Marca de la estación en UTC: ' + hora(resultado.utc) + '.';
+    if (ajuste) estimacion.textContent += ' Intervalo corregido: ' + hora(resultado.inicio) + ' a ' + hora(resultado.fin) + ' UTC.';
+    conclusion.textContent = conclusiones[resultado.orden];
+  }
+  selector.addEventListener('change', actualizar);
+  actualizar();
+}
+mostrarCronologia();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
