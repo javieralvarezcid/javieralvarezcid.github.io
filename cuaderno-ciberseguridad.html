@@ -65,6 +65,7 @@ footer { margin-top: 2rem; }
 #ci-resultado { font-weight: 650; }
 #manifiesto-evidencias pre { overflow: auto; }
 #manifiesto-estado { font-weight: 650; }
+#registro-estado { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -583,6 +584,22 @@ python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json</code></pr
 
 <h3>Cómo funciona el código</h3><p>La herramienta comprueba la estructura del CSV, traduce los estados a acciones y ordena las pendientes por riesgo. La escala de probabilidad e impacto pertenece al supuesto.</p>
 <h3>Qué me llevo</h3><p>Asignar un estado explícito ayuda a distinguir una medida pendiente de verificar de un incumplimiento ya observado.</p>
+<h3 id="seguimiento-controles">Del hallazgo al plan de acciones</h3>
+<p>Retomo los tres controles del <a href="tfm-auditoria.html#demostracion">caso ficticio del TFM</a>. La restauración tiene un incumplimiento documentado, el bloqueo de sesión está pendiente de verificar y el segundo factor ya se comprobó. Cambia el resultado de las dos primeras pruebas para ver qué acciones siguen abiertas.</p>
+<div class="incidente-form" id="registro-selector">
+<label for="registro-restauracion">C01 · Ensayo de restauración</label>
+<select id="registro-restauracion"><option value="pendiente">Sin nueva prueba</option><option value="fallo">La recuperación sigue incompleta</option><option value="correcta">El ensayo satisface el criterio</option></select>
+<label for="registro-bloqueo">C02 · Bloqueo por inactividad</label>
+<select id="registro-bloqueo"><option value="pendiente">Sin observación</option><option value="fallo">El equipo no se bloquea a tiempo</option><option value="correcto">El equipo se bloquea a tiempo</option></select>
+<div class="acciones-incidente"><button type="button" id="registro-descargar">Descargar registro CSV</button></div>
+</div>
+<div class="iam-tabla" role="region" aria-label="Registro de controles desplazable" tabindex="0"><table class="custodia-tabla"><caption>Estado y evidencia de cada control</caption><thead><tr><th scope="col">Control</th><th scope="col">Estado</th><th scope="col">Evidencia</th><th scope="col">Responsable</th></tr></thead><tbody id="registro-filas"></tbody></table></div>
+<p id="registro-estado" role="status" aria-live="polite"></p>
+<ol id="registro-acciones" aria-label="Acciones abiertas ordenadas por prioridad"></ol>
+<noscript><p>El registro interactivo y su descarga requieren JavaScript.</p></noscript>
+<p><strong>Cómo interpreto el cambio.</strong> Si falta una observación, programo la prueba. Si la prueba falla, propongo una corrección y repito la verificación. Solo paso a conforme con una evidencia que cumpla el criterio. Conservo el hallazgo inicial y la referencia de la nueva revisión por separado. El CSV representa el estado seleccionado, y la puntuación didáctica de probabilidad por impacto orienta el orden de las tareas.</p>
+<p>Para contrastar el CSV, guárdalo junto a <code>auditoria.py</code> y ejecuta <code>python3 auditoria.py registro-controles.csv</code>. Compara las acciones abiertas y sus prioridades con las de la página.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST · Evaluar controles</a> · <a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST · Evaluar riesgos</a>.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/auditoria-controles">Abrir Registro de controles de auditoría</a></p>
 </section>
 <section id="sqlite" aria-labelledby="t-sqlite">
@@ -986,6 +1003,66 @@ function mostrarManifiesto() {
   actualizar();
 }
 mostrarManifiesto();
+
+const camposRegistro = ['id','activo','control','probabilidad','impacto','estado','evidencia','responsable','accion'];
+function revisarRegistro(restauracion, bloqueo) {
+  const filas = [
+    {id:'C01', activo:'Agenda ficticia', control:'Restauración verificada', probabilidad:3, impacto:3, responsable:'Operaciones',
+     estado:'no_conforme', evidencia:'EV-FICT-01', accion:'Ensayar una restauración y registrar el resultado'},
+    {id:'C02', activo:'Equipo de aula', control:'Bloqueo por inactividad', probabilidad:2, impacto:2, responsable:'Soporte',
+     estado:'pendiente', evidencia:'', accion:'Verificar el bloqueo con un equipo de laboratorio'},
+    {id:'C03', activo:'Cuenta de prueba', control:'Segundo factor activo', probabilidad:1, impacto:2, responsable:'Soporte',
+     estado:'conforme', evidencia:'EV-FICT-03', accion:''}
+  ];
+  // La medida aplicada no cambia el estado por sí sola. Un ensayo aporta la nueva observación.
+  if (restauracion === 'fallo') Object.assign(filas[0], {evidencia:'EV-FICT-05', accion:'Corregir la recuperación incompleta y repetir el ensayo'});
+  if (restauracion === 'correcta') Object.assign(filas[0], {estado:'conforme', evidencia:'EV-FICT-04', accion:''});
+  if (bloqueo === 'fallo') Object.assign(filas[1], {estado:'no_conforme', evidencia:'EV-FICT-06', accion:'Corregir el bloqueo por inactividad y repetir la prueba'});
+  if (bloqueo === 'correcto') Object.assign(filas[1], {estado:'conforme', evidencia:'EV-FICT-07', accion:''});
+  return filas;
+}
+function registroCsv(filas) {
+  const campo = valor => '"' + String(valor).replaceAll('"','""') + '"';
+  return camposRegistro.join(',') + '\n' +
+    filas.map(fila => camposRegistro.map(nombre => campo(fila[nombre])).join(',')).join('\n') + '\n';
+}
+
+function mostrarRegistro() {
+  const id = nombre => document.getElementById('registro-' + nombre);
+  const seleccionar = () => revisarRegistro(id('restauracion').value, id('bloqueo').value);
+  const prioridad = fila => fila.probabilidad * fila.impacto;
+  const estados = { no_conforme: 'No conforme', pendiente: 'Pendiente de evidencia', conforme: 'Conforme' };
+  function actualizar() {
+    const filas = seleccionar();
+    const acciones = filas.filter(fila => fila.estado !== 'conforme').sort((a,b) => prioridad(b) - prioridad(a) || a.id.localeCompare(b.id));
+    id('filas').replaceChildren(...filas.map(fila => {
+      const tr = document.createElement('tr');
+      const control = document.createElement('th');
+      control.scope = 'row';
+      control.textContent = fila.id + ' · ' + fila.control;
+      tr.append(control);
+      for (const dato of [estados[fila.estado], fila.evidencia || 'Sin referencia', fila.responsable]) tr.insertCell().textContent = dato;
+      return tr;
+    }));
+    id('estado').textContent = (filas.length - acciones.length) + ' de ' + filas.length + ' controles conformes. Acciones abiertas: ' + acciones.length + '.';
+    id('acciones').replaceChildren(...acciones.map(fila => {
+      const li = document.createElement('li');
+      li.textContent = fila.id + ' · Prioridad ' + prioridad(fila) + ' · ' + fila.responsable + '. ' + fila.accion + '.';
+      return li;
+    }));
+  }
+  id('selector').addEventListener('change', actualizar);
+  id('descargar').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([registroCsv(seleccionar())], { type: 'text/csv;charset=utf-8' }));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'registro-controles.csv';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  actualizar();
+}
+mostrarRegistro();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
