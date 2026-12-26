@@ -66,6 +66,8 @@ footer { margin-top: 2rem; }
 #manifiesto-evidencias pre { overflow: auto; }
 #manifiesto-estado { font-weight: 650; }
 #registro-estado { font-weight: 650; }
+#autorizacion-software pre { overflow: auto; }
+#politica-resultado { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -79,6 +81,7 @@ footer { margin-top: 2rem; }
 <li><a href="#legislacion">Legislación y protección de datos</a></li>
 <li><a href="#privacidad">Privacidad</a></li>
 <li><a href="#software">Seguridad del software</a></li>
+<li><a href="#autorizacion-software">Autorizar el acceso a expedientes</a></li>
 <li><a href="#blockchain">Sistemas de Blockchain</a></li>
 <li><a href="#forense">Análisis Forense Informático</a></li>
 <li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
@@ -229,6 +232,31 @@ footer { margin-top: 2rem; }
 <h3>Cómo funciona el código</h3><p>La utilidad valida el formato y decide según cuenta activa, equipo, rol, titularidad y estado. Sus pruebas cubren permisos concedidos y denegaciones. En una aplicación real la identidad y el expediente proceden de fuentes controladas por el servidor.</p>
 <h3>Qué me llevo</h3><p>Una prueba de autorización también debe demostrar cuándo la respuesta tiene que ser «denegado».</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/seguridad-software">Abrir Seguridad del software</a></p>
+</section>
+<section id="autorizacion-software" aria-labelledby="t-autorizacion-software">
+<h2 id="t-autorizacion-software">Autorizar la lectura y edición de expedientes</h2>
+<p>En una aplicación ficticia, saber quién ha iniciado sesión es el primer paso. Para autorizar una operación también necesito saber qué quiere hacer, a qué equipo pertenece, de quién es el expediente y en qué estado se encuentra.</p>
+<p><strong>Fallo ficticio.</strong> Una comprobación que solo mire si la cuenta tiene rol editor puede aceptar cambios en un expediente de otra persona, de otro equipo o ya cerrado. La corrección es comprobar en el servidor las condiciones de la operación para ese expediente en cada petición.</p>
+<ul><li><strong>Leer.</strong> Cuenta activa con rol lector o editor, expediente de su equipo y estado reconocido.</li><li><strong>Editar.</strong> Cuenta activa con rol editor, expediente propio de su equipo y en borrador.</li></ul>
+<div class="incidente-form" id="politica-selector">
+<label for="politica-cuenta">Cuenta de Ana · equipo Norte</label>
+<select id="politica-cuenta"><option value="editora">Editora activa</option><option value="lectora">Lectora activa</option><option value="inactiva">Editora inactiva</option></select>
+<label for="politica-expediente">Expediente ficticio</label>
+<select id="politica-expediente"><option value="propio">Propio · Norte · Borrador</option><option value="ajeno">De Bea · Norte · Borrador</option><option value="cerrado">Propio · Norte · Cerrado</option><option value="sur">Propio · Sur · Borrador</option></select>
+<label for="politica-accion">Operación solicitada</label>
+<select id="politica-accion"><option value="editar">Editar</option><option value="leer">Leer</option></select>
+<div class="acciones-incidente"><button type="button" id="politica-descargar">Descargar solicitud JSON</button></div>
+</div>
+<p id="politica-resultado" role="status" aria-live="polite"></p>
+<details class="casos-defensivos"><summary>Ver la solicitud ficticia</summary><pre id="politica-json"></pre></details>
+<noscript><p>El evaluador y la descarga de la solicitud requieren JavaScript.</p></noscript>
+<h3>Cómo compruebo la corrección</h3>
+<p>Con la cuenta editora y el borrador propio, compruebo que se puede editar. Cambio al borrador de Bea y confirmo que se puede leer por pertenecer al mismo equipo y se deniega editarlo. Después pruebo una cuenta inactiva, otro equipo y un expediente cerrado.</p>
+<p>La página usa datos sintéticos predefinidos y muestra el motivo técnico de la decisión. En una aplicación real el servidor debe obtener el rol de una sesión validada y cargar el equipo, titular y estado desde fuentes bajo su control. El detalle del motivo sirve para las pruebas internas.</p>
+<p>Descarga el <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">código ZIP</a> y guarda <code>solicitud.json</code> en la carpeta <code>seguridad-software</code>. Ejecuta:</p>
+<pre><code>python3 autorizacion.py solicitud.json
+python3 autorizacion.py --probar</code></pre>
+<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Autorización en aplicaciones</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/blob/main/seguridad-software/autorizacion.py">Consultar el código Python</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
 <section id="blockchain" aria-labelledby="t-blockchain">
 <h2 id="t-blockchain">Sistemas de Blockchain</h2>
@@ -1110,6 +1138,59 @@ function mostrarRecuperacion() {
   actualizar();
 }
 mostrarRecuperacion();
+
+const usuariosDemo = {
+  editora: {id:'ana', equipo:'norte', rol:'editor', activo:true},
+  lectora: {id:'ana', equipo:'norte', rol:'lector', activo:true},
+  inactiva: {id:'ana', equipo:'norte', rol:'editor', activo:false}
+};
+const expedientesDemo = {
+  propio: {titular:'ana', equipo:'norte', estado:'borrador'},
+  ajeno: {titular:'bea', equipo:'norte', estado:'borrador'},
+  cerrado: {titular:'ana', equipo:'norte', estado:'cerrado'},
+  sur: {titular:'ana', equipo:'sur', estado:'borrador'}
+};
+function decidirExpediente({usuario, expediente, accion}) {
+  // La demo construye entradas válidas y aplica las mismas reglas que Python.
+  if (!usuario.activo) return [false, 'cuenta_inactiva'];
+  if (usuario.equipo !== expediente.equipo) return [false, 'equipo_distinto'];
+  if (!['lector','editor'].includes(usuario.rol)) return [false, 'rol_desconocido'];
+  if (!['borrador','cerrado'].includes(expediente.estado)) return [false, 'estado_desconocido'];
+  if (accion === 'leer') return [true, 'lectura_autorizada'];
+  if (accion !== 'editar') return [false, 'accion_desconocida'];
+  if (usuario.rol !== 'editor') return [false, 'rol_sin_edicion'];
+  if (usuario.id !== expediente.titular) return [false, 'editor_no_titular'];
+  if (expediente.estado !== 'borrador') return [false, 'expediente_cerrado'];
+  return [true, 'edicion_autorizada'];
+}
+
+function mostrarAutorizacion() {
+  const id = nombre => document.getElementById('politica-' + nombre);
+  const motivos = {
+    cuenta_inactiva: 'La cuenta está inactiva.', equipo_distinto: 'El expediente pertenece a otro equipo.',
+    rol_desconocido: 'El rol queda fuera de esta política.', estado_desconocido: 'El estado queda fuera de esta política.',
+    lectura_autorizada: 'La cuenta activa puede leer expedientes de su equipo.', accion_desconocida: 'La operación queda fuera de esta política.',
+    rol_sin_edicion: 'El rol de lectura no permite editar.', editor_no_titular: 'Solo la persona titular puede editar su borrador.',
+    expediente_cerrado: 'El expediente ya está cerrado.', edicion_autorizada: 'La cuenta editora puede modificar su propio borrador del equipo.'
+  };
+  function actualizar() {
+    const solicitud = {usuario: usuariosDemo[id('cuenta').value], expediente: expedientesDemo[id('expediente').value], accion: id('accion').value};
+    const [permitido, motivo] = decidirExpediente(solicitud);
+    id('resultado').textContent = (permitido ? 'Permitido. ' : 'Denegado. ') + motivos[motivo] + ' (' + motivo + ')';
+    id('json').textContent = JSON.stringify(solicitud, null, 2);
+  }
+  id('selector').addEventListener('change', actualizar);
+  id('descargar').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([id('json').textContent + '\n'], {type:'application/json'}));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'solicitud.json';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  actualizar();
+}
+mostrarAutorizacion();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
