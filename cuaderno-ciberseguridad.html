@@ -82,6 +82,7 @@ footer { margin-top: 2rem; }
 <li><a href="#informe-forense">Informe forense</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#permisos-cloud">Permisos mínimos en la nube</a></li>
+<li><a href="#auditoria-cloud">Registro y alertas en la nube</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
@@ -439,6 +440,28 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 <p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html">AWS · Cómo se evalúan los permisos</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS · Prácticas recomendadas de IAM</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html">AWS · Pruebas con el simulador oficial</a>.</p>
 <p><a href="#cloud">Volver a seguridad en la nube</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
+<section id="auditoria-cloud" aria-labelledby="t-auditoria-cloud">
+<h2 id="t-auditoria-cloud">Registro y alertas sobre copias en la nube</h2>
+<p>En la <a href="#permisos-cloud">práctica de permisos</a> vimos cuándo se autoriza el borrado. Aquí sigo una solicitud de ejemplo desde la respuesta del cliente hasta la alerta. Si solo se auditan cambios de configuración, puedo quedarme sin evidencia de lo que ocurrió con un archivo.</p>
+<p>En Amazon S3, cambiar la configuración de un bucket es una operación de gestión. Leer o borrar un objeto son operaciones de datos. Para revisar estas últimas en CloudTrail, hay que habilitar eventos de datos para los objetos y operaciones que se quieren cubrir.</p>
+<div class="incidente-form" id="trail-configuracion">
+<label for="trail-caso">Operación ficticia sobre una copia</label>
+<select id="trail-caso"><option value="denegado">Borrado denegado</option><option value="permitido">Solicitud de borrado aceptada</option><option value="lectura">Lectura autorizada</option></select>
+<label><input id="trail-datos" type="checkbox"> Registrar eventos de datos del almacenamiento de copias</label>
+<label><input id="trail-avisos" type="checkbox"> Generar una alerta cuando se registre DeleteObject</label>
+</div>
+<dl class="custodia-huellas" aria-live="polite" aria-atomic="true"><dt>Respuesta al cliente</dt><dd id="trail-respuesta"></dd><dt>Evidencia en auditoría</dt><dd id="trail-registro"></dd><dt>Alerta del laboratorio</dt><dd id="trail-alerta"></dd></dl>
+<details class="casos-defensivos"><summary>Ver el extracto JSON de auditoría</summary><pre id="trail-json"></pre></details>
+<noscript><p>El simulador requiere JavaScript.</p></noscript>
+<h3>Cómo compruebo la corrección</h3>
+<ol><li>Empiezo con el borrado denegado. El cliente recibe <code>AccessDenied</code>. Activo la alerta y compruebo que aún falta el evento que la alimenta.</li>
+<li>Activo los eventos de datos. Comparo una solicitud de borrado denegada con otra que devuelve éxito. Ambas interesan al equipo de seguridad. Una respuesta de éxito por sí sola no acredita qué versiones siguen disponibles.</li>
+<li>Pruebo la lectura autorizada. Hay un evento de auditoría y no se dispara la alerta de borrado.</li></ol>
+<p>En un entorno real comprobaría el alcance de los filtros de CloudTrail, el acceso a los registros, su conservación y la recepción de una notificación en el destino de prueba. Si una alerta se genera pero nadie la recibe, queda pendiente la comprobación de extremo a extremo.</p>
+<p>La demo usa registros sintéticos y una regla que solo mira <code>DeleteObject</code>. No conecta con AWS ni reproduce todas las operaciones de S3, el versionado o la entrega real de notificaciones.</p>
+<p><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS · Eventos de datos en CloudTrail</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html">AWS · Eventos de Amazon S3</a> · <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/monitor-cloudtrail-log-files-with-cloudwatch-logs.html">AWS · Supervisión con CloudWatch Logs</a>.</p>
+<p><a href="#permisos-cloud">Volver a permisos mínimos</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
 <h2 id="t-fortificacion">Fortificación y verificación de sistemas</h2>
 <h3 id="fortificacion-temas">Temas y comprobaciones</h3>
@@ -742,6 +765,36 @@ function mostrarPermisos() {
   actualizar();
 }
 mostrarPermisos();
+
+const operacionesNube = {
+  denegado: { eventName: 'DeleteObject', errorCode: 'AccessDenied' },
+  permitido: { eventName: 'DeleteObject' },
+  lectura: { eventName: 'GetObject' }
+};
+function evaluarAuditoriaNube(operacion, registraDatos, avisaBorrado) {
+  // El cliente puede conocer la respuesta aunque auditoría no reciba el evento.
+  const evento = registraDatos ? operacion : null;
+  const aviso = Boolean(avisaBorrado && evento?.eventName === 'DeleteObject');
+  return { evento, aviso };
+}
+
+function mostrarAuditoriaNube() {
+  const id = nombre => document.getElementById('trail-' + nombre);
+  function actualizar() {
+    const operacion = operacionesNube[id('caso').value];
+    const regla = id('avisos').checked;
+    const { evento, aviso } = evaluarAuditoriaNube(operacion, id('datos').checked, regla);
+    id('respuesta').textContent = operacion.eventName + (operacion.errorCode ? ' · ' + operacion.errorCode : ' · Respuesta de éxito');
+    id('registro').textContent = evento ? 'Evento de datos disponible en el registro.' : 'Sin evento de datos para esta operación en el ejemplo.';
+    if (!regla) id('alerta').textContent = 'Regla de borrado desactivada.';
+    else if (!evento) id('alerta').textContent = 'La regla está activa, pero no recibe el evento.';
+    else id('alerta').textContent = aviso ? 'Alerta generada para revisión.' : 'La operación registrada no coincide con la regla de borrado.';
+    id('json').textContent = evento ? JSON.stringify({ eventSource: 's3.amazonaws.com', ...evento }, null, 2) : 'Sin extracto para mostrar.';
+  }
+  id('configuracion').addEventListener('change', actualizar);
+  actualizar();
+}
+mostrarAuditoriaNube();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
