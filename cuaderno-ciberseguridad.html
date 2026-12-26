@@ -50,6 +50,12 @@ footer { margin-top: 2rem; }
 .custodia-huellas dt { font-weight: 650; }
 .custodia-huellas dd { margin: 0 0 .45rem; overflow-wrap: anywhere; }
 #cadena-custodia pre, #cronologia-forense pre { overflow: auto; }
+#informe-fuentes { border: 1px solid #ccdae8; border-radius: .4rem; min-inline-size: 0; }
+#informe-fuentes legend { font-weight: 650; }
+#informe-fuentes label { display: flex; align-items: flex-start; gap: .45rem; padding-block: .4rem; }
+#informe-fuentes input { margin-top: .32rem; }
+#informe-fuentes input:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+#informe-borrador { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body><main id="inicio">
@@ -68,6 +74,7 @@ footer { margin-top: 2rem; }
 <li><a href="#respuesta-incidentes">Respuesta a incidentes</a></li>
 <li><a href="#cadena-custodia">Cadena de custodia</a></li>
 <li><a href="#cronologia-forense">Cronología forense</a></li>
+<li><a href="#informe-forense">Informe forense</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
@@ -360,6 +367,29 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 </details>
 <p><a href="https://www.rfc-editor.org/rfc/rfc3339.html#section-4.2">IETF · Desplazamientos respecto a UTC</a> · <a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST · Gestión de registros</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Análisis forense</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
 </section>
+<section id="informe-forense" aria-labelledby="t-informe-forense">
+<h2 id="t-informe-forense">Redactar el informe forense</h2>
+<p>Cierro el recorrido del <a href="#respuesta-incidentes">incidente de la carpeta compartida</a> con un informe de práctica. Su finalidad es que otra persona pueda comprobar de qué registro sale cada afirmación. El fallo que quiero evitar es atribuir los cambios a alguien solo porque su cuenta aparece en un registro cercano a la alerta.</p>
+<ol>
+<li><strong>Observación.</strong> El servidor registró una alerta por cambios masivos y la estación registró un inicio de sesión. Cada evento conserva su fuente y línea.</li>
+<li><strong>Interpretación.</strong> La <a href="#cronologia-forense">medición del reloj</a> puede respaldar el orden. Un registro adicional de operaciones puede vincular la sesión con la carpeta.</li>
+<li><strong>Límite.</strong> Atribuir una acción a una persona o identificar la causa requiere más evidencia. Si falta un tramo de la <a href="#cadena-custodia">cadena de custodia</a>, documento esa reserva.</li>
+</ol>
+<h3>Preparar un borrador con la evidencia disponible</h3>
+<p>Las exportaciones del servidor y de la estación forman el supuesto inicial. Añade los respaldos ficticios y comprueba qué frases cambian en el borrador.</p>
+<fieldset id="informe-fuentes"><legend>Evidencia adicional disponible</legend>
+<label><input id="informe-custodia" type="checkbox"> Registro de entregas y verificación de huella</label>
+<label><input id="informe-reloj" type="checkbox"> Medición del reloj, adelanto de 8 s con margen de ±2 s</label>
+<label><input id="informe-sesion" type="checkbox"> Sesión S-DEMO-17 en la estación y en el registro de operaciones</label>
+</fieldset>
+<dl class="custodia-huellas" aria-live="polite"><dt>Orden de los eventos</dt><dd id="informe-orden"></dd><dt>Vínculo con las operaciones</dt><dd id="informe-vinculo"></dd></dl>
+<details class="casos-defensivos"><summary>Ver el borrador completo</summary><pre id="informe-borrador"></pre></details>
+<div class="incidente-form acciones-incidente"><button id="informe-descargar" type="button" disabled>Descargar informe Markdown</button></div>
+<noscript><p>El borrador interactivo requiere JavaScript.</p></noscript>
+<h3>Cómo revisaría el informe</h3>
+<p>Leo cada conclusión junto con sus referencias. Compruebo el identificador de la evidencia, la fuente, la línea, las horas originales y la razón de cada ajuste. Antes de emitir un informe real, documentaría también el encargo, versiones de las herramientas, persona responsable, fechas y anexos verificables. El borrador descargable resume el caso didáctico.</p>
+<p><a href="https://www.swgde.org/documents/published-complete-listing/18-q-002-swgde-requirements-for-report-writing-in-digital-and-multimedia-forensics/">SWGDE · Requisitos para informes forenses</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="cloud" aria-labelledby="t-cloud">
 <h2 id="t-cloud">Seguridad en el cloud computing</h2>
 <h3 id="cloud-temas">Temas y comprobaciones</h3>
@@ -570,6 +600,72 @@ function mostrarCronologia() {
   actualizar();
 }
 mostrarCronologia();
+
+function redactarInforme({ custodia, reloj, sesion }) {
+  const custodiaTxt = custodia
+    ? 'El registro de entregas de EV-DEMO-01 es continuo y se documentó la coincidencia de su huella.'
+    : 'La continuidad documental de EV-DEMO-01 queda pendiente de verificación.';
+  const orden = reloj
+    ? 'Se estima que el inicio de sesión precedió a la alerta: 09:01:55 a 09:01:59 UTC frente a las 09:02:00 UTC [EV-DEMO-01, EV-DEMO-02, EV-DEMO-03].'
+    : 'El orden real entre el inicio de sesión y la alerta queda sin confirmar: falta una medición aplicable del reloj de la estación [EV-DEMO-01, EV-DEMO-02].';
+  const vinculo = sesion
+    ? 'La coincidencia del identificador de sesión S-DEMO-17 relaciona el inicio de sesión con operaciones registradas en la carpeta. La identidad de la persona y la causa inicial quedan sin determinar [EV-DEMO-02, EV-DEMO-04].'
+    : 'Falta un registro correlacionado para vincular el inicio de sesión con las operaciones de la carpeta. La identidad de la persona y la causa inicial quedan sin determinar [EV-DEMO-01, EV-DEMO-02].';
+  const reserva = custodia ? '' : ' Estas conclusiones quedan sujetas a la verificación de la custodia del registro del servidor.';
+  const fuentes = [
+    '- EV-DEMO-01: servidor.csv, línea 2. Alerta por cambios masivos a las 09:02:00 UTC.',
+    '- EV-DEMO-02: estacion.csv, línea 2. Inicio de sesión registrado a las 10:02:05+01:00.'
+  ];
+  if (reloj) fuentes.push('- EV-DEMO-03: medición sintética de reloj. Adelanto de 8 segundos con margen de ±2 segundos.');
+  if (sesion) fuentes.push('- EV-DEMO-04: registro de operaciones que vincula la sesión ficticia S-DEMO-17 con la carpeta.');
+  const markdown = [
+    '# Informe forense de práctica',
+    'Caso ficticio: cambios en una carpeta compartida.',
+    '## Objeto y alcance',
+    'Determinar qué permiten afirmar las exportaciones ficticias del servidor y la estación. Alcance limitado a los registros enumerados.',
+    '## Evidencias',
+    fuentes.join('\n'),
+    '## Método y custodia',
+    'Conservar las marcas originales, normalizarlas a UTC y aplicar solo las correcciones respaldadas por una medición.',
+    custodiaTxt,
+    '## Resultados',
+    'El registro del servidor contiene una alerta por cambios masivos. El de la estación contiene un inicio de sesión [EV-DEMO-01, EV-DEMO-02].',
+    orden + reserva,
+    vinculo,
+    '## Límites y comprobaciones pendientes',
+    'El análisis describe los registros disponibles. Para ampliar la atribución, contrastar identidad, origen de la sesión y alcance de las operaciones con fuentes independientes.'
+  ].join('\n\n') + '\n';
+  return { orden: orden + reserva, vinculo, markdown };
+}
+
+function mostrarInforme() {
+  const id = nombre => document.getElementById('informe-' + nombre);
+  const boton = id('descargar');
+  const borrador = id('borrador');
+  function actualizar() {
+    // Las casillas representan evidencias del supuesto, no datos aportados por el lector.
+    const resultado = redactarInforme({
+      custodia: id('custodia').checked,
+      reloj: id('reloj').checked,
+      sesion: id('sesion').checked
+    });
+    id('orden').textContent = resultado.orden;
+    id('vinculo').textContent = resultado.vinculo;
+    borrador.textContent = resultado.markdown;
+  }
+  id('fuentes').addEventListener('change', actualizar);
+  boton.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([borrador.textContent], { type: 'text/markdown;charset=utf-8' }));
+    const descarga = document.createElement('a');
+    descarga.href = url;
+    descarga.download = 'informe-forense-practica.md';
+    descarga.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  actualizar();
+  boton.disabled = false;
+}
+mostrarInforme();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
