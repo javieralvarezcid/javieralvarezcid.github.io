@@ -19,6 +19,9 @@ button[type=button] { background: white; color: #164768; }
 .table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
 caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
 th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; } thead { background: #e9f1f8; }
+button:disabled { opacity: .6; cursor: default; }
+#evidencia + p { max-width: 70ch; }
+section dl dd { margin: .25rem 0 1rem; }
 </style></head>
 <body><main>
 <nav aria-label="Navegación"><a href="index.html#proyectos">Volver a proyectos</a></nav>
@@ -26,7 +29,7 @@ th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; } 
 </header>
 <section aria-labelledby="usar"><h2 id="usar">Probar y descargar</h2>
 <p><strong>Qué aporta.</strong> Compara dos revisiones y distingue mejoras, regresiones y pruebas pendientes. <strong>Límite.</strong> Trabaja con instantáneas de ejemplo. La configuración real de Windows o Linux se verifica aparte.</p>
-<p><a href="#practica">Probar la demo</a> · <a href="fortificacion-sistemas.html" download="fortificacion-sistemas.html">Descargar HTML</a> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/fortificacion-sistemas.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p>
+<p><a href="#practica">Probar la demo</a> · <a id="descargar-html" href="fortificacion-sistemas.html" download="fortificacion-sistemas.html">Descargar HTML</a><span id="estado-descarga" role="status"></span> · <a href="https://github.com/javieralvarezcid/javieralvarezcid.github.io/blob/main/fortificacion-sistemas.html">Ver código en GitHub</a></p><p>Abre el HTML en un navegador como <a href="https://www.firefox.com/en-US/">Firefox</a>. Para editarlo puedes usar <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</p>
 </section>
 <section aria-labelledby="retos"><h2 id="retos">Qué trabajé y para qué</h2><ol>
 <li><strong>Fortificación de Windows y Linux.</strong> Después de estudiar servicios, permisos y configuración, revisé qué necesita realmente un sistema para su función. Reducir lo que queda habilitado facilita que el equipo pueda mantenerlo y comprobarlo.</li>
@@ -39,11 +42,19 @@ th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #d6e0e9; } 
 <form id="comparador"><div class="inputs">
 <div><label for="antes">Antes de la revisión</label><textarea id="antes" name="antes" rows="12" spellcheck="false" required></textarea></div>
 <div><label for="despues">Después de la revisión</label><textarea id="despues" name="despues" rows="12" spellcheck="false" required></textarea></div>
-</div><div class="actions"><button type="submit">Comparar controles</button><button type="button" id="restaurar">Restaurar ejemplo</button></div></form>
+</div><div class="actions"><button type="submit">Comparar controles</button><button type="button" id="restaurar">Restaurar ejemplo</button><button type="button" id="descargar-informe" disabled>Descargar comparación JSON</button></div></form>
 <noscript><p>Activa JavaScript para comparar las instantáneas.</p></noscript><p id="estado" role="status" aria-live="polite"></p>
 <div id="resultados" hidden><div class="table" role="region" aria-label="Resultados de la comparación" tabindex="0"><table><caption>Resultado por control</caption><thead><tr><th scope="col">Control</th><th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Evaluación</th></tr></thead><tbody></tbody></table></div></div>
 <h3>Cómo funciona el código</h3><p>Primero valida que ambas instantáneas describen el mismo equipo y que cada resultado tiene una referencia. Después compara los estados de cada control. Un incumplimiento anterior con un resultado conforme en la revisión aparece como corrección verificada en el ejercicio.</p>
 <h3>Ejercicios de verificación</h3><ol><li>Con el ejemplo inicial, localiza la corrección del acceso administrativo, la regresión de servicios y el registro que falta.</li><li>Añade dentro de los controles de «Después» la entrada <code>"registros": { "cumple": true, "evidencia": "EV-13" }</code> separada por una coma. Comprueba que el estado pasa a «Corrección verificada».</li><li>Cambia el identificador de equipo en «Después». El comparador debe rechazar la comparación.</li></ol></section>
+<section aria-labelledby="evidencia"><h2 id="evidencia">Qué evidencia pedir por control</h2>
+<p>Una línea base es la referencia aprobada para ese servidor. Cada revisión compara el estado observado con la misma referencia e identifica cuándo y en qué equipo se hizo la prueba. En el ejemplo, las etiquetas EV identifican observaciones ficticias.</p>
+<dl><dt><strong>Acceso administrativo · EV-01 y EV-11</strong></dt><dd>Una cuenta puede seguir entrando solo con contraseña tras anunciar el cambio. Aplico el segundo factor al acceso administrativo previsto y registro una prueba autorizada con y sin él. Conservo la decisión del sistema y su marca de tiempo. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST · Autenticación</a>.</dd>
+<dt><strong>Servicios · EV-02 y EV-12</strong></dt><dd>Un servicio auxiliar aparece tras una actualización. Contrasto el inventario activo con la lista aprobada y reviso sus dependencias antes de deshabilitarlo. Repito el inventario y compruebo que la función del servidor sigue disponible. En Windows puedo inventariar con <code>Get-Service</code>. En Linux con systemd, <code>systemctl list-units --type=service --state=running</code> muestra servicios en ejecución. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service">Microsoft · Get-Service</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">systemd · systemctl</a>.</dd>
+<dt><strong>Registros · EV-03, EV-13 si se repite la prueba</strong></dt><dd>El equipo genera registros, pero falta comprobar que llegan al destino central. Reviso el envío y genero un evento identificable en un entorno autorizado. Contrasto su identificador, equipo y hora en origen y destino. Mientras falte el resultado de la revisión, el control queda sin evidencia. <a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST · Gestión de registros</a>.</dd>
+<dt><strong>Actualizaciones · EV-04 y EV-14</strong></dt><dd>Una actualización programada puede quedar pendiente de reinicio. Contrasto la versión instalada y la versión en uso con los avisos del fabricante. Después confirmo que el servicio sigue funcionando y registro cualquier excepción aprobada. <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">NIST · Gestión de actualizaciones</a>.</dd></dl>
+<p>Para definir una referencia en Windows, compara primero el uso del equipo con las <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines">líneas base de seguridad de Microsoft</a>. Una referencia EV en el comparador indica qué evidencia revisar. La aplicación no inspecciona el servidor ni certifica esa evidencia.</p>
+</section>
 <section aria-labelledby="cierre"><h2 id="cierre">Qué me llevo</h2><p>Aplicar un cambio es el primer paso. Para cerrar un hallazgo necesito comprobar el control, conservar la referencia y poder explicar qué observé. En este ejercicio las referencias son etiquetas ficticias. En una revisión real, cada etiqueta debe corresponder a una evidencia que pueda inspeccionarse.</p><p><a href="cuaderno-ciberseguridad.html#fortificacion">Leer la conclusión y el contexto en mi cuaderno</a></p></section>
 <p><a href="https://www.apache.org/licenses/LICENSE-2.0">Código bajo Apache 2.0</a></p></main>
 <script>
@@ -115,7 +126,7 @@ function compareHardening(before, after, rules) {
   // La segunda instantánea decide si hay evidencia de cierre; la primera permite calificar el cambio.
   const outcomes = {
     true: {true: 'Se mantiene conforme', false: 'Regresión', unknown: 'Sin evidencia de revisión'},
-    false: {true: 'Corrección verificada', false: 'Sigue pendiente', unknown: 'Sin evidencia de revisión'},
+    false: {true: 'Corrección verificada', false: 'Sigue sin cumplir', unknown: 'Sin evidencia de revisión'},
     unknown: {true: 'Conforme en la revisión', false: 'Hallazgo en la revisión', unknown: 'Sin evidencia de revisión'}
   };
   return Object.entries(rules).map(([id, name]) => {
@@ -125,19 +136,47 @@ function compareHardening(before, after, rules) {
   });
 }
 
+function crearInformeFortificacion(equipo, filas) {
+  // El informe conserva las referencias declaradas. Su contenido se revisa aparte.
+  return {
+    tipo: 'comparacion_fortificacion',
+    equipo,
+    controles: filas.map(({id, name, first, last, status}) => ({
+      id, control: name, antes: first ?? null, despues: last ?? null, evaluacion: status
+    }))
+  };
+}
+
+function descargarFortificacion(nombre, archivo) {
+  const url = URL.createObjectURL(archivo);
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = nombre;
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function runHardeningDemo() {
   const form = document.querySelector('#comparador');
   const {antes, despues} = form.elements;
   const results = document.querySelector('#resultados');
   const body = results.querySelector('tbody');
   const status = document.querySelector('#estado');
+  const botonInforme = document.querySelector('#descargar-informe');
+  let informeActual = null;
+  function invalidarInforme() {
+    informeActual = null;
+    botonInforme.disabled = true;
+  }
   const describe = value => value ? `${value.cumple ? 'Cumple' : 'Incumple'} · ${value.evidencia}` : 'Sin evidencia';
   function render() {
     // Quitamos el informe anterior antes de validar para que un error no deje resultados obsoletos.
+    invalidarInforme();
     body.replaceChildren();
     results.hidden = true;
     try {
-      const rows = compareHardening(JSON.parse(antes.value), JSON.parse(despues.value), rules);
+      const inicial = JSON.parse(antes.value);
+      const rows = compareHardening(inicial, JSON.parse(despues.value), rules);
       for (const control of rows) {
         const row = body.insertRow();
         const heading = document.createElement('th');
@@ -150,6 +189,8 @@ function runHardeningDemo() {
       }
       status.textContent = `Comparación completada para ${rows.length} controles.`;
       results.hidden = false;
+      informeActual = crearInformeFortificacion(inicial.equipo, rows);
+      botonInforme.disabled = false;
     } catch (error) {
       status.textContent = `Entrada inválida. ${error.message}`;
     }
@@ -160,7 +201,13 @@ function runHardeningDemo() {
     render();
   }
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
+  botonInforme.addEventListener('click', () => {
+    if (!informeActual) return;
+    const contenido = JSON.stringify(informeActual, null, 2) + '\n';
+    descargarFortificacion('comparacion-fortificacion.json', new Blob([contenido], { type: 'application/json' }));
+  });
   form.addEventListener('input', () => {
+    invalidarInforme();
     results.hidden = true;
     status.textContent = 'Instantánea modificada. Pulsa Comparar controles.';
   });
@@ -168,4 +215,17 @@ function runHardeningDemo() {
   reset();
 }
 runHardeningDemo();
+const enlaceHtml = document.getElementById('descargar-html');
+enlaceHtml.addEventListener('click', async evento => {
+  evento.preventDefault();
+  const estado = document.getElementById('estado-descarga');
+  estado.textContent = '';
+  try {
+    const respuesta = await fetch(enlaceHtml.href);
+    if (!respuesta.ok) throw new Error('No se pudo leer el archivo.');
+    descargarFortificacion(enlaceHtml.download, await respuesta.blob());
+  } catch {
+    estado.textContent = 'Para guardar esta copia, usa Guardar página en el navegador.';
+  }
+});
 </script></body></html>
