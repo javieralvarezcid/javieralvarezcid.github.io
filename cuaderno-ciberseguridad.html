@@ -63,6 +63,8 @@ footer { margin-top: 2rem; }
 .iam-diferencia { background: #fff3e3; }
 #devsecops-ci pre { overflow: auto; }
 #ci-resultado { font-weight: 650; }
+#manifiesto-evidencias pre { overflow: auto; }
+#manifiesto-estado { font-weight: 650; }
 </style>
 </head>
 <body><main id="inicio">
@@ -88,6 +90,7 @@ footer { margin-top: 2rem; }
 <li><a href="#devsecops-ci">Verificación de entregas en CI</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
+<li><a href="#manifiesto-evidencias">Comprobar una carpeta de evidencias</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
 <li><a href="#sqlite">Restauración de SQLite</a></li>
 
@@ -535,6 +538,38 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 <h3>Qué me llevo</h3><p>Guardo la huella o el manifiesto por separado para que la comparación tenga una referencia fiable.</p>
 <p><a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Abrir Integridad de evidencias con SHA-256</a></p>
 </section>
+<section id="manifiesto-evidencias" aria-labelledby="t-manifiesto-evidencias">
+<h2 id="t-manifiesto-evidencias">Comprobar una carpeta de evidencias</h2>
+<p>En el caso ficticio de la carpeta compartida, la entrega reúne un registro de eventos, una nota y un índice. Para comprobarla genero un manifiesto que asocia cada ruta relativa con la huella SHA-256 de su contenido. Conservo la referencia fuera de la carpeta que voy a revisar.</p>
+<p><strong>Qué puede fallar.</strong> Verificar solo un archivo puede pasar por alto que falta otro, aparece uno nuevo o cambió el contenido de una ruta conocida. El comparador distingue esos tres resultados. Si una ruta desaparece y aparece otra con la misma huella, investigo un posible cambio de nombre y lo contrasto con la <a href="#cadena-custodia">cadena de custodia</a>.</p>
+<div class="incidente-form">
+<label for="manifiesto-caso">Estado de la copia ficticia</label>
+<select id="manifiesto-caso"><option value="intacta">Copia íntegra</option><option value="renombrada">Una nota cambió de nombre</option><option value="mixta">Cambio de nombre y contenido modificado</option></select>
+<div class="acciones-incidente"><button type="button" id="manifiesto-descargar">Descargar manifiesto de referencia</button><button type="button" id="manifiesto-descargar-resultado">Descargar comparación JSON</button></div>
+</div>
+<p id="manifiesto-estado" role="status" aria-live="polite"></p>
+<pre id="manifiesto-resultado"></pre>
+<noscript><p>El selector y las descargas de la demo requieren JavaScript. Puedes reproducir el caso en la terminal.</p></noscript>
+<h3>Cómo verifico la discrepancia</h3>
+<p>Conservo ambas versiones y la referencia. Compruebo si la transferencia o la documentación justifica la diferencia. Si la copia se obtuvo incompleta, repito la adquisición autorizada desde la fuente preservada y verifico de nuevo contra el manifiesto original. En el caso del nombre cambiado, la comparación señala una ruta ausente y otra añadida. La custodia aporta el contexto para interpretarlas.</p>
+<details class="casos-defensivos"><summary>Reproducir el caso con manifiesto.py</summary>
+<p>Descarga y descomprime el <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/archive/refs/heads/main.zip">código ZIP</a>. Ejecuta estas órdenes en una consola compatible con POSIX, desde <code>practica-integridad</code>, con <a href="https://www.python.org/downloads/">Python 3.11 o posterior</a>.</p>
+<pre><code>mkdir -p ejemplo/origen ejemplo/copia
+printf '%s\n' 'Registro sintético' &gt; ejemplo/origen/eventos.txt
+printf '%s\n' 'Nota sintética' &gt; ejemplo/origen/nota.txt
+printf '%s\n' 'Índice sintético' &gt; ejemplo/origen/indice.txt
+python3 manifiesto.py generar ejemplo/origen &gt; ejemplo/manifiesto.json
+cp ejemplo/origen/*.txt ejemplo/copia/
+python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json
+mv ejemplo/copia/nota.txt ejemplo/copia/nota-revisada.txt
+python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json
+printf '%s\n' 'Registro sintético cambiado' &gt; ejemplo/copia/eventos.txt
+python3 manifiesto.py verificar ejemplo/copia ejemplo/manifiesto.json</code></pre>
+<p>Usa una terminal UTF-8. El manifiesto descargado es compatible con el verificador. El primer resultado debe tener tres coincidencias y código de salida 0. Después, ambas verificaciones devuelven 1. La segunda detecta el nombre ausente y el añadido, y la tercera registra además que <code>eventos.txt</code> cambió.</p>
+</details>
+<p>La demo compara huellas precalculadas de los ejemplos. Para archivos reales, usa el verificador local y un manifiesto de origen fiable. El verificador revisa rutas de archivos y sus bytes. La pertenencia al conjunto, la procedencia y la cadena de custodia se documentan aparte.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST · Técnicas forenses para incidentes</a> · <a href="https://github.com/javieralvarezcid/fundamentos-ciberseguridad/tree/main/practica-integridad">Código y documentación de integridad</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="controles" aria-labelledby="t-controles">
 <h2 id="t-controles">Registro de controles de auditoría</h2>
 <h3 id="controles-temas">Temas y comprobaciones</h3>
@@ -903,6 +938,54 @@ function mostrarControlEntrega() {
   actualizar();
 }
 mostrarControlEntrega();
+
+function compararManifiesto(referencia, observada) {
+  // El nombre relativo identifica la entrada. La huella comprueba su contenido.
+  const rutas = Object.keys(referencia).sort();
+  const ausentes = rutas.filter(ruta => !Object.hasOwn(observada, ruta));
+  const modificados = rutas.filter(ruta => Object.hasOwn(observada, ruta) && referencia[ruta] !== observada[ruta]);
+  const añadidos = Object.keys(observada).filter(ruta => !Object.hasOwn(referencia, ruta)).sort();
+  return { coinciden: rutas.length - ausentes.length - modificados.length, modificados, ausentes, añadidos };
+}
+
+function mostrarManifiesto() {
+  const id = nombre => document.getElementById('manifiesto-' + nombre);
+  const referencia = {
+    'eventos.txt': '48882ff2b9d2869012a86642d0cc790b21a343d0b9f9de6ac39ec9637aed4491',
+    'indice.txt': '328340f5152599a56042435ec37857ab6a053d5ae934d6bb734da9e3caece0ad',
+    'nota.txt': '964845defc915d4cfb703ce687abe82bad4051ddeffb412f070d69fd96694505'
+  };
+  const { 'nota.txt': nota, ...sinNota } = referencia;
+  const renombrada = { ...sinNota, 'nota-revisada.txt': nota };
+  const copias = {
+    intacta: referencia,
+    renombrada,
+    mixta: { ...renombrada, 'eventos.txt': '8b5d0de7ab7caca6ee90b8a9d481186a476367b8dd799d7ec320ebad6d98c134' }
+  };
+  const manifiesto = {
+    formato: 'sha256-manifest-v1',
+    archivos: Object.entries(referencia).map(([ruta, sha256]) => ({ ruta, sha256 }))
+  };
+  function actualizar() {
+    const informe = compararManifiesto(referencia, copias[id('caso').value]);
+    const diferencias = informe.modificados.length + informe.ausentes.length + informe.añadidos.length;
+    id('estado').textContent = informe.coinciden + ' rutas coinciden. Diferencias: ' + diferencias + '.';
+    id('resultado').textContent = JSON.stringify(informe, null, 2);
+  }
+  function descargar(nombre, texto) {
+    const url = URL.createObjectURL(new Blob([texto + '\n'], { type: 'application/json' }));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = nombre;
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  id('caso').addEventListener('change', actualizar);
+  id('descargar').addEventListener('click', () => descargar('manifiesto.json', JSON.stringify(manifiesto, null, 2)));
+  id('descargar-resultado').addEventListener('click', () => descargar('comparacion-manifiesto.json', id('resultado').textContent));
+  actualizar();
+}
+mostrarManifiesto();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
