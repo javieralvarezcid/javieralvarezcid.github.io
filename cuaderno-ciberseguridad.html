@@ -56,6 +56,11 @@ footer { margin-top: 2rem; }
 #informe-fuentes input { margin-top: .32rem; }
 #informe-fuentes input:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
 #informe-borrador { white-space: pre-wrap; overflow-wrap: anywhere; }
+#iam-resultado { font-weight: 650; }
+.iam-tabla { overflow-x: auto; }
+.iam-tabla:focus-visible { outline: 3px solid #955000; outline-offset: 3px; }
+.iam-tabla table { min-width: 39rem; }
+.iam-diferencia { background: #fff3e3; }
 </style>
 </head>
 <body><main id="inicio">
@@ -76,6 +81,7 @@ footer { margin-top: 2rem; }
 <li><a href="#cronologia-forense">Cronología forense</a></li>
 <li><a href="#informe-forense">Informe forense</a></li>
 <li><a href="#cloud">Seguridad en el cloud computing</a></li>
+<li><a href="#permisos-cloud">Permisos mínimos en la nube</a></li>
 <li><a href="#fortificacion">Fortificación y verificación de sistemas</a></li>
 <li><a href="#integridad">Integridad de evidencias con SHA-256</a></li>
 <li><a href="#controles">Registro de controles de auditoría</a></li>
@@ -413,6 +419,26 @@ printf '%s\n' 'registro de prueba corregido' | sha256sum</code></pre></details>
 <h3>Qué me llevo</h3><p>El inventario ayuda a revisar una política. Para documentar el estado de un entorno real hace falta evidencia del proveedor o de la configuración aplicada.</p>
 <p><a href="https://gitlab.com/javieralvarezcid/fundamentos-ciberseguridad/-/blob/main/control-cloud/README.md">Abrir Seguridad en el cloud computing</a></p>
 </section>
+<section id="permisos-cloud" aria-labelledby="t-permisos-cloud">
+<h2 id="t-permisos-cloud">Permisos mínimos en la nube</h2>
+<p>En un servicio ficticio, el rol <strong>Respaldo</strong> solo necesita escribir copias nuevas y <strong>Revisión</strong> solo necesita leer informes. Un permiso general deja a ambos roles leer o modificar recursos ajenos a su función. También podría permitir que borraran las copias conservadas.</p>
+<p>Comparo dos controles. El perfil de permisos mínimos permite únicamente las operaciones necesarias. La prohibición explícita añade una barrera independiente frente al borrado de copias conservadas, incluso si un rol vuelve a recibir un permiso demasiado amplio.</p>
+<div class="incidente-form">
+<label for="iam-perfil">Perfil que se va a probar</label>
+<select id="iam-perfil"><option value="amplio">Permisos generales</option><option value="minimo">Permisos mínimos por función</option></select>
+<label><input id="iam-proteccion" type="checkbox"> Prohibir explícitamente el borrado de copias conservadas</label>
+</div>
+<p id="iam-resultado" role="status" aria-live="polite"></p>
+<div class="iam-tabla" role="region" aria-label="Matriz desplazable de permisos" tabindex="0">
+<table class="custodia-tabla"><caption>Siete pruebas de acceso con datos ficticios</caption><thead><tr><th scope="col">Rol</th><th scope="col">Recurso</th><th scope="col">Operación</th><th scope="col">Esperado</th><th scope="col">Evaluado</th><th scope="col">Motivo</th></tr></thead><tbody id="iam-casos"></tbody></table>
+</div>
+<noscript><p>La matriz interactiva requiere JavaScript.</p></noscript>
+<h3>Cómo compruebo la corrección</h3>
+<p>Con permisos generales, activo la prohibición y observo qué acciones siguen sobrando. Luego cambio al perfil mínimo y verifico tanto los dos accesos necesarios como las cinco denegaciones. En un servicio real, repetiría las pruebas con las identidades de prueba y revisaría los registros de acceso antes de cerrar el hallazgo.</p>
+<p>El modelo usa nombres ficticios y una sola política. En AWS, los permisos efectivos también pueden depender de políticas del recurso o de la organización, límites de permisos y condiciones. La matriz sirve para aprender la precedencia de la denegación y diseñar verificaciones del caso.</p>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html">AWS · Cómo se evalúan los permisos</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS · Prácticas recomendadas de IAM</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html">AWS · Pruebas con el simulador oficial</a>.</p>
+<p><a href="#cloud">Volver a seguridad en la nube</a> · <a href="#descargar-html">Ir a la descarga del cuaderno HTML</a>.</p>
+</section>
 <section id="fortificacion" aria-labelledby="t-fortificacion">
 <h2 id="t-fortificacion">Fortificación y verificación de sistemas</h2>
 <h3 id="fortificacion-temas">Temas y comprobaciones</h3>
@@ -666,6 +692,56 @@ function mostrarInforme() {
   boton.disabled = false;
 }
 mostrarInforme();
+
+const casosPermisos = [
+  ['Respaldo', 'Copias nuevas', 'Escribir', true],
+  ['Respaldo', 'Copias nuevas', 'Leer', false],
+  ['Respaldo', 'Copias conservadas', 'Borrar', false],
+  ['Respaldo', 'Informes', 'Leer', false],
+  ['Revisión', 'Informes', 'Leer', true],
+  ['Revisión', 'Informes', 'Escribir', false],
+  ['Revisión', 'Copias conservadas', 'Borrar', false]
+];
+function decidirPermiso([rol, recurso, operacion], perfil, proteccion) {
+  // Primero aplico la prohibición explícita. Un permiso amplio no puede anularla.
+  if (proteccion && recurso === 'Copias conservadas' && operacion === 'Borrar') {
+    return { permite: false, motivo: 'Prohibición explícita sobre copias conservadas' };
+  }
+  if (perfil === 'amplio') return { permite: true, motivo: 'Permiso general del perfil' };
+  const permisoRespaldo = rol === 'Respaldo' && recurso === 'Copias nuevas' && operacion === 'Escribir';
+  const permisoRevision = rol === 'Revisión' && recurso === 'Informes' && operacion === 'Leer';
+  const permite = permisoRespaldo || permisoRevision;
+  return { permite, motivo: permite ? 'Permiso específico del rol' : 'Denegado por defecto' };
+}
+
+function mostrarPermisos() {
+  const perfil = document.getElementById('iam-perfil');
+  const proteccion = document.getElementById('iam-proteccion');
+  const cuerpo = document.getElementById('iam-casos');
+  const resumen = document.getElementById('iam-resultado');
+  const etiqueta = valor => valor ? 'Permitido' : 'Denegado';
+  function actualizar() {
+    let diferencias = 0;
+    cuerpo.replaceChildren(...casosPermisos.map(caso => {
+      const [rol, recurso, operacion, esperado] = caso;
+      const evaluado = decidirPermiso(caso, perfil.value, proteccion.checked);
+      const difiere = esperado !== evaluado.permite;
+      if (difiere) diferencias++;
+      const fila = document.createElement('tr');
+      if (difiere) fila.className = 'iam-diferencia';
+      const observado = etiqueta(evaluado.permite) + (difiere ? ' · Fuera de la política' : '');
+      for (const texto of [rol, recurso, operacion, etiqueta(esperado), observado, evaluado.motivo]) {
+        fila.insertCell().textContent = texto;
+      }
+      return fila;
+    }));
+    resumen.textContent = diferencias + ' de ' + casosPermisos.length + ' pruebas difieren de la política esperada.';
+  }
+  perfil.addEventListener('change', actualizar);
+  proteccion.addEventListener('change', actualizar);
+  actualizar();
+}
+mostrarPermisos();
 
 // Descargo el HTML original para poder abrirlo después sin conexión.
 const enlaceHtml = document.getElementById('descargar-html');
